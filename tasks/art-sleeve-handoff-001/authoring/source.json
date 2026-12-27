@@ -1,0 +1,110 @@
+{
+  "Give01": {
+    "source": "P11_P12_double_bag.mp4",
+    "transfer": [
+      26,
+      38
+    ],
+    "first": 28,
+    "sha256": "75e6f06c159106c21b4a0bc3d6ea446dad34a6f3508d7e18baf9300bb0b70ac4"
+  },
+  "Give02": {
+    "source": "P11_P12_double_cardboard.mp4",
+    "transfer": [
+      36,
+      43
+    ],
+    "first": 36,
+    "sha256": "46c7eed75fcd66ca2de7144de1de19a43eea8dec0c28fe4f32830583ceb7e150"
+  },
+  "Give03": {
+    "source": "P11_P12_double_dishes.mp4",
+    "transfer": [
+      34,
+      43
+    ],
+    "first": 35,
+    "sha256": "1fdfeb5031905385ace501e627ed413790980682c3e31c7c5593565304b27de9"
+  },
+  "Give04": {
+    "source": "P11_P12_double_pot.mp4",
+    "transfer": [
+      38,
+      49
+    ],
+    "first": 40,
+    "sha256": "d4b6382aba6cc7a3c6d3a01a4fbae1b8f9ffaa8630e96e88d48f90adabd25f2e"
+  },
+  "Give05": {
+    "source": "P11_P12_double_clothes.mp4",
+    "transfer": [
+      33,
+      50
+    ],
+    "first": 38,
+    "sha256": "b9422b2d49054a76ce12e13479addc3a9f42d24de0de7180685b5d7a4e88c65f"
+  },
+  "Give06": {
+    "source": "P11_P12_double_router.mp4",
+    "transfer": [
+      33,
+      41
+    ],
+    "first": 33,
+    "sha256": "bac3cf919e46bbc76fba3892a6a219f459ac65e9e19c699bd82b6c1714e5275e"
+  },
+  "Take01": {
+    "source": "P11_P12_double_cardboard.mp4",
+    "transfer": [
+      36,
+      43
+    ],
+    "first": 36,
+    "sha256": "46c7eed75fcd66ca2de7144de1de19a43eea8dec0c28fe4f32830583ceb7e150"
+  },
+  "Take02": {
+    "source": "P11_P12_double_pot.mp4",
+    "transfer": [
+      38,
+      49
+    ],
+    "first": 40,
+    "sha256": "d4b6382aba6cc7a3c6d3a01a4fbae1b8f9ffaa8630e96e88d48f90adabd25f2e"
+  },
+  "Take03": {
+    "source": "P11_P12_double_bag.mp4",
+    "transfer": [
+      26,
+      38
+    ],
+    "first": 28,
+    "sha256": "75e6f06c159106c21b4a0bc3d6ea446dad34a6f3508d7e18baf9300bb0b70ac4"
+  },
+  "Take04": {
+    "source": "P11_P12_double_router.mp4",
+    "transfer": [
+      33,
+      41
+    ],
+    "first": 33,
+    "sha256": "bac3cf919e46bbc76fba3892a6a219f459ac65e9e19c699bd82b6c1714e5275e"
+  },
+  "Take05": {
+    "source": "P11_P12_double_clothes.mp4",
+    "transfer": [
+      33,
+      50
+    ],
+    "first": 38,
+    "sha256": "b9422b2d49054a76ce12e13479addc3a9f42d24de0de7180685b5d7a4e88c65f"
+  },
+  "Take06": {
+    "source": "P11_P12_double_dishes.mp4",
+    "transfer": [
+      34,
+      43
+    ],
+    "first": 35,
+    "sha256": "1fdfeb5031905385ace501e627ed413790980682c3e31c7c5593565304b27de9"
+  }
+}

@@ -1,0 +1,43 @@
+schema_version = "1.4"
+
+artifacts = [
+    { source = "/workspace/answer.json", destination = "answer.json" },
+]
+
+[task]
+name = "vle/art-sleeve-handoff-001"
+version = "0.1.0"
+description = "Restore the simultaneous views of a giver and a receiver from short sleeve crops with the actual exchange hidden."
+keywords = ["vle", "handover", "motion", "synchronization", "video-editing"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D10 Arts & Media"
+capability = "I. Micro-Perception"
+modality = "silent_video"
+source_platform = "Zenodo"
+source_id = "10.5281/zenodo.7767535"
+source_license = "CC-BY-4.0"
+face_policy = "strict_zero_face"
+audio_removed = true
+video_count = 12
+video_resolution = "178x154"
+video_fps = 30.0
+video_duration_sec = 0.3
+reward_rule = "1 for all six original pairings in the requested JSON bijection. Otherwise 0."
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+build_timeout_sec = 900
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 180
+environment_mode = "shared"
+user = "root"
