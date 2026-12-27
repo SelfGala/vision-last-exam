@@ -1,0 +1,46 @@
+{
+  "visual_trials": [
+    {
+      "run": 1,
+      "model": "gpt-6.3-astra",
+      "reasoning_effort": "xhigh",
+      "web_search": 0,
+      "history": "fresh",
+      "prediction": {
+        "start_seconds": 363.896867,
+        "last_apex_seconds": 369.135433
+      },
+      "reward": 0,
+      "reason": "timing"
+    },
+    {
+      "run": 2,
+      "model": "gpt-6.3-astra",
+      "reasoning_effort": "xhigh",
+      "web_search": 0,
+      "history": "fresh",
+      "prediction": {
+        "start_seconds": 266.699767,
+        "last_apex_seconds": 271.804867
+      },
+      "reward": 0,
+      "reason": "timing"
+    }
+  ],
+  "text_only": {
+    "prediction": {
+      "start_seconds": 37.5,
+      "last_apex_seconds": 63.2
+    },
+    "reward": 0,
+    "reason": "timing"
+  },
+  "media_replay": {
+    "prediction": {
+      "start_seconds": 22.14794,
+      "last_apex_seconds": 27.5275
+    },
+    "reward": 1,
+    "reason": "match"
+  }
+}
