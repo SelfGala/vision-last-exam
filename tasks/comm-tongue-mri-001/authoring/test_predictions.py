@@ -1,0 +1,46 @@
+"""Exercise the real CLI, including its exit status and both verifier outputs."""
+
+import json
+from pathlib import Path
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+
+root = Path(__file__).resolve().parents[1]
+tests = root / "tests"
+gt = tests / "gt.json"
+target = json.loads(gt.read_text(encoding="utf-8"))
+a, b = list(target)[:2]
+entry = json.dumps(a) + ":" + json.dumps(target[a])
+exact = json.dumps(target)
+wrong = dict(target)
+wrong[a], wrong[b] = wrong[b], wrong[a]
+malformed = [
+    None, b"\xff", b"{", b"", b"[]", b"true", b"null", b"{}",
+    json.dumps(wrong), json.dumps({**target, b: target[a]}),
+    json.dumps({k: v for k, v in target.items() if k != a}),
+    json.dumps({**target, " " + a: target[a]}),
+    exact[:-1] + "," + entry + "}",
+    exact.replace(json.dumps(a), json.dumps(a.lower()), 1),
+    exact.replace(json.dumps(target[a]), "NaN", 1),
+    exact.replace(json.dumps(target[a]), "Infinity", 1),
+    exact + " trailing text",
+    "[" * 1500 + "]" * 1500,
+]
+malformed.extend(json.dumps({**target, a: v}) for v in (1, True, [], {}, None, " " + target[a]))
+blind = (root / "authoring/blind.json").read_bytes()
+with TemporaryDirectory() as tmp:
+    d = Path(tmp)
+    for i, (expected, body) in enumerate([(1, exact), (0, blind)] + [(0, s) for s in malformed]):
+        trial = d / str(i)
+        trial.mkdir()
+        pred, report, reward = (trial / x for x in ("answer.json", "report.json", "reward.txt"))
+        if body is not None:
+            pred.write_bytes(body if isinstance(body, bytes) else body.encode())
+        subprocess.run([
+            sys.executable, str(tests / "evaluate.py"), "--gt", str(gt),
+            "--pred", str(pred), "--report", str(report), "--reward", str(reward),
+        ], check=True, stdout=subprocess.DEVNULL)
+        assert int(reward.read_text()) == expected, i
+        assert json.loads(report.read_text())["reward"] == expected, i
+print("Verified", len(malformed) + 2, "predictions")

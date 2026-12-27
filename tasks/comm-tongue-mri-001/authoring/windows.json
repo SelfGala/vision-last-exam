@@ -1,0 +1,92 @@
+[
+  {
+    "source": "usctimit_mri_f1_001_005_withaudio.avi",
+    "sha256": "6ffc5fcff321ac99e13aa97c81ac7e38a99f9470de79649e0fcb3a4c105ba7ab",
+    "frame": 276,
+    "frame_count": 16,
+    "sample": 190509,
+    "sample_count": 11044,
+    "video": "V04",
+    "audio": "S07"
+  },
+  {
+    "source": "usctimit_mri_f1_001_005_withaudio.avi",
+    "sha256": "6ffc5fcff321ac99e13aa97c81ac7e38a99f9470de79649e0fcb3a4c105ba7ab",
+    "frame": 384,
+    "frame_count": 16,
+    "sample": 265056,
+    "sample_count": 11044,
+    "video": "V03",
+    "audio": "S05"
+  },
+  {
+    "source": "usctimit_mri_f1_001_005_withaudio.avi",
+    "sha256": "6ffc5fcff321ac99e13aa97c81ac7e38a99f9470de79649e0fcb3a4c105ba7ab",
+    "frame": 51,
+    "frame_count": 16,
+    "sample": 35203,
+    "sample_count": 11044,
+    "video": "V07",
+    "audio": "S09"
+  },
+  {
+    "source": "usctimit_mri_f1_256_260_withaudio.avi",
+    "sha256": "c5338f3a16e680c6287461c4d4f2efbdb94cadf0040be116078e68a6b85fc6da",
+    "frame": 189,
+    "frame_count": 16,
+    "sample": 130457,
+    "sample_count": 11044,
+    "video": "V02",
+    "audio": "S03"
+  },
+  {
+    "source": "usctimit_mri_f1_256_260_withaudio.avi",
+    "sha256": "c5338f3a16e680c6287461c4d4f2efbdb94cadf0040be116078e68a6b85fc6da",
+    "frame": 537,
+    "frame_count": 16,
+    "sample": 370664,
+    "sample_count": 11044,
+    "video": "V08",
+    "audio": "S08"
+  },
+  {
+    "source": "usctimit_mri_f1_256_260_withaudio.avi",
+    "sha256": "c5338f3a16e680c6287461c4d4f2efbdb94cadf0040be116078e68a6b85fc6da",
+    "frame": 330,
+    "frame_count": 16,
+    "sample": 227783,
+    "sample_count": 11044,
+    "video": "V09",
+    "audio": "S01"
+  },
+  {
+    "source": "usctimit_mri_f1_266_270_withaudio.avi",
+    "sha256": "6d1bb026abf8c23904821829d160aa8e215055326aa68245267e1f033e265200",
+    "frame": 42,
+    "frame_count": 16,
+    "sample": 28991,
+    "sample_count": 11044,
+    "video": "V06",
+    "audio": "S04"
+  },
+  {
+    "source": "usctimit_mri_f1_266_270_withaudio.avi",
+    "sha256": "6d1bb026abf8c23904821829d160aa8e215055326aa68245267e1f033e265200",
+    "frame": 402,
+    "frame_count": 16,
+    "sample": 277481,
+    "sample_count": 11044,
+    "video": "V01",
+    "audio": "S02"
+  },
+  {
+    "source": "usctimit_mri_f1_266_270_withaudio.avi",
+    "sha256": "6d1bb026abf8c23904821829d160aa8e215055326aa68245267e1f033e265200",
+    "frame": 135,
+    "frame_count": 16,
+    "sample": 93184,
+    "sample_count": 11044,
+    "video": "V05",
+    "audio": "S06"
+  }
+]

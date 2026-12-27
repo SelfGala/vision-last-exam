@@ -1,0 +1,45 @@
+schema_version = "1.4"
+
+artifacts = [
+    { source = "/workspace/answer.json", destination = "answer.json" },
+]
+
+[task]
+name = "vle/comm-tongue-mri-001"
+version = "0.1.0"
+description = "Recover the correspondence between short articulatory MRI clips and separate speech recordings from one speaker."
+keywords = ["vle", "speech", "tongue-motion", "real-time-mri", "cross-modal-matching"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D11 Human Communication"
+capability = "III. Super-Decoding"
+modality = "audio_visual"
+source_platform = "Zenodo"
+source_id = "10.5281/zenodo.19422914"
+source_license = "CC-BY-4.0"
+face_policy = "strict_zero_face"
+audio_removed = false
+video_resolution = "28x32"
+video_fps = 23.18
+video_duration_sec = 0.69025022
+audio_sample_rate_hz = 16000
+video_count = 9
+audio_count = 9
+reward_rule = "1 only for the complete correct bijection between nine video and sound IDs in the required JSON format. Otherwise 0."
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+build_timeout_sec = 900
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 180
+environment_mode = "shared"
+user = "root"
