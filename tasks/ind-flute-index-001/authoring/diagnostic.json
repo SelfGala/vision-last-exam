@@ -1,0 +1,46 @@
+{
+  "duplicate_masks": [
+    "B/B04-1.png",
+    "B/B05-2.png",
+    "B/B06-4.png",
+    "B/B14-4.png"
+  ],
+  "smallest_outside_ratio_query": [
+    1.1002833237099414,
+    "F14"
+  ],
+  "controls": {
+    "harmonic": {
+      "correct": 128,
+      "max": 0.9069172932330787
+    },
+    "omit repeated masks": {
+      "correct": 128,
+      "max": 0.9069172932330787
+    },
+    "unweighted harmonic": {
+      "correct": 120,
+      "max": 179.55330827067667
+    },
+    "thumbnail cubic": {
+      "correct": 100,
+      "max": 179.99999999999997
+    },
+    "thumbnail correlation cubic": {
+      "correct": 100,
+      "max": 179.99999999999997
+    },
+    "center and width cubic": {
+      "correct": 116,
+      "max": 179.55097744360899
+    },
+    "center and width correlation cubic": {
+      "correct": 108,
+      "max": 179.99999999999997
+    },
+    "area cubic": {
+      "correct": 92,
+      "max": 180.0
+    }
+  }
+}

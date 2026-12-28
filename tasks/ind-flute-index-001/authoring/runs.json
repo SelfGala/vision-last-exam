@@ -1,0 +1,33 @@
+{
+  "visual": {
+    "model": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "time": "2026-12-28T11:57:03.437946+00:00",
+    "web_search": 0,
+    "mode": "Fresh context with the task prompt and assets only. Offline by instruction.",
+    "method": "Interpolated helical contours after estimating the vertical displacement. Cutter H needed exclusion of an unstable upper band. L1 and L2 agreed. Each leave-one-view-out estimate stayed within 3 degrees of the full estimate.",
+    "reward": 1,
+    "detail": {
+      "total": 128,
+      "correct": 128,
+      "max": 0.004962,
+      "rms": 0.0026644477192164042
+    },
+    "manifest": "c3fb78df7af23b542d0261a9af6ed88def87d04fa19cd3e0cfabfebab10c37f8",
+    "input_files_checked": true
+  },
+  "text": {
+    "model": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "web_search": 0,
+    "mode": "An independent run saw the ten frozen instructions only. It inferred IDs, used motion and geometry priors and generated full answers. No input files, keys or feedback were supplied.",
+    "instruction_sha256": "188d420b02dc11aa37e1f5f1dd55b1f572b72458d5fea3d96bd814d4010d51f8",
+    "raw_reward": 0,
+    "raw_detail": {
+      "total": 128,
+      "correct": 3,
+      "max": 179.83,
+      "rms": 105.40559793009098
+    }
+  }
+}
