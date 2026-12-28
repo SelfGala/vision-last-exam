@@ -1,24 +1,51 @@
-# Tongue MRI and speech pairing
+# Pairing short speech fragments without lip images
 
-## Source and independent labels
+## How the reference pairs were made
 
-The source is [USC-TIMIT](https://doi.org/10.5281/zenodo.19422914), MRI session F1. The three input containers have synchronized microphone and MRI streams. We selected non-overlapping speech windows before the blind run, used the same start time for both modalities and independently permuted the two file sets. The true assignment follows solely from the source container and time. See `windows.json` for the source hashes, frame numbers, sample offsets and assigned file IDs. Frame and sample indices are zero-based.
+[USC-TIMIT](https://zenodo.org/records/19422914) session F1 supplies three synchronized recordings. Each contributes three non-overlapping windows. The image and sound IDs were shuffled separately. `windows.json` gives the file hashes, zero-based first frames and sample ranges. A shared container and time window determine each match.
 
-For each record take 16 MRI frames beginning at the indicated frame. Keep rows 19 through 50 and columns 23 through 50 inclusive in the native 68 by 68 grayscale data and encode as FFV1. Decode the audio from the start of the source with FFmpeg into mono signed 16-bit PCM at 16 kHz. Start at round(frame_index × 16000 / 23.18) and retain 11,044 samples. All clips have equal lengths within each modality. This preserves the source's time base, including any residual alignment error in the corpus. Metadata and identifying exterior views have been removed. No neural image or speech synthesis was used.
+For example, frame 276 in `usctimit_mri_f1_001_005_withaudio.avi` starts V04. The corresponding microphone excerpt S07 begins at `round(276 × 16000 / 23.18) = 190509`. Each video keeps 16 consecutive frames, rows 19–50 and columns 23–50 inclusive. Decode the original audio to 16 kHz mono signed 16-bit PCM, then take 11,044 samples per window. `source_check.py` compares all 144 cropped frames and 99,396 samples with the original streams.
 
-## How to check the evidence
+## Why a short fragment is enough to compare
 
-The visible air gap varies as the tongue approaches the roof of the mouth. Both its shape and the changing constrictions correspond to structure in the microphone spectrum, but speech phase and tiny movement differences make single frames unreliable. A cross-clip check avoids having to recognize complete words.
+A single mouth shape can occur in several sounds. Instead of naming a sound, ask which *pairs of moments* in two clips look alike. Tongue and palate motion change the shape of the dark airway. Speech has corresponding changes in energy and frequency content.
 
-Run `python authoring/check.py` from the task directory with NumPy, SciPy and OpenCV. Only the two media lists enter the solver. At each video time it measures pixel shape and the corresponding time step in each candidate audio clip using 32 logarithmically spaced bands. It partially whitens both representations, compares every pair of short temporal neighbourhoods within each modality, then compares the resulting 16 by 16 similarity blocks across modalities.
+The solution smooths the 28 × 32 crops and computes log power in 32 bands spanning 220–7700 Hz from 46 ms sound windows. For each pair of image clips, compare all 16 × 16 short temporal neighborhoods. Build the corresponding blocks for sound, then sum normalized block agreements over the 36 unordered pairs. Enumerating all 9! permutations gives a unique maximum of 9.904429. Second place is 9.419009, exchanging V04 and V09. The same source pairing wins under five changes to spectral, spatial or temporal processing.
 
-For a permutation p the objective is the sum of 36 normalized block inner products, one per unordered pair of video IDs i,j paired with audio IDs p(i),p(j). The score is not a probability. Exhaustive search over all 362,880 permutations gives 9.90443 for the source assignment and 9.41901 for the closest alternative. The source assignment remains first with each of the five prescribed changes to spectral normalization, band count, spatial smoothing, regularization or temporal context in `check.py`. The smallest gap in that sensitivity check is about 0.023. This establishes separation for this released sample and objective. It does not establish a universal inverse of speech from images.
+| Input comparison | Correct pairs |
+|---|---:|
+| Sound power ordered against video IDs, either direction | 1 or 2 |
+| Mean image darkness against log energy | 0 |
+| Spatial MRI similarity against an 80–400 Hz dominant-period estimate | 0 |
+| Spatial MRI similarity against reversed acoustic feature order | 1 |
+| Spatial MRI similarity against log energy | 9 |
+| Spatial MRI similarity against band powers | 9 |
 
-The exact random bijection chance is 1/362,880. An ordinal pairing based on filenames alone scores 0. No external vocabulary or anatomical model is necessary. The roughly 690 ms window, 28 by 32 internal field and absence of known matches make this a demanding perceptual match even under frame stepping. No timed human study was run.
+All WAV files have the same length. The energy result shows how much structure comes from comparing tongue shapes across clips. The period test uses a simple speech autocorrelation estimate. The whistle experiment in #320 uses a different frequency range and a sustained gliding tone.
 
-## One offline blind trial on the final inputs
+The blind answer exchanges `V02 → S03` and `V06 → S04`. Its score of 6.838876 ranks 69th. An earlier pilot with longer clips and known example pairs was solved.
 
-- Model was GPT-6.3 Astra with reasoning effort xhigh, fresh context, 2026-12-27 UTC. Input file hashes including the question are in `inputs.json`.
-- The agent was instructed to use only the released public folder and local computation, without prior answers, other tasks, network, web or other agents. It reported 0 web searches and 0 network calls. This Windows session did not have a separately instrumented network namespace.
-- The agent compared acoustic spectra and audible consonants to the positions of the tongue and soft palate. Its frozen response in `blind.json` is a valid bijection. The verifier gives 0 for two swapped sounds, with seven links correct. The incorrect assignment has objective 6.83888. Its method missed a cross-clip distinction between short gestures. The response passed the format checks.
-- A separate pilot with longer clips and paired calibration examples was solved. That pilot is not counted as a failure. No missed label was used to modify the challenge after the blind trial.
+## Blind checks
+
+- **With media.** A fresh GPT-6.3 Astra xhigh agent received only the released question, media and local analysis tools. The model compared tongue gestures with consonants and spectral timing. It got 7/9 pairs and exchanged the sounds for V02 and V06. The valid answer in `blind.json` scores **0**.
+- **Question only.** A separate GPT-6.3 Astra xhigh agent received the text of seven questions together, without media, keys or feedback. For this question it chose a permutation avoiding same-number matches (0/9 correct). Its valid answer in `text_only.json` scores **0**.
+- **Ordering controls.** All 18 predictions using both directions and every cyclic shift of the listed order score **0**. Uniform odds are 1/9!.
+
+Both agents worked offline by instruction (`web_search = 0`, zero reported network calls). `inputs.json` fixes the prompt and media hashes.
+
+## Reproduce
+
+From the task directory with Python 3.11, NumPy, SciPy and OpenCV, the first command uses only the released assets. The others check the source mapping, controls and verifier.
+
+```sh
+python solution/solver.py environment/assets
+python authoring/check.py
+python authoring/controls.py
+python authoring/test_predictions.py
+```
+
+The optional source check uses FFmpeg and the three original AVI files listed in `windows.json`.
+
+```sh
+python authoring/source_check.py /path/to/USC-TIMIT/MRI/Data/F1/avi_withaudio
+```
