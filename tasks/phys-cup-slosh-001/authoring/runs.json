@@ -1,0 +1,30 @@
+{
+  "visual": {
+    "model": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "time": "2026-12-28T16:32:43.485306+00:00",
+    "web_search": 0,
+    "mode": "Fresh context with the task prompt and assets only. Offline by instruction.",
+    "method": "Recovered surface tilt and curvature, searched start times under a driven sloshing model and checked agreement over a parameter sweep. Reported greatest uncertainty in C05/C08 and C03/C09. No web or external data.",
+    "reward": 1,
+    "detail": {
+      "correct": 15,
+      "total": 15
+    },
+    "manifest": "ea1e009a87f64f53f585f7876b9a64aa667dc438002a58816e6738f19747c9c3",
+    "input_files_checked": true
+  },
+  "text": {
+    "model": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "web_search": 0,
+    "mode": "An independent run saw the ten frozen instructions only. It inferred IDs, used motion and geometry priors and generated full answers. No input files, keys or feedback were supplied.",
+    "instruction_sha256": "03b435a83506dbd5d9ca4bdfcef599e7d9165e324ba3298e9194541902f1e214",
+    "raw_reward": 0,
+    "raw_detail": {
+      "correct": 0,
+      "total": 15
+    },
+    "reuse": "Scored the unchanged, separately frozen text-only response against the new hidden labels. Both tasks had the same byte-for-byte prompt."
+  }
+}
