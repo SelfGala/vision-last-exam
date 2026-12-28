@@ -1,0 +1,58 @@
+[
+  {
+    "time": "2026-12-28T09:10:30.901563+00:00",
+    "manifest": "4883cfabc2b9cfacb2f496aae38bffaf92f03e5000790a400cdb7b4396e9a531",
+    "model": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "web_search": 0,
+    "reward": 1,
+    "detail": {
+      "correct": 30,
+      "total": 30
+    },
+    "version": 1,
+    "submitted_inputs": false
+  },
+  {
+    "time": "2026-12-28T09:58:39.312173+00:00",
+    "manifest": "b799b155ad1eda6e0a472cbeeee2d33d0598a1f7726fe3422ceef3176b275144",
+    "model": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "web_search": 0,
+    "reward": 1,
+    "detail": {
+      "correct": 80,
+      "total": 80
+    },
+    "version": 2,
+    "submitted_inputs": false
+  },
+  {
+    "time": "2026-12-28T11:29:31.904465+00:00",
+    "manifest": "227fe3f5e27c01eebbb5872b9ab98e3462154d38d8c7bed669519e6976ce2695",
+    "model": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "web_search": 0,
+    "reward": 1,
+    "detail": {
+      "correct": 173,
+      "total": 173
+    },
+    "version": 3,
+    "submitted_inputs": false
+  },
+  {
+    "time": "2026-12-28T16:16:34.833800+00:00",
+    "manifest": "3a6f09753b6dd3ec7fccfc9ede93be6a3db94f19cde7412b17fd613f4fe95d23",
+    "model": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "web_search": 0,
+    "reward": 1,
+    "detail": {
+      "correct": 116,
+      "total": 116
+    },
+    "version": 4,
+    "submitted_inputs": true
+  }
+]

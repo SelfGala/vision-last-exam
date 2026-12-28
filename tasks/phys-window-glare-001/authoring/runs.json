@@ -1,0 +1,36 @@
+{
+  "visual": {
+    "model": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "time": "2026-12-28T16:16:34.833800+00:00",
+    "web_search": 0,
+    "mode": "Fresh context with the task prompt and assets only. Offline by instruction.",
+    "method": "Compared four analyzer angles over each 11 by 11 patch, calibrated with nearby reference readings and checked glare-heavy patches against their surroundings. U13, V06 and P03 had the highest uncertainty. No web or external data.",
+    "reward": 1,
+    "detail": {
+      "correct": 116,
+      "total": 116
+    },
+    "manifest": "3a6f09753b6dd3ec7fccfc9ede93be6a3db94f19cde7412b17fd613f4fe95d23",
+    "input_files_checked": true
+  },
+  "text": {
+    "model": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "web_search": 0,
+    "mode": "An independent run saw the ten frozen instructions only. It inferred IDs, used motion and geometry priors and generated full answers. No input files, keys or feedback were supplied.",
+    "instruction_sha256": "cb477fe82c7965df3ead57c093660db96e1e947cb0b775d34ace93a0036f167e",
+    "raw_reward": 0,
+    "raw_detail": {
+      "status": "schema"
+    },
+    "common_keys": 100,
+    "common_correct": 29,
+    "normalization": "Retained all 116 guessed responses in sorted key order and substituted actual keys. Scores on the overlapping IDs are also reported.",
+    "normalized_detail": {
+      "correct": 46,
+      "total": 116
+    },
+    "normalized_reward": 0
+  }
+}

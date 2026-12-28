@@ -1,0 +1,41 @@
+schema_version = "1.4"
+
+artifacts = [
+    { source = "/workspace/answer.json", destination = "answer.json" },
+]
+
+[task]
+name = "vle/phys-window-glare-001"
+version = "0.1.0"
+description = "Decide the reflection-suppressed brightness order of 116 pairs of patches behind glass."
+keywords = ["vle", "polarization", "reflections", "radiometry"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D01 Physical Sciences"
+capability = "III. Super-Decoding"
+modality = "multi_image"
+source_platform = "Hugging Face"
+source_id = "Mingde/PolaRGB@ea2829b16b02a25183708702b73592577ae9c313"
+source_license = "CC-BY-NC-4.0"
+face_policy = "strict_zero_face"
+audio_removed = true
+image_count = 28
+image_resolution = "1224x432"
+reward_rule = "1 for all 116 correct A, B or T decisions. Otherwise 0."
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+build_timeout_sec = 900
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 180
+environment_mode = "shared"
+user = "root"

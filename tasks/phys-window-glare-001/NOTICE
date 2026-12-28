@@ -1,0 +1,7 @@
+Mingde Yao, Menglu Wang, King-Man Tam, Lingen Li, Tianfan Xue and Jinwei Gu. PolaRGB, PolarFree: Polarization-based Reflection-free Imaging.
+https://huggingface.co/datasets/Mingde/PolaRGB
+
+Cropped the upper 432 rows and used grayscale levels at four analyzer angles. Reduced the independent reference to a sparse calibration grid and held-out comparisons. Noncommercial reuse only under the original license.
+
+CC-BY-NC-4.0
+https://creativecommons.org/licenses/by-nc/4.0/

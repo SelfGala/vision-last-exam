@@ -1,0 +1,276 @@
+{
+  "results": {
+    "nearest calibration": {
+      "hits": 85,
+      "worst_signed_gap": -146.23967,
+      "key": "V20",
+      "best_5_through_60": 86
+    },
+    "four nearest": {
+      "hits": 88,
+      "worst_signed_gap": -91.53512375000001,
+      "key": "V01",
+      "best_5_through_60": 90
+    },
+    "distance weighted": {
+      "hits": 83,
+      "worst_signed_gap": -55.52715726008881,
+      "key": "T09",
+      "best_5_through_60": 86
+    },
+    "angle 0": {
+      "hits": 91,
+      "worst_signed_gap": -179.96694214876035,
+      "key": "S08",
+      "best_5_through_60": 92
+    },
+    "angle 45": {
+      "hits": 96,
+      "worst_signed_gap": -128.02479338842977,
+      "key": "S08",
+      "best_5_through_60": 99
+    },
+    "angle 90": {
+      "hits": 103,
+      "worst_signed_gap": -55.04132231404958,
+      "key": "P03",
+      "best_5_through_60": 104
+    },
+    "angle 135": {
+      "hits": 97,
+      "worst_signed_gap": -156.6611570247934,
+      "key": "S08",
+      "best_5_through_60": 99
+    },
+    "min": {
+      "hits": 103,
+      "worst_signed_gap": -39.74380165289256,
+      "key": "U01",
+      "best_5_through_60": 103
+    },
+    "mean": {
+      "hits": 96,
+      "worst_signed_gap": -124.77685950413226,
+      "key": "S08",
+      "best_5_through_60": 99
+    },
+    "max": {
+      "hits": 93,
+      "worst_signed_gap": -179.96694214876035,
+      "key": "S08",
+      "best_5_through_60": 94
+    },
+    "global": {
+      "hits": 105,
+      "worst_signed_gap": -40.515713876324526,
+      "key": "U01",
+      "best_5_through_60": 105
+    },
+    "local 48": {
+      "hits": 116,
+      "worst_signed_gap": 1.1536995934338563,
+      "key": "P08",
+      "best_5_through_60": 116
+    },
+    "DC 48": {
+      "hits": 110,
+      "worst_signed_gap": -42.21797549583663,
+      "key": "S02",
+      "best_5_through_60": 113
+    },
+    "min 48": {
+      "hits": 113,
+      "worst_signed_gap": -12.68181721533162,
+      "key": "S02",
+      "best_5_through_60": 114
+    },
+    "angles 45 135 48": {
+      "hits": 116,
+      "worst_signed_gap": 4.05442229602663,
+      "key": "U14",
+      "best_5_through_60": 116
+    },
+    "local 52": {
+      "hits": 116,
+      "worst_signed_gap": 2.173423788837056,
+      "key": "P08",
+      "best_5_through_60": 116
+    },
+    "DC 52": {
+      "hits": 110,
+      "worst_signed_gap": -44.56450207854654,
+      "key": "S02",
+      "best_5_through_60": 112
+    },
+    "min 52": {
+      "hits": 113,
+      "worst_signed_gap": -12.980320689137898,
+      "key": "S02",
+      "best_5_through_60": 114
+    },
+    "angles 45 135 52": {
+      "hits": 116,
+      "worst_signed_gap": 3.207926832038794,
+      "key": "U14",
+      "best_5_through_60": 116
+    },
+    "local 56": {
+      "hits": 116,
+      "worst_signed_gap": 3.2158670553733373,
+      "key": "P08",
+      "best_5_through_60": 116
+    },
+    "DC 56": {
+      "hits": 110,
+      "worst_signed_gap": -46.31580353680104,
+      "key": "S02",
+      "best_5_through_60": 112
+    },
+    "min 56": {
+      "hits": 113,
+      "worst_signed_gap": -13.19733076674185,
+      "key": "S02",
+      "best_5_through_60": 114
+    },
+    "angles 45 135 56": {
+      "hits": 116,
+      "worst_signed_gap": 2.3803607993788916,
+      "key": "U14",
+      "best_5_through_60": 116
+    },
+    "local 60": {
+      "hits": 116,
+      "worst_signed_gap": 3.371877882666439,
+      "key": "P01",
+      "best_5_through_60": 116
+    },
+    "DC 60": {
+      "hits": 109,
+      "worst_signed_gap": -47.589514605326215,
+      "key": "S02",
+      "best_5_through_60": 112
+    },
+    "min 60": {
+      "hits": 113,
+      "worst_signed_gap": -13.34879769983997,
+      "key": "S02",
+      "best_5_through_60": 114
+    },
+    "angles 45 135 60": {
+      "hits": 116,
+      "worst_signed_gap": 1.5888670922645929,
+      "key": "U14",
+      "best_5_through_60": 116
+    },
+    "local 64": {
+      "hits": 116,
+      "worst_signed_gap": 2.500424908982609,
+      "key": "P01",
+      "best_5_through_60": 116
+    },
+    "DC 64": {
+      "hits": 107,
+      "worst_signed_gap": -48.48801438473183,
+      "key": "S02",
+      "best_5_through_60": 112
+    },
+    "min 64": {
+      "hits": 112,
+      "worst_signed_gap": -13.4499774321568,
+      "key": "S02",
+      "best_5_through_60": 113
+    },
+    "angles 45 135 64": {
+      "hits": 116,
+      "worst_signed_gap": 0.846362715781197,
+      "key": "U14",
+      "best_5_through_60": 116
+    },
+    "local 68": {
+      "hits": 116,
+      "worst_signed_gap": 1.6357382502393563,
+      "key": "P01",
+      "best_5_through_60": 116
+    },
+    "DC 68": {
+      "hits": 109,
+      "worst_signed_gap": -49.093995099739374,
+      "key": "S02",
+      "best_5_through_60": 112
+    },
+    "min 68": {
+      "hits": 112,
+      "worst_signed_gap": -14.043349491657622,
+      "key": "U01",
+      "best_5_through_60": 113
+    },
+    "angles 45 135 68": {
+      "hits": 115,
+      "worst_signed_gap": -0.07943947993747003,
+      "key": "P05",
+      "best_5_through_60": 115
+    },
+    "local 72": {
+      "hits": 116,
+      "worst_signed_gap": 0.7101672365919853,
+      "key": "P01",
+      "best_5_through_60": 116
+    },
+    "DC 72": {
+      "hits": 108,
+      "worst_signed_gap": -49.471384004676565,
+      "key": "S02",
+      "best_5_through_60": 112
+    },
+    "min 72": {
+      "hits": 111,
+      "worst_signed_gap": -15.408330137824777,
+      "key": "U01",
+      "best_5_through_60": 112
+    },
+    "angles 45 135 72": {
+      "hits": 114,
+      "worst_signed_gap": -1.1542446882436153,
+      "key": "P05",
+      "best_5_through_60": 115
+    }
+  },
+  "examples_id_mean_fitted_gold": [
+    [
+      "S08",
+      -145.77685950413226,
+      -5.729654034851606,
+      "T"
+    ],
+    [
+      "U01",
+      -33.948347107438025,
+      55.62360560765046,
+      "A"
+    ],
+    [
+      "P03",
+      72.91528925619835,
+      -6.715852198457043,
+      "T"
+    ],
+    [
+      "S02",
+      71.81611570247935,
+      0.8114162897043826,
+      "T"
+    ],
+    [
+      "S06",
+      -59.17975206611568,
+      1.334872074890047,
+      "T"
+    ],
+    [
+      "R05",
+      122.17561983471074,
+      62.89285372131465,
+      "A"
+    ]
+  ]
+}
