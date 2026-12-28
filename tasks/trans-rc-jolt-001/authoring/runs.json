@@ -1,0 +1,29 @@
+{
+  "visual": {
+    "model": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "time": "2026-12-28T15:39:57.142677+00:00",
+    "web_search": 0,
+    "mode": "Fresh context with the task prompt and assets only. Offline by instruction.",
+    "method": "Tracked features in both directions and combined lens distortion, row-wise exposure, gyroscope integration and car translation in a joint assignment. All assignments stable to the reversed tracking and parameter check. Only local files and tools.",
+    "reward": 1,
+    "detail": {
+      "correct": 228,
+      "total": 228
+    },
+    "manifest": "3218e64d2d67ddbfb04ea0c164a1eed9babe5f45b51322822e2abd8d753e0317",
+    "input_files_checked": true
+  },
+  "text": {
+    "model": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "web_search": 0,
+    "mode": "An independent run saw the ten frozen instructions only. It inferred IDs, used motion and geometry priors and generated full answers. No input files, keys or feedback were supplied.",
+    "instruction_sha256": "4464c215b91a9e69e507c934ed2c77e1b0bf951e3a95f11ff628e0d9e457bc11",
+    "raw_reward": 0,
+    "raw_detail": {
+      "correct": 1,
+      "total": 228
+    }
+  }
+}
