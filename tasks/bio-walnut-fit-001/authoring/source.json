@@ -1,0 +1,852 @@
+{
+  "plan": {
+    "time": "2026-12-28T15:17:36.040298+00:00",
+    "clockwise": [
+      308.457994,
+      112.575881,
+      352.08618,
+      79.763099,
+      110.990373,
+      305.256687,
+      315.802385,
+      80.763828,
+      277.628969,
+      251.418289,
+      158.595115,
+      230.702447,
+      137.946299,
+      94.041256,
+      17.857393,
+      13.592771,
+      220.63003,
+      154.626803,
+      129.847657,
+      2.878581,
+      50.720123,
+      44.36978,
+      297.45961,
+      180.869838,
+      343.339337,
+      108.189325,
+      20.271827,
+      53.735958,
+      43.317209,
+      178.501254,
+      273.112323,
+      66.210124,
+      6.425826,
+      202.310191,
+      243.181202,
+      229.923205,
+      87.976064,
+      34.333954,
+      345.350165,
+      242.919298,
+      340.018225,
+      174.851089
+    ],
+    "plan": "Complete set of 42, FDK1 exterior and FDK3 split kernel. Sections 200,250,300. Mask occupancy from CT. Randomize shell orientations and normalise kernel cut planes. Score the parent shell and initial direction of each half within 10 degrees.",
+    "quantization": "Binary PNG only. CT occupancy cutoffs 80/255 and 128/255 for shell and kernel respectively. Lower shell threshold retains thin interior partitions.",
+    "change": "Earlier grayscale delivery leaked grid directions in subpixel edge values. Same 42 specimens, source sections, physical placements, and tolerances. All 126 masks are now one bit."
+  },
+  "files": [
+    {
+      "specimen": 1,
+      "record": 2686726,
+      "zip": "Walnut1.zip",
+      "checksum": "md5:0ecd525f245e3029788538a44f5491e3",
+      "inputs": {
+        "fdk_pos1_000200.tiff": "aa4235cea80f729c73d6b53f2564bfdb01bfa2058b0dcf005e6c3ec15b7b3640",
+        "fdk_pos3_000200.tiff": "b4446704000d003f70f161465d37b95ddd2b8502a71b654771974402459398db",
+        "fdk_pos1_000250.tiff": "5ae89c5a6578eb06627357511ded1c2cdb41c4e8d4122dfc30d17af5411b017f",
+        "fdk_pos3_000250.tiff": "49a5daab38c4896e586c11fe83bc3f80eaba617f1b1c86ed23892226e7b08a94",
+        "fdk_pos1_000300.tiff": "1947c65cb975e8b1e0a90292413b7573a72be45e927bfc586221fab9a614ae84",
+        "fdk_pos3_000300.tiff": "969f88cd2320a389f40d8c18eb07bb8bbb9d46315f92c8a6174175680b50d002"
+      },
+      "shell": "S07",
+      "pieces": [
+        "K68",
+        "K25"
+      ]
+    },
+    {
+      "specimen": 2,
+      "record": 2686726,
+      "zip": "Walnut2.zip",
+      "checksum": "md5:cbfcc727e2d0d1c50eca460adadab47b",
+      "inputs": {
+        "fdk_pos1_000200.tiff": "6a25e7e7ce8c3e15e58555139ff81117a50b79f48b4ee57c4fc46a0d1931fe56",
+        "fdk_pos3_000200.tiff": "0ded921cd207d598c703205286360b2de4d3dfc593372e0af014f3aabd0046f7",
+        "fdk_pos1_000250.tiff": "97cd1b2c3913ad76d08ad95dffc778fd2dc86b742673ce6cfc425edeb271323c",
+        "fdk_pos3_000250.tiff": "aefa7400fff1872cd2c16940778ae8a22d7402fd5baef85309f58f864537ba6b",
+        "fdk_pos1_000300.tiff": "3e01f8d4525a8f7de22893bb8383bcd8bef6aa10052a26134f8197be0d852366",
+        "fdk_pos3_000300.tiff": "ff8ad735f05fe022a63592ed71d5515b9682fe950b5d43c8fe38a35a98f9a774"
+      },
+      "shell": "S30",
+      "pieces": [
+        "K65",
+        "K37"
+      ]
+    },
+    {
+      "specimen": 3,
+      "record": 2686726,
+      "zip": "Walnut3.zip",
+      "checksum": "md5:7f29d9796f4561e986153190b8569589",
+      "inputs": {
+        "fdk_pos1_000200.tiff": "f29a5bf2dad5675532c05fd11c54d52c25e862922ea5d7ee044e28ded47e14a9",
+        "fdk_pos3_000200.tiff": "18750bf7212b99cfdd27c5837b75d9b8769dfe57d747032e0f39b9b8cea2b5c1",
+        "fdk_pos1_000250.tiff": "d60d7d0b953369c9c02e06e65b8a9b0f89bfdbad923ee770b903f936f3236463",
+        "fdk_pos3_000250.tiff": "7711752238affb591029f531c24002c53560c9482602653bac8bf529c6ed9711",
+        "fdk_pos1_000300.tiff": "d79f8bf800fceac7f89663e0f290df0d6960e3e425ecef5fad8cce25eabd1253",
+        "fdk_pos3_000300.tiff": "d88582968d3fda9d41187c6556950b81d05f3abcb23bbf849fcace0dd08dc751"
+      },
+      "shell": "S37",
+      "pieces": [
+        "K03",
+        "K11"
+      ]
+    },
+    {
+      "specimen": 4,
+      "record": 2686726,
+      "zip": "Walnut4.zip",
+      "checksum": "md5:ba7cb91085dea4d5c8bffdf74c40459f",
+      "inputs": {
+        "fdk_pos1_000200.tiff": "a23b297b359f7b13e36fb7fb8130f1a74e4c923d32fb19334e1c9500e15b08fe",
+        "fdk_pos3_000200.tiff": "d4440b856337922125b7770dd688583da8d78563e95bc4f7c02369ff131bdadb",
+        "fdk_pos1_000250.tiff": "dd4a693419f70221b3de63bd03535262d5f162631fb5e06017bf3c781c58022d",
+        "fdk_pos3_000250.tiff": "1b57f0e5ee6f0f0a6385aa766c99f55e5817a2eb16fa24a7e89700fc52c8840d",
+        "fdk_pos1_000300.tiff": "b33ae32444108745ed98936e388ba7ad8fca58979880c4bc9c8892bc0ab5029a",
+        "fdk_pos3_000300.tiff": "7df092526489eb3286837bcfdda046dd1a7d8e1609bcb7635914a5b65e99c3ff"
+      },
+      "shell": "S19",
+      "pieces": [
+        "K50",
+        "K54"
+      ]
+    },
+    {
+      "specimen": 5,
+      "record": 2686726,
+      "zip": "Walnut5.zip",
+      "checksum": "md5:4c94ea61cea76eb423867fb7f68e7f14",
+      "inputs": {
+        "fdk_pos1_000200.tiff": "8bd3d9825e09efb975444d123dc8f0197eaf6e0e8685a0f6ef8455d0ac358e6d",
+        "fdk_pos3_000200.tiff": "929518b62131551e24b438e2e47f2b8e8e3a97bec67df2aa19ff4b470238b86c",
+        "fdk_pos1_000250.tiff": "ea6eb8ca7f63d2c5fcef5a536e18a2584bb6ffe27da19f3e2caaee2ab7df812e",
+        "fdk_pos3_000250.tiff": "fcf1cf3e2c45ee8f6da43dd52a6b7f6b74ede1cca9a7fa073da2f017f7c76094",
+        "fdk_pos1_000300.tiff": "22b2e46f6c3ba85f0c56189152f6b63e52c42680fd23940cd29517e2c87bb523",
+        "fdk_pos3_000300.tiff": "73f6f726430826e61b3e2e684b75b0367e3aa2bfcd858c96ac7beb6e8d3cb827"
+      },
+      "shell": "S34",
+      "pieces": [
+        "K73",
+        "K39"
+      ]
+    },
+    {
+      "specimen": 6,
+      "record": 2686726,
+      "zip": "Walnut6.zip",
+      "checksum": "md5:ac43a40e5858bd7437ce706d5129dc93",
+      "inputs": {
+        "fdk_pos1_000200.tiff": "2e90d7dffc0aec149ced430aabcdffdd6e784ecd12d9127161c34d03d7afd38d",
+        "fdk_pos3_000200.tiff": "012838df59232838c88d59a71b02ceeabd275d87fe7a0988a4ced7718d8ad0c2",
+        "fdk_pos1_000250.tiff": "18b830ec34f917734979b589885282b527126d0eb18dde6b60333dcf65000f9c",
+        "fdk_pos3_000250.tiff": "2f62fddaa91595eb05974c11a8867f629b64046c39c3d5e49446743ca7d900ed",
+        "fdk_pos1_000300.tiff": "2d04284e758318525284058393643b716978e107b370f35dfe0935a50db08400",
+        "fdk_pos3_000300.tiff": "f6a055933b55ed9f80389e8a3ecc36912e65509271aaa08de0579e8079993e67"
+      },
+      "shell": "S12",
+      "pieces": [
+        "K46",
+        "K78"
+      ]
+    },
+    {
+      "specimen": 7,
+      "record": 2686726,
+      "zip": "Walnut7.zip",
+      "checksum": "md5:86b555a3a440abbefbd6543a5c72878f",
+      "inputs": {
+        "fdk_pos1_000200.tiff": "b6de8cbe9fb2848ace5e2466c91b5ac94ed5b38e98886135e3bc3e896c180d20",
+        "fdk_pos3_000200.tiff": "e56e984151798db28df59800185f6cacd3fd132919479c68572fe761fd4da06d",
+        "fdk_pos1_000250.tiff": "f75785743a91e3216546ef9ba694450ae9d05bc05af1f9e38967a6807c165d36",
+        "fdk_pos3_000250.tiff": "5956fd42753f0a0c9a66209e4338547e962bdcfba8a1a179b2fcbeab6998cbe8",
+        "fdk_pos1_000300.tiff": "216c87edae9a9b157866be71fa0da79699489eddd16d4fb08840e4892d8929d5",
+        "fdk_pos3_000300.tiff": "4baaef1802a92c3123decba2f977096f2e3be0724a9a214136c09f138e0e8a30"
+      },
+      "shell": "S11",
+      "pieces": [
+        "K75",
+        "K01"
+      ]
+    },
+    {
+      "specimen": 8,
+      "record": 2686726,
+      "zip": "Walnut8.zip",
+      "checksum": "md5:1916468383f78531a07320fd944f90ad",
+      "inputs": {
+        "fdk_pos1_000200.tiff": "35ab00343f485939aa3d5881c640b65547e9094f3344b89364ac0caa28b2f52d",
+        "fdk_pos3_000200.tiff": "6f31a20d86b0c794b46c1b4d053b9329239b85a1e24ddc5e6d9286324828fbb4",
+        "fdk_pos1_000250.tiff": "a87ee82e7b96d7760167c3f9ad214e8fbab7cc7b3892788bf2ad6a487dbde32d",
+        "fdk_pos3_000250.tiff": "de465a2371abab607f7dea37a53aae9f8eb31504113f4f0ae65ea8aea9d103da",
+        "fdk_pos1_000300.tiff": "3f1ae704577b1b8d6a88a34bf7ac181808770ce2d687ff587ab4d5a7ead41f31",
+        "fdk_pos3_000300.tiff": "b0be2766ca13a663db8438cc244040442e024e0b9092d49237f5a7b5dca008db"
+      },
+      "shell": "S05",
+      "pieces": [
+        "K52",
+        "K57"
+      ]
+    },
+    {
+      "specimen": 9,
+      "record": 2686971,
+      "zip": "Walnut9.zip",
+      "checksum": "md5:5ea3d60b371d2a81f0aa620b3cad050f",
+      "inputs": {
+        "fdk_pos1_000200.tiff": "fbfd60c0b202537126161db10e86a85af65b07944dfe2221d6856aab2133469c",
+        "fdk_pos3_000200.tiff": "90e98b1134bf25c1b1d7ec243046a22e43248724d3504f5c066b095ba398c9ef",
+        "fdk_pos1_000250.tiff": "04052c1b663177bc39475c9c918d45511452ef9d1c120d281bd0c3b5f8f518b1",
+        "fdk_pos3_000250.tiff": "c468d75e170e2af5ae13ea9d8252e45d4ddfd1a2040106b528e5e7ae38355cd4",
+        "fdk_pos1_000300.tiff": "ff5d88567c533125a9a300677a8036dec9783bfc75856773cf61f162a15d59dd",
+        "fdk_pos3_000300.tiff": "eb5ae4ea4b8d21abc55b52c5e2377525f76f0d4531159efbdd505492518887e8"
+      },
+      "shell": "S32",
+      "pieces": [
+        "K34",
+        "K06"
+      ]
+    },
+    {
+      "specimen": 10,
+      "record": 2686971,
+      "zip": "Walnut10.zip",
+      "checksum": "md5:5debc73f5961e70cc12ef91ee425857c",
+      "inputs": {
+        "fdk_pos1_000200.tiff": "fd0fb5de49756896aa3b9c44c886eafd31f01f11dc75d28943825b974866e948",
+        "fdk_pos3_000200.tiff": "63e118d153b87b77b958adb90d0b552c1edf79571219ab756318db6ada996506",
+        "fdk_pos1_000250.tiff": "5e2118af0ceb97873a2ce8a02df2676cb24be7cee4d7ba68b9b13618b58b00aa",
+        "fdk_pos3_000250.tiff": "be70e67eebe2a60d806905413f44e3a6b3f96b80fb6a32c4ada29b4d25ee361c",
+        "fdk_pos1_000300.tiff": "26cb0376f18b99da4caacb64421129587be9d3c10ae915f0602e1b16d5d0757d",
+        "fdk_pos3_000300.tiff": "9a3ac6e990d69c88347b4b1d769df1d08638b11ecbc488dfdbd24e3f6fca5794"
+      },
+      "shell": "S31",
+      "pieces": [
+        "K17",
+        "K53"
+      ]
+    },
+    {
+      "specimen": 11,
+      "record": 2686971,
+      "zip": "Walnut11.zip",
+      "checksum": "md5:1c4075d21cdce0ccf738cae352e6c370",
+      "inputs": {
+        "fdk_pos1_000200.tiff": "39c25d4742aefaae196444f95378e5211a515eef500a40d1f17ea97dc0c8071a",
+        "fdk_pos3_000200.tiff": "2d351f5797f075366ea3445173d7bc32b3a5fb0c8ab868c91859b2967e40ef6f",
+        "fdk_pos1_000250.tiff": "711f795f50b09eaa96722015a5c40d29b650888ef06e92e8fba1ec44a125e140",
+        "fdk_pos3_000250.tiff": "570b5a00022c5bfcdceb4e24a7cf63313bc8404852457c03a1867a0b777e4c4b",
+        "fdk_pos1_000300.tiff": "0192355d4cb5a1b889f54cea620be99fb6f59d1c953f3316edb87cfc941334e2",
+        "fdk_pos3_000300.tiff": "1218cac49bf06eb228541c473888c896a6f3b98df97d2ff6bbc47212806d7f1f"
+      },
+      "shell": "S33",
+      "pieces": [
+        "K23",
+        "K72"
+      ]
+    },
+    {
+      "specimen": 12,
+      "record": 2686971,
+      "zip": "Walnut12.zip",
+      "checksum": "md5:248f7b1f74a33a0d57bf105d465ce104",
+      "inputs": {
+        "fdk_pos1_000200.tiff": "b5374f50a5ddaeffd0e4f715646b844e65bc4d2df1904157d006e5164de7b0ef",
+        "fdk_pos3_000200.tiff": "97dfba45f270bc9c0d1e9e7638b12cb383d756173c33a416dc2bc3cdf064ae61",
+        "fdk_pos1_000250.tiff": "613b4679ca2029f7f1911a22241914f967c95018845043347ea7c40551a52482",
+        "fdk_pos3_000250.tiff": "be12b3f268818f68cac3d96226efafd1ea64df84165b5474a3b1011257c9b202",
+        "fdk_pos1_000300.tiff": "2cbef20dd2f232c85655572ab688b37a78810b159e51be977841f8a853df2863",
+        "fdk_pos3_000300.tiff": "2245a05b6baaaf7c5b06d0ca9c73571a9d6ace0ff68a2183e7bf7b6b82322874"
+      },
+      "shell": "S23",
+      "pieces": [
+        "K59",
+        "K02"
+      ]
+    },
+    {
+      "specimen": 13,
+      "record": 2686971,
+      "zip": "Walnut13.zip",
+      "checksum": "md5:033559564f4eedcc7d1371911cf69b8e",
+      "inputs": {
+        "fdk_pos1_000200.tiff": "a88a137d54fff3fdd802465b56b140d11fb16b3f7a0e00f79a891a47cc33def0",
+        "fdk_pos3_000200.tiff": "5cd3d6bf742bd34cc77f7d6916631d3346b3bd34010cccbe0684bf7665aca121",
+        "fdk_pos1_000250.tiff": "e39ba69230c22bbbc5502c74775a924cbadc894756099cfd2f73e43f1751b8ab",
+        "fdk_pos3_000250.tiff": "ad47084b21d38bb03540aa6a82925f8140108d8df4a8e004c200ed5018c609c5",
+        "fdk_pos1_000300.tiff": "2dd038acdbdcc32725beb038f0ed47bdceb16cdfaa674ae6ef54d21416fa6cf0",
+        "fdk_pos3_000300.tiff": "073034d17faf9fed695706292ee08fea06dca9dd7191e7fa0ecaed9ce4f1926e"
+      },
+      "shell": "S36",
+      "pieces": [
+        "K42",
+        "K83"
+      ]
+    },
+    {
+      "specimen": 14,
+      "record": 2686971,
+      "zip": "Walnut14.zip",
+      "checksum": "md5:d9011423339fdb55c8ab53775f02da50",
+      "inputs": {
+        "fdk_pos1_000200.tiff": "08034c123f8c792c5a243d3f4a77471ebb90bfdaab68f09110b6fa066da63446",
+        "fdk_pos3_000200.tiff": "550d61298a66dc66eba25cce4b0550b5cf9bf35b997eded0e4ebb3f8e3a04e69",
+        "fdk_pos1_000250.tiff": "be16b46fbcd18b43fc7349a70ddaf88ad3cd2997182bd28f98ccc0d5bcf8bd34",
+        "fdk_pos3_000250.tiff": "4895c699513d72b9dd8aefd639e87bb7af483aa781ec8a4bca070e95d70a97f8",
+        "fdk_pos1_000300.tiff": "451356cfa37d51b0c511a767cd7b2d358f63143252c07d157bedbcfbac66d18b",
+        "fdk_pos3_000300.tiff": "a229435426de7fa7edcadc76da4d4de92bd710f08c5ecf6ce6883afab4a93266"
+      },
+      "shell": "S02",
+      "pieces": [
+        "K48",
+        "K18"
+      ]
+    },
+    {
+      "specimen": 15,
+      "record": 2686971,
+      "zip": "Walnut15.zip",
+      "checksum": "md5:98274775d0599397e1b2d2c76ac850bc",
+      "inputs": {
+        "fdk_pos1_000200.tiff": "d0ef26dee4af3ff52b03f39d6b32be16ad6b0d76aa9f0bf2bd8c1a8d735a4c1b",
+        "fdk_pos3_000200.tiff": "cb6208782151f4c3d835f8e47336e6e19b088e2dd8b2465276f6970bfa21aee0",
+        "fdk_pos1_000250.tiff": "e5fc862c14a0bd20652f766fed841c82c013edc02993a9b5653046444cfdf894",
+        "fdk_pos3_000250.tiff": "8d20770b879f719fbab9d44729dcbd8ede7a1512125728e666e72161de033b62",
+        "fdk_pos1_000300.tiff": "cda388002a8a5243f7b727ab8d2c5ba5f64441fd6cd9d6cf31c7ab35ab29e684",
+        "fdk_pos3_000300.tiff": "8dce0a20e99dde878e466288ca55c62fbc8b20806d340413b30782418633278d"
+      },
+      "shell": "S04",
+      "pieces": [
+        "K71",
+        "K14"
+      ]
+    },
+    {
+      "specimen": 16,
+      "record": 2686971,
+      "zip": "Walnut16.zip",
+      "checksum": "md5:a30cbae73971ff4af2b6945111cd0095",
+      "inputs": {
+        "fdk_pos1_000200.tiff": "a765f63c427975084957cebac185bc247448906b567fd6120957813e715fac7c",
+        "fdk_pos3_000200.tiff": "918552662dff4b102e7edd6d7db6bfc9e31bf61031c031ba5ab04cd02fe2ec8e",
+        "fdk_pos1_000250.tiff": "f9f67ce73ab8877f39de4ab38dffc23d33966c3edc3a74d1201fa4d6b2c2a964",
+        "fdk_pos3_000250.tiff": "d23e640a11fa0c5b61335a41e426f86fa88a5c5be37a34448ee012264c782383",
+        "fdk_pos1_000300.tiff": "ab53087a6f3666666fd4520b8b9b458935cf65e524fa855e944a05b4e5115f06",
+        "fdk_pos3_000300.tiff": "4c44ee94fda2f11727a05411821a6e57d07f1235aa7b38711e49af7bfe774233"
+      },
+      "shell": "S17",
+      "pieces": [
+        "K56",
+        "K29"
+      ]
+    },
+    {
+      "specimen": 17,
+      "record": 2687387,
+      "zip": "Walnut17.zip",
+      "checksum": "md5:070fa9fbcbca63198a08ad491af6bd67",
+      "inputs": {
+        "fdk_pos1_000200.tiff": "32626ac919bef767f4a1a5b5c65d29f1d937b8f279efa84b1977fab9a52075dc",
+        "fdk_pos3_000200.tiff": "6141e11154eb92ea4bd1d96905fbab37e2e563becf79b22a9f958351576b08b8",
+        "fdk_pos1_000250.tiff": "2de7388fe213386d7d0bff638bccd028888abd931f76dfa3ecab51c8c93c27d2",
+        "fdk_pos3_000250.tiff": "6a01a20e3db966a6a004885ba09fd57d34a2033c80b9bf82aaa79befe3b98ed2",
+        "fdk_pos1_000300.tiff": "85bb30908950e4cd1f6ed0a52d65c2cad6f99f1e1b3bd8ab07448a2240f3258c",
+        "fdk_pos3_000300.tiff": "478814494109d4b7df261c277abc1812cbb2f68fa064f0b1320d65c564f239b1"
+      },
+      "shell": "S13",
+      "pieces": [
+        "K20",
+        "K07"
+      ]
+    },
+    {
+      "specimen": 18,
+      "record": 2687387,
+      "zip": "Walnut18.zip",
+      "checksum": "md5:5e30c125747a8fb42dd7ddcf087b9d78",
+      "inputs": {
+        "fdk_pos1_000200.tiff": "b1a402b2a34aec8eb2ffdc586adc0dfee5bab9dcff8319bd209f0aa345d83152",
+        "fdk_pos3_000200.tiff": "c0c54541f892a6f26afb3562adaf6694ce0169228b2ec6573413e72a04feaa51",
+        "fdk_pos1_000250.tiff": "e1651b29a5c6aa2515de0460f8a8d20c95f134ad843dad86fd6f33d74dd06c35",
+        "fdk_pos3_000250.tiff": "16259f7f30baea3c6a962a3bcf6f9aca7852770151ddd7b50feb1faaf70fb08f",
+        "fdk_pos1_000300.tiff": "e558deca360d05256be01783b7302822c96d233ca898565d255620291532f77e",
+        "fdk_pos3_000300.tiff": "0bfb241c70eee00991f33b1086e09e66c1357da0997910dbbace786488d0beb9"
+      },
+      "shell": "S41",
+      "pieces": [
+        "K67",
+        "K74"
+      ]
+    },
+    {
+      "specimen": 19,
+      "record": 2687387,
+      "zip": "Walnut19.zip",
+      "checksum": "md5:17de3ed2e0b798692dab207d34f45319",
+      "inputs": {
+        "fdk_pos1_000200.tiff": "e0c809982c65221c3f7584b7caa006fd8d542558f38489c941a6ea0f8cff4aab",
+        "fdk_pos3_000200.tiff": "1377a1101155a812a1ba096efd8b83fbfd49fa278dd2d50e473fcc57d400aa8b",
+        "fdk_pos1_000250.tiff": "3fbbcd5f138609406ad279febbe926b3461f5e2e573f69913a7a63563c18e28b",
+        "fdk_pos3_000250.tiff": "d858b58caf41b2ec72960e2c66fed36762718665d7325fa746796b6eea717a24",
+        "fdk_pos1_000300.tiff": "c1238e6077994cf297a990888b16c17fa06b30fa256cfb32c93305002870734a",
+        "fdk_pos3_000300.tiff": "392ff2a83d4f754b2a90726a1b144a14c03a0be42d5a9ccc93d89b177ab8f33a"
+      },
+      "shell": "S03",
+      "pieces": [
+        "K19",
+        "K12"
+      ]
+    },
+    {
+      "specimen": 20,
+      "record": 2687387,
+      "zip": "Walnut20.zip",
+      "checksum": "md5:737651f9089f7a632b37328bc1fe8daf",
+      "inputs": {
+        "fdk_pos1_000200.tiff": "f9b9966cbd3080434f4ba56f4f493a5a13092225903bbe34cdd782c1c7aab57c",
+        "fdk_pos3_000200.tiff": "0ac31340d5ceb696451e6cd290d6edeac7f316b8257b931e897b61e712d5b1e0",
+        "fdk_pos1_000250.tiff": "3adeec739cc7c0a140543df1ec0ab69ecfc67b66183ecdaadd51599d51e5c41f",
+        "fdk_pos3_000250.tiff": "4c159e53bc4c0e8ac207f02f0c047d5d302dc9c06f748562ac6f22183d9df59b",
+        "fdk_pos1_000300.tiff": "b89f4e4cc1cfc0ad663aa8cf05651b9ca06b34d72082f704030e714aa3c56073",
+        "fdk_pos3_000300.tiff": "62c3780a860f450a6fab7e0c64789499ebc045934ac2d64dcb96d17de26e0706"
+      },
+      "shell": "S06",
+      "pieces": [
+        "K49",
+        "K32"
+      ]
+    },
+    {
+      "specimen": 21,
+      "record": 2687387,
+      "zip": "Walnut21.zip",
+      "checksum": "md5:312c5ff99009edce3d64af976a5e6ab0",
+      "inputs": {
+        "fdk_pos1_000200.tiff": "677a9a0560094f0cbc8cb74c5c10308e77021e76f85613cb3b971c29d5708409",
+        "fdk_pos3_000200.tiff": "1089a30a4e75ca644f5588026567b74443610db267cf7bc16d291216f1054091",
+        "fdk_pos1_000250.tiff": "245005861b4d0160cead0c79edc8b7baa38ca7a21e1d56a0417e6c2b65145d14",
+        "fdk_pos3_000250.tiff": "2240ca0b8336b0357328f2074301c2dd6331239715dfcb3f2fe58c7f15ee48ec",
+        "fdk_pos1_000300.tiff": "0e0835a8315285f2d8f073c2d11107433fb4ede43ed067ddc854e92c7e643634",
+        "fdk_pos3_000300.tiff": "2c5e2dc38138238de110ca3ca291ba111776455647aebfd0ebfb8208fc238b39"
+      },
+      "shell": "S18",
+      "pieces": [
+        "K51",
+        "K77"
+      ]
+    },
+    {
+      "specimen": 22,
+      "record": 2687387,
+      "zip": "Walnut22.zip",
+      "checksum": "md5:c165fee27e28dc21ced4af0e3f47a3c7",
+      "inputs": {
+        "fdk_pos1_000200.tiff": "dae4085695f493f287f7c4ac1d3eaf7124f5d1d5b1f9d348955ffb7281c26dc4",
+        "fdk_pos3_000200.tiff": "82aef1094c621e1d5cfaf6d70f73ae2b92936ebf6f88eddffdf026015b588141",
+        "fdk_pos1_000250.tiff": "d401ad7c5063ee06068a6b80096cdf505ae8cdd7d1a2209c98744ea55cdfd64c",
+        "fdk_pos3_000250.tiff": "781bc5e11a66d9ce5490bf5954833960267e8209c481d33454529c4165099e1a",
+        "fdk_pos1_000300.tiff": "059941886d401006dbcb585245e119814b3113c93ba0928091e75c290c2175c4",
+        "fdk_pos3_000300.tiff": "6b3a11e6082bfe8aa0f74addf7f70add81e106a885b74d0affaece1de9357842"
+      },
+      "shell": "S27",
+      "pieces": [
+        "K44",
+        "K24"
+      ]
+    },
+    {
+      "specimen": 23,
+      "record": 2687387,
+      "zip": "Walnut23.zip",
+      "checksum": "md5:b364a23e7f0880806b77b2aca9d60475",
+      "inputs": {
+        "fdk_pos1_000200.tiff": "bd3fca6e3380aa050fb36e4d962db41a679709605c69f53aff7c8612b5763d5f",
+        "fdk_pos3_000200.tiff": "b9a8890b3bf9cde53ffe214934363e9b7e9e8c4d9f4f100536a5144ce92f90a3",
+        "fdk_pos1_000250.tiff": "14ffda2d2d8610c92f53a61d3944e8cafebb94b6335cf30999a28d153453f3a0",
+        "fdk_pos3_000250.tiff": "04ba07411140c8e4e9dad457269a8beec262b83428d5271f37b85e8fd336a5a7",
+        "fdk_pos1_000300.tiff": "f8f16fc8d05615f2dc9ca06718985426409e339c4df8ff282830bfcb2c70e19b",
+        "fdk_pos3_000300.tiff": "e7782934e28c14e2e5a665b2469d3ded8a72e93903211639dca9017429aee169"
+      },
+      "shell": "S25",
+      "pieces": [
+        "K35",
+        "K10"
+      ]
+    },
+    {
+      "specimen": 24,
+      "record": 2687387,
+      "zip": "Walnut24.zip",
+      "checksum": "md5:8eea79e34559688cdd666f1e16421c37",
+      "inputs": {
+        "fdk_pos1_000200.tiff": "69bcc40fcdc72cf28ae8402be86f7c73f8b081411282aa4483b8b18394203402",
+        "fdk_pos3_000200.tiff": "f802a0cb6f2ab64ba664f163ef839b23def35c3d45d665f1b94731c3427decce",
+        "fdk_pos1_000250.tiff": "6142c9585187ccba47ad55a76c65e74ee7243e8b21e8e58987c54db985bd7a24",
+        "fdk_pos3_000250.tiff": "7d8e80bbc06b9a58dd56f16d2b5a38dbcf4d6241e313a90ce3cd4f43a8b8866e",
+        "fdk_pos1_000300.tiff": "2c79ee28488e6e5e1bcc739b73cafd634771db03ce3f5e106afd5fe08d0a552a",
+        "fdk_pos3_000300.tiff": "623e62810671a67ca2417ba79cafca6447968f2ed49462374a878c5f1da676d6"
+      },
+      "shell": "S10",
+      "pieces": [
+        "K15",
+        "K84"
+      ]
+    },
+    {
+      "specimen": 25,
+      "record": 2687635,
+      "zip": "Walnut25.zip",
+      "checksum": "md5:3726c0617c5d39eac580c7813966364f",
+      "inputs": {
+        "fdk_pos1_000200.tiff": "e1ffcf242f28322a4b9b402f46e0b57d3042cfcc1d74123fabac7799fec61af9",
+        "fdk_pos3_000200.tiff": "fd697b3db1e8452f293ec85441776910b6fe602ed86df1d5a70b0e9abb6fabfd",
+        "fdk_pos1_000250.tiff": "486446b7e0f26de6983aef0c81edd4abf30e5e1ff345f4f3dbc4ed74a044dc15",
+        "fdk_pos3_000250.tiff": "a8183fffec33f93729f2d9cc88518040ddd1740b90b77b574219e4c279490e34",
+        "fdk_pos1_000300.tiff": "03d0f3e60d00adbe2b0d4793c6c3a83aed792b77bcc6fdbe681274e1d039ebef",
+        "fdk_pos3_000300.tiff": "e0b940d263ab9741c330bb049230063df3ee246738dbd8e8709ee77f208a990d"
+      },
+      "shell": "S15",
+      "pieces": [
+        "K64",
+        "K05"
+      ]
+    },
+    {
+      "specimen": 26,
+      "record": 2687635,
+      "zip": "Walnut26.zip",
+      "checksum": "md5:7655feeca6e9d9ead0f33aa0bbb6d572",
+      "inputs": {
+        "fdk_pos1_000200.tiff": "45d4586d43bd7e34a53772cc83298a7361388b00e33e6864529b2f06b1166fed",
+        "fdk_pos3_000200.tiff": "2791ddcad21871af6b59a6ada8bb832216a15b889d4a118eb6a3812fea78aebf",
+        "fdk_pos1_000250.tiff": "4bca3638d722db457fb57e40ac5a82a61014cdd9df5f47a5ce40f3ea7f7ec48c",
+        "fdk_pos3_000250.tiff": "fac425cae27b596f3997643e4cdc0a9c170da80597918d2e1c119c5e6efa803c",
+        "fdk_pos1_000300.tiff": "f86937c0a22b52ddd26642d79a8b21dd4b2fb47d73736cf1fbd8fe3f59126f83",
+        "fdk_pos3_000300.tiff": "38c3f68c9e83bc4ab0665c09fc5827667d0889466f17736f5f782576f7a79538"
+      },
+      "shell": "S29",
+      "pieces": [
+        "K69",
+        "K47"
+      ]
+    },
+    {
+      "specimen": 27,
+      "record": 2687635,
+      "zip": "Walnut27.zip",
+      "checksum": "md5:de363ccaca5be1862e2b2a02c1da4d5f",
+      "inputs": {
+        "fdk_pos1_000200.tiff": "bc96f1a69bf292d3c69b81d9b73655a28b2509542838a2249105a29056639e67",
+        "fdk_pos3_000200.tiff": "c565e936f0082c55878bd51ffd7520fae3da1a879f620744858c6767f37466f6",
+        "fdk_pos1_000250.tiff": "214e8a4a49a028639c20042aec6776d217ebf5d135637a62efee0d76d7a909b7",
+        "fdk_pos3_000250.tiff": "6bc18fe67e89bfb206239e91430f97fd513d623e00431e4fc4cba2af9eb5d3a1",
+        "fdk_pos1_000300.tiff": "887385eaf5dae94d9b42edaed715542c93bf1a366027e488ad8da9916b6f6db9",
+        "fdk_pos3_000300.tiff": "fccd54f2aa9a80e95d160db377c09346259983776a805781a033e521a02c8597"
+      },
+      "shell": "S21",
+      "pieces": [
+        "K45",
+        "K08"
+      ]
+    },
+    {
+      "specimen": 28,
+      "record": 2687635,
+      "zip": "Walnut28.zip",
+      "checksum": "md5:720acc52dfd6b62829ef3e3e7c7aad2f",
+      "inputs": {
+        "fdk_pos1_000200.tiff": "88127e7cbdf3a447289cb854225b68758bc434b0644f03b27689bd3d3a0b0fc0",
+        "fdk_pos3_000200.tiff": "c8921ea40b77bf79df60d125f1f18c3131a81a11400427931b0f231d684091c5",
+        "fdk_pos1_000250.tiff": "108eb43d7966810dc3d1787e359e4cec381bcd87e90c8ecba5ed50987fa752a1",
+        "fdk_pos3_000250.tiff": "b43755a852b9bd3e76320ff7c1a5511a2efa65749209a93821ba35712fb3d765",
+        "fdk_pos1_000300.tiff": "ddd159a6d532cd62d70abc7c1c6f76807209e903c21c5f643572a74026dfa91f",
+        "fdk_pos3_000300.tiff": "955fba4ce171bfbc07c0170ccf0c348cbe801d1303c13710ab0160a4571a25e1"
+      },
+      "shell": "S09",
+      "pieces": [
+        "K43",
+        "K31"
+      ]
+    },
+    {
+      "specimen": 29,
+      "record": 2687635,
+      "zip": "Walnut29.zip",
+      "checksum": "md5:73dda3e48c62a947ae1c7478e59297d7",
+      "inputs": {
+        "fdk_pos1_000200.tiff": "08d3587c3d554cbef5c1151f62d67e5980792080dc3b3b4d42996e19b7c71436",
+        "fdk_pos3_000200.tiff": "5cd4dc628ac644a648faf2522802d36a08e0803106a6b8a674a8041fe3ef7fb7",
+        "fdk_pos1_000250.tiff": "6297818b23a7dd6ae330569281823c91972b20147f6c30168061206fc0873465",
+        "fdk_pos3_000250.tiff": "7b0fa7df6a97c8b74b5738314aa2b5d64c0a34d333fd83ce78eb7278b52908a5",
+        "fdk_pos1_000300.tiff": "1762173835549432763b166af3ac9ba236037d722c8e1e8b6fc57022fc0c195b",
+        "fdk_pos3_000300.tiff": "2ee37de792a2f0f0360b7651c7f2e147d234980965d3ad89950425666c091519"
+      },
+      "shell": "S26",
+      "pieces": [
+        "K61",
+        "K66"
+      ]
+    },
+    {
+      "specimen": 30,
+      "record": 2687635,
+      "zip": "Walnut30.zip",
+      "checksum": "md5:75d91a1870135f103f0ee84731c2a64e",
+      "inputs": {
+        "fdk_pos1_000200.tiff": "b825da55c39c3f8e7ca09a82743baeca254be8088e074f08c1b5b172bc4cf249",
+        "fdk_pos3_000200.tiff": "24ff88d56cca76d51b941cc62721cfa394dfac5f3a70f66af600ee9f93f755a7",
+        "fdk_pos1_000250.tiff": "717817c31d702cfc1cf98678ebb35623b5118c0f7b77f21d53c3f061aeaf0caf",
+        "fdk_pos3_000250.tiff": "f825363976d5fdd8ad259a2a0c2d74aa59abe4c35a4ac033bc3429f9a932c4c4",
+        "fdk_pos1_000300.tiff": "7e599deb5b81d2d44bfa0e043121d605d049700394c76a966e1eb08d64080f36",
+        "fdk_pos3_000300.tiff": "5d510fcee0556b4cac8e9a2b0f24b4ae170c0c12b0749c672cab05d0b6a76103"
+      },
+      "shell": "S14",
+      "pieces": [
+        "K62",
+        "K16"
+      ]
+    },
+    {
+      "specimen": 31,
+      "record": 2687635,
+      "zip": "Walnut31.zip",
+      "checksum": "md5:3a3cd99f32b651ffa82665beff51bdd4",
+      "inputs": {
+        "fdk_pos1_000200.tiff": "0c084e62a783731150e685d22e07b6d16ec1f56adf06168f083bc76457563a57",
+        "fdk_pos3_000200.tiff": "c26d96621d1f77601eef261d1af9d9a5aad8f34c2e72d090e904ceeae5a673d2",
+        "fdk_pos1_000250.tiff": "4c4c815125095450bb7880e025dc8557e7e57db789d3653d5286bb69f739a98d",
+        "fdk_pos3_000250.tiff": "4c6bd15e558b17ad8fffcc65238e3bcc5a49afc073366cd1c4d2aa1121584fdf",
+        "fdk_pos1_000300.tiff": "678a2f043cbd8b61f08efcea5de178fc45db4eb16d85cd9d5c2fc72ecddd1fa1",
+        "fdk_pos3_000300.tiff": "d464a7a2ed47574e26c34ea7dff07152c639e19b8655cc030904c2d5763d93e0"
+      },
+      "shell": "S42",
+      "pieces": [
+        "K55",
+        "K21"
+      ]
+    },
+    {
+      "specimen": 32,
+      "record": 2687635,
+      "zip": "Walnut32.zip",
+      "checksum": "md5:8b511c8a9cdd313dbeab6e4b60eb37b4",
+      "inputs": {
+        "fdk_pos1_000200.tiff": "9fc7afc82c1411d71259a8737370ec18137b0066899b6009ac2147c1ab168db3",
+        "fdk_pos3_000200.tiff": "ffc914a375bea2c1b8408965918a9431dfff569dd29081180415b26ddd7fc2ee",
+        "fdk_pos1_000250.tiff": "9e04932f6184d93b43a0290ee9dd443023dde0fe984d55b6364d645e410f6fff",
+        "fdk_pos3_000250.tiff": "22055c3cb242a4b7d244deabe1adf709810f7bf572bf868dcf2997f359cb2f74",
+        "fdk_pos1_000300.tiff": "ece5e4be129e2ce1c0f49aa56692ac7a4acf700723347baf6168ecf1daadc4fd",
+        "fdk_pos3_000300.tiff": "ff418bb5f1f2fa99215561e1a3d963ac1964f709a13e68a1fa746505fc4e9032"
+      },
+      "shell": "S39",
+      "pieces": [
+        "K33",
+        "K38"
+      ]
+    },
+    {
+      "specimen": 33,
+      "record": 2687897,
+      "zip": "Walnut33.zip",
+      "checksum": "md5:f830d5dcba903ab2628539254f651ccb",
+      "inputs": {
+        "fdk_pos1_000200.tiff": "71c70167eb25380700e49c13100a662040004d706a05959e2eb913780f8c74e0",
+        "fdk_pos3_000200.tiff": "ea9411a60d1e31adcff5cda82b09f545a6047c71be2e14d46d8c3809391ef3b3",
+        "fdk_pos1_000250.tiff": "c1196f3f2af69e27ed0903d931a43cfd3eb8e1fe76783bec5ffeef13b73ca298",
+        "fdk_pos3_000250.tiff": "cd13f468a722b7c3a21689cb09630c27817621b4afe043711687b55542b857c7",
+        "fdk_pos1_000300.tiff": "53f7d2ddd08701c07d43ace0929ad14052e23d13016017c696692da3cfb21556",
+        "fdk_pos3_000300.tiff": "036c210fd78bdc956b3109b40743aec4669daaa2f1735eeec9dee87542992061"
+      },
+      "shell": "S01",
+      "pieces": [
+        "K70",
+        "K04"
+      ]
+    },
+    {
+      "specimen": 34,
+      "record": 2687897,
+      "zip": "Walnut34.zip",
+      "checksum": "md5:fb0be2b47cb9a86652a605ee1452b077",
+      "inputs": {
+        "fdk_pos1_000200.tiff": "943ba4343f411af4beac6a4513699974d1434fe83d959f6b2ac0ca8480ab1cea",
+        "fdk_pos3_000200.tiff": "205e7b8f7357d69ba0ce3b45f4dc5a5edc1b278d3333119ca3e3ddb7d82c8dbb",
+        "fdk_pos1_000250.tiff": "19f7d8754e0aa6103570e0ac7ab000e1b14be0b47af69b99301f6041e1896b1f",
+        "fdk_pos3_000250.tiff": "685a8361c6632eb6ec4d2bfcf94c1b2695483aed2858bb9190523b0df71900b4",
+        "fdk_pos1_000300.tiff": "715ac01b28d01dc3814ea5a214cf6b52ca5f718d7dd78fbc1c82b5ef73e2a7dc",
+        "fdk_pos3_000300.tiff": "686ba381200085c23040104a5da16dbe96f7aec72aa5e6490274de534d29b7ac"
+      },
+      "shell": "S40",
+      "pieces": [
+        "K27",
+        "K30"
+      ]
+    },
+    {
+      "specimen": 35,
+      "record": 2687897,
+      "zip": "Walnut35.zip",
+      "checksum": "md5:655cd1fade700b79a95c7790a1322b59",
+      "inputs": {
+        "fdk_pos1_000200.tiff": "d15730cac4c15eae96212602f86ea8c7d9786ad094a3858320e5ad2450b014ce",
+        "fdk_pos3_000200.tiff": "139ae57f5460fe4dd052f13a63fb770111ce922986c3df5b9129967492c58a0c",
+        "fdk_pos1_000250.tiff": "5a793d7851c9739c508e86ce59dac466a422c79fe4e3834b38084015b37af130",
+        "fdk_pos3_000250.tiff": "762c70caeeb0165886822273efc3a376b67300d25e62bac515c9b51d7570dff6",
+        "fdk_pos1_000300.tiff": "1d5edc4b5da4736d5111cd559b75c0a3cc58c37fe7b56c63981235cc334b85fc",
+        "fdk_pos3_000300.tiff": "12cb023833e150ae4d62f756f98366e62b10b27561980e5d95eaae5f70285f8b"
+      },
+      "shell": "S24",
+      "pieces": [
+        "K63",
+        "K26"
+      ]
+    },
+    {
+      "specimen": 36,
+      "record": 2687897,
+      "zip": "Walnut36.zip",
+      "checksum": "md5:9e05df1b7cc71f2236cc3779cdb95312",
+      "inputs": {
+        "fdk_pos1_000200.tiff": "624e9ceab35296733007d3915c010c0d7a56991c527c189d9694796b766428d9",
+        "fdk_pos3_000200.tiff": "215444dff300497fe480f511a3c95ec0bdedf700387698103a10fdc2d650d659",
+        "fdk_pos1_000250.tiff": "dcd300e8a4f42406fddd48c0818eefc9e92a6eb8d3057296b79d8641941dd647",
+        "fdk_pos3_000250.tiff": "1cbbf49942cc3ef0964f76012c761331fdce55aaa0013ca0c25d5c52cc1c0dd2",
+        "fdk_pos1_000300.tiff": "421067881a1193e16d14421362c7fc18c87180aacef5d9b90a439a0fe9977613",
+        "fdk_pos3_000300.tiff": "dc966a608c4393b4615b74a65240bbbaf85b7e2ac9a5f70e895d641a8469f3d6"
+      },
+      "shell": "S20",
+      "pieces": [
+        "K58",
+        "K81"
+      ]
+    },
+    {
+      "specimen": 37,
+      "record": 2687897,
+      "zip": "Walnut37.zip",
+      "checksum": "md5:9266f859a8491988b5aae1a35a7cd44d",
+      "inputs": {
+        "fdk_pos1_000200.tiff": "b73627dcb3ba97070062b4832d612d5cd776156569d2cf4c27c2e086bd271af5",
+        "fdk_pos3_000200.tiff": "393d302309612642b911c378f3e03d9d4c7131009ebefef097492f65fb18ce77",
+        "fdk_pos1_000250.tiff": "83ad20deb7b8f7fec9c78b6f3a2fcd804fa0944cef7c6f04bd8416542d541faa",
+        "fdk_pos3_000250.tiff": "d4c9cb7bd319f72a575f457d33a9027c744c9216ec042821a1eca6739d928b3d",
+        "fdk_pos1_000300.tiff": "0212d53b9ce6cac9a52d9ead0da3c4cb58a15f27b6ad34267f3f4947937b67df",
+        "fdk_pos3_000300.tiff": "0cccb5fba0165e9cec1b293985055f95a17715c88d103af156368ef78ea84a9c"
+      },
+      "shell": "S08",
+      "pieces": [
+        "K09",
+        "K80"
+      ]
+    },
+    {
+      "specimen": 38,
+      "record": 2688112,
+      "zip": "Walnut38.zip",
+      "checksum": "md5:162f64f5229c4d6a0645d4cd52636b27",
+      "inputs": {
+        "fdk_pos1_000200.tiff": "d96458de2403b7a38ae08d5e9dbda3befd0f1414550caf772dd87e7b9498ad20",
+        "fdk_pos3_000200.tiff": "93e89548ded0120ff7a60c31ce506d689ef4c6d7b91578948235da29bbf5aae8",
+        "fdk_pos1_000250.tiff": "91cbff8cbecb3b186346ebb5e0bd100ac162ee769861b6b37d3d256b132051f3",
+        "fdk_pos3_000250.tiff": "a1466929a848f164b505e0c338e574102380edc97add409c7cce2d081c9e3bf5",
+        "fdk_pos1_000300.tiff": "45a2e114be0319b4b6b5afeac39644d674c83df0a3c4e4f360b185cd1ce0d6b6",
+        "fdk_pos3_000300.tiff": "30a76b5d84807fe2ae69ea0d7c7444b6045190c5a8e98f00f051745b5a5ac867"
+      },
+      "shell": "S22",
+      "pieces": [
+        "K82",
+        "K79"
+      ]
+    },
+    {
+      "specimen": 39,
+      "record": 2688112,
+      "zip": "Walnut39.zip",
+      "checksum": "md5:699f528e77c308e562d11408f61decec",
+      "inputs": {
+        "fdk_pos1_000200.tiff": "f7a65d3f8cc933aee41b8eab9fba75f6b5b2df0c18819de059666546d416a1c7",
+        "fdk_pos3_000200.tiff": "7ea2fcbf9615f897bd961874932de36e2802c5b70942aab1aff31c444f04cd02",
+        "fdk_pos1_000250.tiff": "ddcd048078d8637a04cd840da6f1ce677a8820ccc8c5f7d5fa57e193bd6b7599",
+        "fdk_pos3_000250.tiff": "1fb2daaee402492153e7184ef0919bf2fc9927343543da415070f2031d80e678",
+        "fdk_pos1_000300.tiff": "a18b68c11956af1f4b45449fe4880233f9ff8481c1692b67c4d86c0755aaa936",
+        "fdk_pos3_000300.tiff": "0af982147f894bba8dd13784c8f42b7c53047d2c8a67075cbd07914653c58a0f"
+      },
+      "shell": "S38",
+      "pieces": [
+        "K28",
+        "K41"
+      ]
+    },
+    {
+      "specimen": 40,
+      "record": 2688112,
+      "zip": "Walnut40.zip",
+      "checksum": "md5:2dc769c28476b34cde7061b026f4e713",
+      "inputs": {
+        "fdk_pos1_000200.tiff": "18d731e7edeefb0e01c9e598917fd369ae6c333daac6fc7caa11e37c9d37a207",
+        "fdk_pos3_000200.tiff": "afcc607ea5a53309302429da761b47c9681271ae95879c12941d141fb8789903",
+        "fdk_pos1_000250.tiff": "1ee4754344c0ac25c96ec9ccf8ad5bcd3821f28fe73479ac095d6c584251c35b",
+        "fdk_pos3_000250.tiff": "b842b21704c1e3aadb4985cdbc68fa479788bb6706b9db12a446a2d4d1570f8f",
+        "fdk_pos1_000300.tiff": "0d90f0b9a86268473d48cf329748b37ca2266518b5dd59c1f6dd7739add2be46",
+        "fdk_pos3_000300.tiff": "e9fc76267a05cfbdabf7f24327d247cc69d554843f4d80a7411148bd017c7ba4"
+      },
+      "shell": "S35",
+      "pieces": [
+        "K40",
+        "K76"
+      ]
+    },
+    {
+      "specimen": 41,
+      "record": 2688112,
+      "zip": "Walnut41.zip",
+      "checksum": "md5:4bd9211469589490fae73ec565e12741",
+      "inputs": {
+        "fdk_pos1_000200.tiff": "dcf84c7bb090f95e59fc95c33a262f7be8362eb18b492faaf1c37a3c315fec16",
+        "fdk_pos3_000200.tiff": "2f537ffe83f4ec8fe82e106297b5028c49b995d179f19b38d513991899ce1bf1",
+        "fdk_pos1_000250.tiff": "adaf94b9553b5027fb06f683423b9a8cd03464eeb95040d3cf680c7df9a2ddcc",
+        "fdk_pos3_000250.tiff": "ff68ba0a2aaedd9102fb1d2927ef3eea15d212c29ec5ae8a55f1d3fa9832a487",
+        "fdk_pos1_000300.tiff": "b521bf85ac249b4f7d42107a8a478326b803c2a2d7bb376ba8a12569863ba90f",
+        "fdk_pos3_000300.tiff": "2882443949cfc5e5dc988b74f2b4c069cdf78bb3ff2caa9be203c0e80d705462"
+      },
+      "shell": "S16",
+      "pieces": [
+        "K22",
+        "K36"
+      ]
+    },
+    {
+      "specimen": 42,
+      "record": 2688112,
+      "zip": "Walnut42.zip",
+      "checksum": "md5:5e04154a339f20cf34fd6d90d90a8d78",
+      "inputs": {
+        "fdk_pos1_000200.tiff": "0d2365139f9da24afb763b59ade112ae97fd10ef63979f68d9dac24908e5d619",
+        "fdk_pos3_000200.tiff": "0ec6229b0462db86c4188d8642ecb18afb195a045a8f62cf2f83906af2936044",
+        "fdk_pos1_000250.tiff": "ae05a02186a9e98d53db93f4ea3415fadea6039f2d4b9e5c629bd2988e119d24",
+        "fdk_pos3_000250.tiff": "9b23b8e99d50220e568812cbb127e672ecf0d397b471728f1722bc380d706385",
+        "fdk_pos1_000300.tiff": "d1fe447f5144f6cca90ba697e9832a7556e126b8d9af485dbe46adeb4d2567a4",
+        "fdk_pos3_000300.tiff": "3badc17d8f06f97f755be5fccfa9864f357406eba529d7db16b03e7a5414e586"
+      },
+      "shell": "S28",
+      "pieces": [
+        "K60",
+        "K13"
+      ]
+    }
+  ]
+}

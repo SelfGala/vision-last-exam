@@ -1,0 +1,9 @@
+{
+  "columns": 146412,
+  "individual_shell": 23,
+  "capacity_only": 69,
+  "locally_preferred_pair_is_correct": 16,
+  "whole_set_shells": 42,
+  "least_unused_reduced_cost": 0.9237766861914167,
+  "least_extra_cost_outside_angle_bound": 7.456801891326904
+}

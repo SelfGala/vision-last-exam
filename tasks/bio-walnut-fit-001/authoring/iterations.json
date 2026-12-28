@@ -1,0 +1,34 @@
+[
+  {
+    "time": "2026-12-28T15:22:05.567721+00:00",
+    "manifest": "b707c275b66623ded9dc0a293bab148269c61dc0495e6323cbe809f01e9a806b",
+    "model": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "web_search": 0,
+    "reward": 1,
+    "detail": {
+      "correct": 84,
+      "total": 84,
+      "shells": 84,
+      "max_deg_on_matched": 0.409838
+    },
+    "version": 1,
+    "submitted_inputs": false
+  },
+  {
+    "time": "2026-12-28T16:05:08.680129+00:00",
+    "manifest": "50336917a1be6d9a77f22f199b64cd5d4b790f8e7f9324c1b39c4e5300ef66ca",
+    "model": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "web_search": 0,
+    "reward": 1,
+    "detail": {
+      "correct": 84,
+      "total": 84,
+      "shells": 84,
+      "max_deg_on_matched": 2.851089
+    },
+    "version": 2,
+    "submitted_inputs": true
+  }
+]

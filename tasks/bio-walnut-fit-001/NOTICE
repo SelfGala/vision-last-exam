@@ -1,0 +1,13 @@
+Henri Der Sarkissian, Felix Lucka, Maureen van Eijnatten, Giulia Colacicco, Sophia Bethany Coban and K. Joost Batenburg. A cone-beam X-ray computed tomography data collection designed for machine learning.
+https://doi.org/10.1038/s41597-019-0235-y
+https://zenodo.org/records/2686726
+https://zenodo.org/records/2686971
+https://zenodo.org/records/2687387
+https://zenodo.org/records/2687635
+https://zenodo.org/records/2687897
+https://zenodo.org/records/2688112
+
+Took three sections from each of two acquisitions per specimen. Isolated shells and kernels. Digitally divided each kernel at a plane, removed a narrow strip, centered and rotated masks, then binarized and shuffled the files.
+
+CC-BY-4.0
+https://creativecommons.org/licenses/by/4.0/
