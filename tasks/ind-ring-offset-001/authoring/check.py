@@ -24,6 +24,13 @@ def digest(blob):
     return hashlib.sha256(blob).hexdigest()
 
 
+def read_pose(z, name):
+    csv = name.replace("rs_front_", "x_ref_").replace(".jpg", ".csv")
+    xyz = np.loadtxt(io.BytesIO(z.read(csv)), delimiter=",", usecols=(0, 1, 2))
+    i = int(np.argmin(xyz[:, 2]))
+    return i, xyz[i] * 1000
+
+
 def verify_zip(path, records):
     with zipfile.ZipFile(path) as z:
         for key, row in records.items():
@@ -32,11 +39,27 @@ def verify_zip(path, records):
             assert digest(image) == row["sha256"]
             frame = cv.imdecode(np.frombuffer(image, np.uint8), cv.IMREAD_COLOR)
             assert np.array_equal(frame[146:222, 80:160], cv.imread(str(ASSETS / (key + ".png"))))
-            csv = src.replace("rs_front_", "x_ref_").replace(".jpg", ".csv")
-            xyz = np.loadtxt(io.BytesIO(z.read(csv)), delimiter=",", usecols=(0, 1, 2))
-            n = int(np.argmin(xyz[:, 2]))
+            n, point = read_pose(z, src)
             assert n == row["row"]
-            assert np.allclose(xyz[n] * 1000, row["xyz_mm"], atol=0.0001, rtol=0)
+            assert np.allclose(point, row["xyz_mm"], atol=0.0001, rtol=0)
+            # Each release image is the second attempt in its slot and command folder.
+            folder = src.rsplit("/", 1)[0]
+            attempts = [f for f in z.namelist()
+                        if f.startswith(folder + "/rs_front_") and f.endswith(".jpg")]
+            assert sorted(attempts, key=lambda s: s.split("JointImpedance_")[-1])[1] == src
+
+        # Cross-check the labels across all repetitions in the two released slots.
+        for slot in ("1", "3"):
+            names = sorted(f for f in z.namelist() if f.startswith(f"kd-feb4/{slot}/")
+                           and "/rs_front_" in f and f.endswith(".jpg"))
+            assert len(names) == 75
+            points = np.array([read_pose(z, f)[1][:2] for f in names])
+            delta = points - np.median(points, axis=0)
+            labels = [f.split("/")[2] for f in names]
+            assert [command(d) for d in delta] == [
+                "aligned" if label == "0" else label.upper() for label in labels]
+            error = np.max(np.abs(delta - np.rint(delta)))
+            print(f"Slot {slot}, {len(names)} poses, max component residual {error:.3f} mm")
     print("Reconstructed all 26 images and poses from the archive.")
 
 

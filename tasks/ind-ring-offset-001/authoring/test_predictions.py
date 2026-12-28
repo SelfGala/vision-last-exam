@@ -6,6 +6,13 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 
+# No media. Generate controls from the ordering in the public instructions.
+ids = [f"Shot{i:02d}" for i in range(1, 14)]
+labels = ["aligned"] + [f"{axis}{sign}{n}" for axis in "XY"
+                        for sign in "+-" for n in (1, 2, 3)]
+patterns = [s[i:] + s[:i] for s in (labels, labels[::-1]) for i in range(len(ids))]
+order_only = [json.dumps(dict(zip(ids, seq))) for seq in patterns]
+
 root = Path(__file__).resolve().parents[1]
 tests = root / "tests"
 gt = tests / "gt.json"
@@ -15,7 +22,8 @@ entry = json.dumps(a) + ":" + json.dumps(target[a])
 exact = json.dumps(target)
 wrong = dict(target)
 wrong[a], wrong[b] = wrong[b], wrong[a]
-malformed = [
+rejected = order_only + [
+    Path(__file__).with_name("text_only.json").read_bytes(),
     None, b"\xff", b"{", b"", b"[]", b"true", b"null", b"{}",
     json.dumps(wrong), json.dumps({**target, b: target[a]}),
     json.dumps({k: v for k, v in target.items() if k != a}),
@@ -27,11 +35,11 @@ malformed = [
     exact + " trailing text",
     "[" * 1500 + "]" * 1500,
 ]
-malformed.extend(json.dumps({**target, a: v}) for v in (1, True, [], {}, None, " " + target[a]))
+rejected.extend(json.dumps({**target, a: v}) for v in (1, True, [], {}, None, " " + target[a]))
 blind = (root / "authoring/blind.json").read_bytes()
 with TemporaryDirectory() as tmp:
     d = Path(tmp)
-    for i, (expected, body) in enumerate([(1, exact), (0, blind)] + [(0, s) for s in malformed]):
+    for i, (expected, body) in enumerate([(1, exact), (0, blind)] + [(0, s) for s in rejected]):
         trial = d / str(i)
         trial.mkdir()
         pred, report, reward = (trial / x for x in ("answer.json", "report.json", "reward.txt"))
@@ -43,4 +51,6 @@ with TemporaryDirectory() as tmp:
         ], check=True, stdout=subprocess.DEVNULL)
         assert int(reward.read_text()) == expected, i
         assert json.loads(report.read_text())["reward"] == expected, i
-print("Verified", len(malformed) + 2, "predictions")
+print("Verified", len(rejected) + 2, "predictions")
+
+print("All", len(order_only), "prompt-order controls scored zero.")

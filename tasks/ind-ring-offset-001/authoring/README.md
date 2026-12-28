@@ -1,23 +1,57 @@
-# Robot command recovery through a fixture opening
+# Reading the programmed offset after contact
 
-## Independent reference
+## Two records for the command
 
-[Simonič and Majcen Horvat](https://doi.org/10.5281/zenodo.6364950) recorded the results of copper ring insertion attempts made by a Franka Emika Panda. Each attempt has a camera image and matching robot and sensor recordings. The target is a nominal displacement in the robot frame. The measured position under load can differ from the command.
+The [Franka Emika Panda insertion dataset](https://zenodo.org/records/6364950) includes a photograph and a commanded position log for each attempt. The directory names give the nominal offsets, in millimeters. For an independent calculation within the robot log, take commanded X and Y at the first minimum of commanded Z in `x_ref_*.csv`. Subtract the componentwise median within a slot and round to millimeters. This recovers all 26 labels using the selected trials alone.
 
-The release uses slots 1 and 3. Each has one example from every command class. Trials were screened to find a recoverable pair of runs. In each slot and command directory we used the second photograph in chronological order. The mapping in `source.json` lists the source names, SHA-256 digests, reference rows and reference positions. The visible patch uses rows 146 through 221 and columns 80 through 159, zero-based, from the original decoded color image. There is no resizing, per-image rescaling or simulated displacement.
+| Slot | Role | Trials checked using all repetitions | Largest distance to an integer on either axis |
+|---|---|---:|---:|
+| 1 | Calibration | 75/75 | 0.09 mm |
+| 3 | Query | 75/75 | 0.07 mm |
 
-The directory name supplies the nominal label. A second check uses only the three reference coordinates at the first minimum of commanded Z in the paired `x_ref_` log. The componentwise median X and Y within the complete balanced series gives the nominal center. Subtract that center and round the residuals in millimeters. Both sets of thirteen labels are recovered exactly. Using the aligned trial instead of the median changes the unrounded values only slightly. Relative to the aligned trial the largest discrepancy from an integer command component is 0.10 mm.
+The full-slot check uses each slot's 75-trial median. A 0.5 mm change would be needed to cross the nearest rounding boundary from an integer. The 150 checks concern the robot commands. The visual task uses 26 images.
 
-## Recovery from the released images
+We screened slot and trial combinations for a recoverable example. The selection rule for both slots is the second photograph in timestamp order in every command directory. Keep rows 146–221 and columns 80–159 inclusive, at native scale and color. `source.json` records the image hashes, archive members, reference rows and XYZ values.
 
-The copper and metal boundaries and the distribution of reflected light inside the opening respond to contact. The surrounding static material and the angle to each slot can dominate raw pixel comparisons. Subtract the mean image of each separate run. Remove each residual vector's scalar mean, normalize its length and compare by squared Euclidean distance. These steps emphasize changes inside the opening relative to that slot's typical appearance.
+## What distinguishes the commands?
 
-The nearest individual reference is correct for only seven queries. Each of the thirteen settings is used once, so minimize the total cost over bijections. To find the next best total, forbid each chosen edge separately and solve again. Every other permutation excludes at least one such edge. The lowest two costs on the release are 6.646211722 and 6.648627440. The second permutes Shot01 and Shot02. The margin is small. Changing any of the four labels missed by the blind agent raises the optimum by at least 0.047. A uniform permutation succeeds once in 13! possibilities.
+Subtract each slot's mean image, remove the scalar mean of each residual and normalize the residual to unit length. Compute squared Euclidean distances between the 13 queries and 13 references. Independent nearest neighbors give 7/13, so use the stated one-to-one constraint to minimize total distance.
 
-With the supplied RGB information, removing 3, 5, 8 or 10 columns at both sides still gives the correct answer. Using grayscale without cropping also succeeds. Combining grayscale with a five-column trim exchanges Shot01 and Shot02. This example depends on the imaging conditions and available color or spatial information. It is not a general calibration procedure for unseen fixtures.
+To find the closest competitor, forbid each winning pair in turn and solve the assignment again. Every alternative omits at least one winning pair. The minimum over these exclusions is the runner-up.
 
-## Trial and checks
+| Pixels used | Correct | Best cost | Next cost |
+|---|---:|---:|---:|
+| All | 13/13 | 6.646212 | 6.648627 |
+| Central disk, radius 28 px | 13/13 | 6.621060 | 6.635817 |
+| Outside radius 30 px | 3/13 | 21.971120 | 22.003422 |
 
-An earlier version with a wider field of view was solved using the gripper. This version removes that view and uses a different test selection and permutation. It was tested once with a fresh GPT-6.3 Astra xhigh agent that had only the final prompt, images and local tools. It reported zero searches and network calls. Windows had no separate network namespace. The agent compared displacements, tilt, edges and highlights. Shot08 and Shot12 were exchanged, as were Shot09 and Shot11. It identified these four as uncertain. Its valid prediction in `blind.json` scores 0.
+The full-image runner-up trades `Shot01` and `Shot02`, adjacent Y offsets. Grayscale alone and each of four side trims in color preserve all answers. Combining grayscale with a five-column trim exchanges this same pair.
 
-Run `python authoring/check.py` from this directory to verify the SHA-256 manifest, command labels and solver sensitivity. Append the local path to the source `insertion-dataset.zip` to reproduce every released crop and reference row. All verifier inputs and solution inputs are already local.
+## Where the blind trial differed
+
+The submitted assignment costs 7.123084. It trades `Shot08` (X+1) with `Shot12` (Y−1), and `Shot09` (aligned) with `Shot11` (X−1). These are different from the closest competing pair. A pilot with the gripper in frame was solved. The final crop omits that cue and uses a new test selection and order.
+
+## Blind checks
+
+- **With media.** A fresh GPT-6.3 Astra xhigh agent received only the released question, media and local analysis tools. The model compared tilt, edges and apparent shifts. It recovered 9/13 commands and interchanged two pairs among the aligned and 1 mm trials. The valid answer in `blind.json` scores **0**.
+- **Question only.** A separate GPT-6.3 Astra xhigh agent received the text of seven questions together, without media, keys or feedback. For this question it chose the list of commands in prompt order (0/13 correct). Its valid answer in `text_only.json` scores **0**.
+- **Ordering controls.** All 26 predictions using both directions and every cyclic shift of the listed order score **0**. Uniform odds are 1/13!.
+
+Both agents worked offline by instruction (`web_search = 0`, zero reported network calls). `inputs.json` fixes the prompt and media hashes.
+
+## Reproduce
+
+From the task directory with Python 3.11, NumPy, SciPy and OpenCV, the first command uses only the released assets. The others check the source mapping, controls and verifier.
+
+```sh
+python solution/solver.py environment/assets
+python authoring/check.py
+python authoring/controls.py
+python authoring/test_predictions.py
+```
+
+The optional archive check reproduces each crop and checks the 150 reference poses.
+
+```sh
+python authoring/check.py /path/to/insertion-dataset.zip
+```
