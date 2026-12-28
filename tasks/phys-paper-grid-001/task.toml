@@ -1,0 +1,41 @@
+schema_version = "1.4"
+
+artifacts = [
+    { source = "/workspace/answer.json", destination = "answer.json" },
+]
+
+[task]
+name = "vle/phys-paper-grid-001"
+version = "0.1.0"
+description = "Locate 180 fluorescent intersections on a flexing sheet of paper from ordinary-light stereo photographs."
+keywords = ["vle", "surface-reconstruction", "stereo", "paper"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D01 Physical Sciences"
+capability = "III. Super-Decoding"
+modality = "multi_image"
+source_platform = "George Mason University Dataverse"
+source_id = "10.13021/ORC2020/XXLVXM P01-10.zip v29.0"
+source_license = "CC0-1.0"
+face_policy = "strict_zero_face"
+audio_removed = true
+image_count = 42
+image_resolution = "810x773, 425x375"
+reward_rule = "1 for all 180 points in range with maximum 3D error at most 5 mm and RMS error at most 2 mm. Otherwise 0."
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+build_timeout_sec = 900
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 180
+environment_mode = "shared"
+user = "root"

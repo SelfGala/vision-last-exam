@@ -1,0 +1,7 @@
+Xinyuan Li, Yu Guo, Yubei Tu, Yu Ji, Yanchen Liu, Jinwei Ye and Changxi Zheng. Deformable Object Tracking Dataset (DOT).
+https://doi.org/10.13021/ORC2020/XXLVXM
+
+Used paper sequence P01. Cropped two ordinary-light camera views, excluded the background, converted to grayscale, transformed the projection matrices and sampled the released 3D coordinates.
+
+CC0-1.0
+https://creativecommons.org/publicdomain/zero/1.0/

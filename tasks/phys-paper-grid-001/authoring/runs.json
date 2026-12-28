@@ -1,0 +1,29 @@
+{
+  "visual": {
+    "model": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "time": "2026-12-28T12:16:38.968167+00:00",
+    "web_search": 0,
+    "mode": "Fresh context with the task prompt and assets only. Offline by instruction.",
+    "method": "Fitted borders and ticks across the two views. Inferred interior positions using surface distances, registration adjustment and faint paper texture. No web or external material.",
+    "reward": 1,
+    "detail": {
+      "max": 2.0125656314368983,
+      "rms": 0.5753432755980313
+    },
+    "manifest": "f445ac20c15c7c79d5cf0f21720655bf122dc54808458bbb4f4c2ec5bd573497",
+    "input_files_checked": true
+  },
+  "text": {
+    "model": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "web_search": 0,
+    "mode": "An independent run saw the ten frozen instructions only. It inferred IDs, used motion and geometry priors and generated full answers. No input files, keys or feedback were supplied.",
+    "instruction_sha256": "78cf700d946c15c7f22630fb97f779647614d756351040868aecde87be58856e",
+    "raw_reward": 0,
+    "raw_detail": {
+      "max": 233.46498676090158,
+      "rms": 181.6794886405814
+    }
+  }
+}

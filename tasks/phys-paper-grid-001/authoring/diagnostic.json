@@ -1,0 +1,20 @@
+{
+  "planar": {
+    "within": 47,
+    "maximum_mm": 46.84792111390141,
+    "rms_mm": 16.006775614742082,
+    "worst": "Q17_r3_c7"
+  },
+  "border_interpolation": {
+    "within": 168,
+    "maximum_mm": 8.727140317218405,
+    "rms_mm": 2.918427446846521,
+    "worst": "Q20_r6_c7"
+  },
+  "surface": {
+    "within": 180,
+    "maximum_mm": 3.353910821416609,
+    "rms_mm": 1.204527628179952,
+    "worst": "Q13_r6_c11"
+  }
+}
