@@ -1,41 +1,50 @@
-# Reuniting left and right pressure prints
+# Reuniting opposite feet across 18 walkers
 
-## Independent answer
+## Three prints that look interchangeable
 
-[The CAD WALK Healthy Controls Dataset](https://doi.org/10.5281/zenodo.1265420), Booth, Keijsers, Huysmans and Sijbers (2018), groups left and right measurements by pseudonymous study record. We use one contiguous block, C01 through C18, with trial 01 from each foot. The two trial numbers need not designate a single simultaneous step. The only association used for truth is membership in the same directory. No original demographics are needed.
+The blind answer assigns R07, R10 and R04 to L03, L09 and L18. Keeping the other 15 pairs fixed leaves six arrangements of these three prints. The table gives the top two and the blind choice. `controls.py` prints all six.
 
-The archive is `CAD_WALK_Healthy_Controls_Dataset.zip`, published MD5 `ffc25e920f16e757bb3dbc3fe86b0410`. The record metadata and the enclosed Readme differ on licensing. The derived maps retain the stricter CC BY-NC-SA 4.0 terms from the Readme. See NOTICE.
+| Right prints in L03, L09, L18 order | Subtotal |
+|---|---:|
+| R04, R07, R10 | 2.871045 |
+| R10, R07, R04 | 2.845554 |
+| R07, R10, R04 | 2.824942 |
 
-For each 64-bit NIfTI pressure array, take the peak of each cell over time. Reverse the two spatial axes to put toes at the top. Center on a 48 by 36 pad, round 65535 times the ratio to the foot's maximum and replicate each value into 9 rows by 6 columns for the original 7.62 by 5.08 mm cell. These are measurements with a linear display transform. There is no artificial deformation, matching mark or simulated opposite foot. Source paths and per-record digests are in `source.json` outside the agent environment.
+Mirror each right print and align both feet's principal axes while preserving physical scale. Take fourth roots to include lightly loaded toes, smooth and maximize normalized spatial correlation over shifts and rotations of up to 8°. A local best match for each left print yields only 15 distinct right feet. Optimize the total with each right foot used once.
 
-## Can the public images recover the pairing?
+Across the full 18 × 18 matrix the winning sum is 17.497614. Re-solve with each winning edge forbidden in turn. Every other solution omits at least one of these edges, so 17.474907 is the best possible alternative. The margin stays positive for three pressure and smoothing settings (0.022707, 0.024447 and 0.018571).
 
-Mirror the right prints and rotate the long axes of the contact regions to vertical while preserving absolute size. Compress the large pressure range to include weak toe contacts. After mild smoothing, compute normalized spatial correlations with a search over small rotations and integer shifts. For each left print, taking its single best match independently uses only 15 distinct right prints. The global assignment must instead use all 18 right prints.
+Pairing by total contact area gives 4/18. Registered linear pressure gives 15/18. Both registered binary shapes and fourth-root pressure recover 18/18. This localizes the useful information to the spatial contact pattern, even with the load magnitudes removed.
 
-The best score totals 17.497614. Forbid one selected pair at a time and re-optimize. Every different assignment is covered by at least one exclusion, so the best competitor, 17.474907, certifies a strict gap for this objective. The following three settings all recover the archive pairing.
+## Independent pairs and image scale
 
-| Power | Gaussian sigma | Winning margin |
-|---|---|---|
-| 0.25 | 1.5 | 0.022707 |
-| 0.20 | 1.0 | 0.024447 |
-| 0.32 | 2.0 | 0.018571 |
+The [CAD WALK Healthy Controls Dataset](https://zenodo.org/records/1265420) groups measurements by pseudonymous study record. Take trial 01 on each side of C01 through C18. Match the parent directories in `source.json`. Each record contributes exactly one left and one right capture.
 
-The unit of sigma is a pixel on the downsampled comparison grid. These parameters were examined on these records before the blind trial. This is an existence check for one finite puzzle. Feet from other cohorts may be less symmetric. There is no claim of general biometric identification. A uniformly random permutation succeeds with probability 1/18!.
+For each 64-bit NIfTI array take the maximum pressure over time at every cell. Orient the toes up and center the result on a 48 × 36 pad. Scale by the foot's maximum to 16-bit grayscale. Each sensor measures 7.62 × 5.08 mm and occupies 9 rows by 6 columns.
 
-## Frozen blind trial
+The Zenodo license field lists CC BY 4.0. The enclosed `Readme.pdf` links to CC BY-NC-SA 4.0. `NOTICE` and `task.toml` follow the archive notice for these derived pressure maps.
 
-A new GPT-6.3 Astra xhigh agent received only the released instructions and 36 PNGs in a fresh conversation. Local Python image analysis was allowed. It reported zero searches and zero network calls. Network use was forbidden by instruction without separate OS-level isolation. No model feedback was given.
+## Blind checks
 
-The agent mirrored and aligned the footprints, considered pressure quantization, toe and heel geometry, arch shape and regional loading, then used a global assignment and checked uncertain matches. The JSON in `blind.json` is a valid permutation. It sends L03, L09 and L18 respectively to R07, R10 and R04. The source grouping gives R04, R07 and R10. The error is a cycle in the visual association, with all other pairs correct. Reward 0.
+- **With media.** A fresh GPT-6.3 Astra xhigh agent received only the released question, media and local analysis tools. The model used pose, toe and heel geometry, pressure and a global assignment. It got 15/18 right and cycled the matches for L03, L09 and L18. The valid answer in `blind.json` scores **0**.
+- **Question only.** A separate GPT-6.3 Astra xhigh agent received the text of seven questions together, without media, keys or feedback. For this question it chose a guessed permutation (0/18 correct). Its valid answer in `text_only.json` scores **0**.
+- **Ordering controls.** All 36 predictions using both directions and every cyclic shift of the listed order score **0**. Uniform odds are 1/18!.
 
-## Reproduction
+Both agents worked offline by instruction (`web_search = 0`, zero reported network calls). `inputs.json` fixes the prompt and media hashes.
 
-From the task root with Python, NumPy, OpenCV and SciPy:
+## Reproduce
+
+From the task directory with Python 3.11, NumPy, SciPy and OpenCV, the first command uses only the released assets. The others check the source mapping, controls and verifier.
 
 ```sh
 python solution/solver.py environment/assets
 python authoring/check.py
-python authoring/check.py /path/to/HealthyControls
+python authoring/controls.py
+python authoring/test_predictions.py
 ```
 
-The first command only sees the PNGs. The second checks source grouping, all three assignments and the blind result. The optional third also checks SHA-256 digests and independently reconstructs the 36 images from the original NIfTI files. Source media are unnecessary for evaluation.
+This optional check verifies source digests, reconstructs all 36 maps and compares them pixel for pixel.
+
+```sh
+python authoring/check.py /path/to/HealthyControls
+```
