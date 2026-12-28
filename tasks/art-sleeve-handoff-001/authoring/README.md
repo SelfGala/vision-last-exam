@@ -1,27 +1,47 @@
-# Reconstruction of the six takes
+# Which sleeves moved together?
 
-Kshirsagar, Fortuna, Xie and Hoffman recorded transfers with synchronized motion capture and video. The original data are at [Zenodo](https://doi.org/10.5281/zenodo.7767535). The [data paper](https://doi.org/10.1016/j.dib.2023.109277) describes the experiment. No names or measurements of the participants are needed.
+## The two uncertain takes
 
-## Independent answer key
+In `Give03` each of the eight mean vertical displacements is below 0.14 px in magnitude. The receiving sleeve has a much larger drift. To compare the *timing* of the fluctuations, mirror the receiver, remove the outer 40 columns and average vertical optical flow inside the upper dark fabric. Center and normalize each eight-sample trace. `controls.py` prints the traces and the correlations below.
 
-The source directory is `Bimanual Handovers Dataset/P11_P12`. The directory contains Kinect footage and a motion capture CSV for each take. In each of six selected two-handed exchanges, the two views use exactly the same source file and nine exposures. Pair the identical source names and frame windows in `source.json` to recover the key without any optical flow. All six source hashes are distinct. The choice of takes was screened for a recoverable motion signal.
+| Giver | Take04 | Take06 |
+|---|---:|---:|
+| Give03 | 0.585192 | **0.832087** |
+| Give06 | **0.695013** | 0.103605 |
 
-To locate the exchange, find the first and last zero-based data rows in `OptiTrack_Global_Frame` marked transfer for both actors. The center video frame is the nearest integer to the sum of those two indices divided by eight, with ties rounded to even. The rates are 120 Hz and 30 fps. Use that center and four frames on each side. This centers the crop near the transfer. One edge frame can extend beyond the common transfer interval. The pairing depends only on the exact shared exposures.
+The blind answer traded these two receivers. Over all 720 assignments it ranks 25th at 3.979213. The winner scores 4.817515. The closest alternative, 4.775447, exchanges Give02 and Give05.
 
-The two nonoverlapping regions start at x = 585 and x = 1058 in the original Kinect_1 video, with y = 185, width 178 and height 230. The grayscale image is the truncated channel mean. A soft mask computed from nearby dark pixels attenuates the brighter background. Keep the top 154 rows, smooth with sigma 3 pixels and round intensities to multiples of 8. Encode losslessly with FFV1, without audio or original filenames. See `process` in `check.py` for the precise transform.
+All five flow settings give the same winner. Reversing the order of the receiver's velocity samples gives 1/6. Shifting those samples by one step without wrapping gives 2/6 or 4/6. Omitting the first transition gives 4/6. Omitting any other single transition preserves all six matches. The short, synchronous changes carry information beyond the mean pose.
 
-## Why the images suffice
+## Recover the pairing without estimating motion
 
-During joint support, the two arms transmit part of the same vertical motion. Reflect the receiver horizontally to put its upper sleeve in the same region as the giver's. In each clip use dense flow restricted to the dark sleeve interior toward the exchange, then average its vertical component at each of the eight frame transitions. Center and normalize each sequence to remove differences in drift and amplitude. Sum pairwise correlations for each bijection.
+The [bimanual handover dataset](https://zenodo.org/records/7767535) provides `Kinect_1` video and `OptiTrack_Global_Frame` motion capture in `P11_P12`. Each of the six pairs has a distinct source hash. Match identical hashes and first frames in `source.json`. For instance, `Give03` and `Take06` come from frames 35–43 of the same take, indexed from zero.
 
-The best total on the release was 4.817515 and the next was 4.775447. Changing the flow window from 27 to 23 or 31 pixels, or the upper sleeve region from 100 to 95 or 105 rows, gives the same complete assignment. This establishes a unique optimum for this measurement on this example. Other handovers need not show the same coupling. Picking a permutation uniformly would succeed once in 720 trials.
+To reproduce the window, locate the first and last 120 Hz data rows marked `transfer` for both actors. Divide the sum of their indices by eight and round to the nearest 30 fps frame, with ties to even. Keep the four exposures on either side as well. Using identical source frames on the two sides fixes the pairing regardless of where the transfer boundary falls.
 
-## Development and blind trial
+The crops start at x = 585 and 1058, y = 185, with width 178 and height 230. Average the color channels, soften bright background regions with the dark-clothing mask in `check.py`, retain the top 154 rows, blur at σ = 3 px and quantize to steps of 8. The silent FFV1 clips use the original timing. Earlier pilots with more room detail or compression cues were solved. These six takes were screened for coupled motion and shuffled again after filtering.
 
-Earlier, distinct pilots preserved more room detail or high-frequency compression changes. Fresh agents could exploit them to solve those versions. The released version uses stronger smoothing, coarse intensities and a new shuffle. It received one trial with a fresh GPT-6.3 Astra xhigh agent given only `instruction.md` and the twelve clips, local analysis tools and no answer feedback. It reported zero searches and zero network calls. This was an instruction-restricted run on Windows. There was no OS network isolation.
+## Blind checks
 
-The agent used sleeve edges, markers, heights and residual changes in intensity. Such residuals may still help with some pairs. It interchanged Give03 and Give06, the two cases it was least certain about. The prediction in `blind.json` is a complete permutation. Its reward is zero. One failure does not establish a general failure rate.
+- **With media.** A fresh GPT-6.3 Astra xhigh agent received only the released question, media and local analysis tools. The model followed markers, edges and intensity changes and got 4/6 pairs. It swapped the receivers for Give03 and Give06. The valid answer in `blind.json` scores **0**.
+- **Question only.** A separate GPT-6.3 Astra xhigh agent received the text of seven questions together, without media, keys or feedback. For this question it chose a guessed permutation (4/6 correct). Its valid answer in `text_only.json` scores **0**.
+- **Ordering controls.** All 12 predictions using both directions and every cyclic shift of the listed order score **0**. Uniform odds are 1/720.
 
-## Reproduction
+Both agents worked offline by instruction (`web_search = 0`, zero reported network calls). `inputs.json` fixes the prompt and media hashes.
 
-Run `python authoring/check.py` from this task folder to check the input hashes, source pairing, five solver settings and frozen prediction. To compare every decoded frame against the original, append the path to the extracted `P11_P12` folder. Only the matching Kinect_1 MP4 files and OptiTrack_Global_Frame CSV files are needed. The offline solution uses only the twelve released clips.
+## Reproduce
+
+From the task directory with Python 3.11, NumPy, SciPy and OpenCV, the first command uses only the released assets. The others check the source mapping, controls and verifier.
+
+```sh
+python solution/solver.py environment/assets
+python authoring/check.py
+python authoring/controls.py
+python authoring/test_predictions.py
+```
+
+This optional check uses the six original Kinect recordings and motion capture CSV files to reconstruct both sides of every exposure.
+
+```sh
+python authoring/check.py /path/to/P11_P12
+```
