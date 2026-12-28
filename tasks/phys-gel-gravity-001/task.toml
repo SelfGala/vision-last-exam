@@ -6,8 +6,8 @@ artifacts = [
 
 [task]
 name = "vle/phys-gel-gravity-001"
-version = "0.1.0"
-description = "Distinguish ground and free-fall experiments by the shapes of ten yield-stress gel droplets."
+version = "0.2.0"
+description = "Distinguish ground and free-fall experiments by the shapes of 44 yield-stress gel droplets."
 keywords = ["vle", "microgravity", "shadowgraphy", "gel", "droplet-shape"]
 
 [metadata]
@@ -20,9 +20,9 @@ source_id = "10.5281/zenodo.15806543"
 source_license = "CC-BY-4.0"
 face_policy = "strict_zero_face"
 audio_removed = true
-image_count = 10
+image_count = 44
 image_resolution = "292x146"
-reward_rule = "1 for all ten correct gravity labels in the specified JSON object. Otherwise 0."
+reward_rule = "1 for all 44 correct gravity labels in the specified JSON object. Otherwise 0."
 
 [agent]
 timeout_sec = 7200

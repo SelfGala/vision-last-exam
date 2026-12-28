@@ -1,41 +1,62 @@
 {
-  "doi": "10.5281/zenodo.15806543",
+  "record": "https://zenodo.org/records/15806543",
   "metadata_archive": "md5:1acba6c423a6bdc05b21e655bd58b81e",
   "takes": {
     "P01": {
-      "file": "c4_L0_1g_Q1_c2d3W.mkv",
+      "file": "c1_L1_0g_Q1_c2d1W.mkv",
       "metadata": {
-        "fluid_label": "c4",
-        "extrusion_size_setting": "L0",
+        "fluid_label": "c1",
+        "extrusion_size_setting": "L1",
         "extrusion_speed_setting": "Q1",
         "flow rate Q (ml/s)": 2.39,
-        "carbopol PAA (wt%)": 0.45,
-        "fps": 240,
-        "g": 1,
-        "view": "side"
-      },
-      "checksum": "md5:cc56a6e5d7b58810855d5fa481b1e245",
-      "cluster": 589473620,
-      "rotate_ccw": true,
-      "frame_pixel_sha256": "8a03a984f72bcd0ff8b7403996547155b3588aa7d4a92df0b8c033b6a174f806"
-    },
-    "P02": {
-      "file": "c6_L0_0g_Q1_c3d3W.mkv",
-      "metadata": {
-        "fluid_label": "c6",
-        "extrusion_size_setting": "L0",
-        "extrusion_speed_setting": "Q1",
-        "flow rate Q (ml/s)": 2.39,
-        "carbopol PAA (wt%)": 0.55,
+        "carbopol PAA (wt%)": 0.3,
+        "fps": 50,
         "g": 0,
         "view": "side"
       },
-      "checksum": "md5:cd33be023cf47cb7d1033e748b205ebc",
-      "cluster": 595184336,
-      "rotate_ccw": false,
-      "frame_pixel_sha256": "5a83e0050ea11043ea0ea3a6865461e897e94fb32314f10c9c7da9b282d5ad3b"
+      "bytes": 244042937,
+      "checksum": "md5:a7ec8c675a04717eb68f25dcbf036e48",
+      "sample_percent": 50,
+      "cluster": 124196655,
+      "frame_pixel_sha256": "2680a2952ad7a97b6efa8f4171d682e39d309464eb335ac72912912f499d8ad1"
+    },
+    "P02": {
+      "file": "c5_L2_0g_Q1_c2d4W.mkv",
+      "metadata": {
+        "fluid_label": "c5",
+        "extrusion_size_setting": "L2",
+        "extrusion_speed_setting": "Q1",
+        "flow rate Q (ml/s)": 2.39,
+        "carbopol PAA (wt%)": 0.5,
+        "fps": 240,
+        "g": 0,
+        "view": "side"
+      },
+      "bytes": 1171045649,
+      "checksum": "md5:3623806cc4529a8dec811ebf8ffaf165",
+      "sample_percent": 50,
+      "cluster": 587715485,
+      "frame_pixel_sha256": "b2ea639fd2bf6d34a7b146982729ddd307dc309d6e93d62ed2420ea622bb3c88"
     },
     "P03": {
+      "file": "c4_L2_0g_Q1_c3d3E.mkv",
+      "metadata": {
+        "fluid_label": "c4",
+        "extrusion_size_setting": "L2",
+        "extrusion_speed_setting": "Q1",
+        "flow rate Q (ml/s)": 2.39,
+        "carbopol PAA (wt%)": 0.45,
+        "fps": 500,
+        "g": 0,
+        "view": "side"
+      },
+      "bytes": 837553496,
+      "checksum": "md5:0265445592344c5ad4de55a550f09115",
+      "sample_percent": 50,
+      "cluster": 418913156,
+      "frame_pixel_sha256": "4fa34fe990538a9197174fee058cf6d87bde6fb2e8d5b2a882ce717ba927004c"
+    },
+    "P04": {
       "file": "c5_L0_1g_Q1_c2d2W.mkv",
       "metadata": {
         "fluid_label": "c5",
@@ -47,79 +68,47 @@
         "g": 1,
         "view": "side"
       },
+      "bytes": 1177059865,
       "checksum": "md5:0608d38bf72365469ace172f8002e21d",
+      "sample_percent": 50,
       "cluster": 590549025,
-      "rotate_ccw": true,
       "frame_pixel_sha256": "fb8d9e863b4869713d9abe04663d36c85c798014d8df14ea089bfefde283b3ed"
     },
-    "P04": {
-      "file": "c1_L0_1g_Q1_c2d3E.mkv",
-      "metadata": {
-        "fluid_label": "c1",
-        "extrusion_size_setting": "L0",
-        "extrusion_speed_setting": "Q1",
-        "flow rate Q (ml/s)": 2.39,
-        "carbopol PAA (wt%)": 0.3,
-        "fps": 500,
-        "g": 1,
-        "view": "side"
-      },
-      "checksum": "md5:a3242341514a4e5406ca7bc0ba03195d",
-      "cluster": 419978591,
-      "rotate_ccw": false,
-      "frame_pixel_sha256": "93c33e393231b8948107d1bf4b44504cd03f87bc2ef76e8cc5f87d9d7cc1517c"
-    },
     "P05": {
-      "file": "c6_L0_1g_Q1_c3d3W.mkv",
+      "file": "c6_L3_0g_Q1_c3d5W.mkv",
       "metadata": {
         "fluid_label": "c6",
-        "extrusion_size_setting": "L0",
+        "extrusion_size_setting": "L3",
         "extrusion_speed_setting": "Q1",
         "flow rate Q (ml/s)": 2.39,
         "carbopol PAA (wt%)": 0.55,
-        "g": 1,
-        "view": "side"
-      },
-      "checksum": "md5:ddeed004abc46fd80bd7b0eff0aa0e7b",
-      "cluster": 592711906,
-      "rotate_ccw": false,
-      "frame_pixel_sha256": "03b2fde548583f73635937879eedc1040524374ab4414b516769ead061ed2d4f"
-    },
-    "P06": {
-      "file": "c2_L0_1g_Q1_c2d4E.mkv",
-      "metadata": {
-        "fluid_label": "c2",
-        "extrusion_size_setting": "L0",
-        "extrusion_speed_setting": "Q1",
-        "flow rate Q (ml/s)": 2.39,
-        "carbopol PAA (wt%)": 0.35,
-        "fps": 500,
-        "g": 1,
-        "view": "side"
-      },
-      "checksum": "md5:0992cf6f7b04679dfc94cff7dc942335",
-      "cluster": 420482413,
-      "rotate_ccw": false,
-      "frame_pixel_sha256": "36b62644404e49d6b3010509f47bc07ae54311363ff8e2028587416c2a441176"
-    },
-    "P07": {
-      "file": "c2_L0_0g_Q1_c2d4E.mkv",
-      "metadata": {
-        "fluid_label": "c2",
-        "extrusion_size_setting": "L0",
-        "extrusion_speed_setting": "Q1",
-        "flow rate Q (ml/s)": 2.39,
-        "carbopol PAA (wt%)": 0.35,
-        "fps": 500,
         "g": 0,
         "view": "side"
       },
-      "checksum": "md5:dd25452ed0b66fc3d35b6e033d008de9",
-      "cluster": 419933652,
-      "rotate_ccw": false,
-      "frame_pixel_sha256": "613902d894af7cdd20912750a04a4e762913e9e6d6e50510a4b9329e6be08c7d"
+      "bytes": 1181812668,
+      "checksum": "md5:65f1e68feb0b5e49d4632e2dc7e4c0bc",
+      "sample_percent": 50,
+      "cluster": 593367845,
+      "frame_pixel_sha256": "db620cc9fe322c3470fd49024851058e82437900c223e8f8713305888e5bfbed"
     },
-    "P08": {
+    "P06": {
+      "file": "c4_L3_1g_Q2_c3d6W.mkv",
+      "metadata": {
+        "fluid_label": "c4",
+        "extrusion_size_setting": "L3",
+        "extrusion_speed_setting": "Q2",
+        "flow rate Q (ml/s)": 4.77,
+        "carbopol PAA (wt%)": 0.45,
+        "g": 1,
+        "view": "side"
+      },
+      "bytes": 1183660714,
+      "checksum": "md5:6365cf5c650556ec46e5783ee327e687",
+      "sample_percent": 50,
+      "cluster": 595415205,
+      "frame_pixel_sha256": "76601fe30dcc46534a3c8781380700564d1b6d14d249e8d98799e5ad434f33a2"
+    },
+    "P07": {
       "file": "c4_L0_0g_Q1_c2d3W.mkv",
       "metadata": {
         "fluid_label": "c4",
@@ -131,12 +120,243 @@
         "g": 0,
         "view": "side"
       },
+      "bytes": 1176960041,
       "checksum": "md5:3cd1132b5504670b5889300b30113490",
+      "sample_percent": 50,
       "cluster": 590994922,
-      "rotate_ccw": true,
       "frame_pixel_sha256": "ec98763ad06d512424932de8569224c12f27a53b0ad7b15ae021303ab1c8c790"
     },
+    "P08": {
+      "file": "c1_L3_1g_Q1_c3d5E.mkv",
+      "metadata": {
+        "fluid_label": "c1",
+        "extrusion_size_setting": "L3",
+        "extrusion_speed_setting": "Q1",
+        "flow rate Q (ml/s)": 2.39,
+        "carbopol PAA (wt%)": 0.3,
+        "fps": 500,
+        "g": 1,
+        "view": "side"
+      },
+      "bytes": 817748947,
+      "checksum": "md5:3f7add7f92437c12c5e0f5d2d8ff9142",
+      "sample_percent": 24,
+      "cluster": 196995661,
+      "frame_pixel_sha256": "e7b30e4b4ce4d23a35cf1bb225d18a154bc72cbe3b0a8d2a4f73501c91dd3cd3"
+    },
     "P09": {
+      "file": "c3_L1_0g_Q1_c2d1E.mkv",
+      "metadata": {
+        "fluid_label": "c3",
+        "extrusion_size_setting": "L1",
+        "extrusion_speed_setting": "Q1",
+        "flow rate Q (ml/s)": 2.39,
+        "carbopol PAA (wt%)": 0.4,
+        "fps": 500,
+        "g": 0,
+        "view": "side"
+      },
+      "bytes": 840545642,
+      "checksum": "md5:d710e3a8d5e395aa3334b2e5722f8f2f",
+      "sample_percent": 24,
+      "cluster": 202063300,
+      "frame_pixel_sha256": "4d343a4b96e37f37f8356e3df30d077902335c76a2acc7bcf91d84e14576185d"
+    },
+    "P10": {
+      "file": "c2_L2_1g_Q1_c3d1W.mkv",
+      "metadata": {
+        "fluid_label": "c2",
+        "extrusion_size_setting": "L2",
+        "extrusion_speed_setting": "Q1",
+        "flow rate Q (ml/s)": 2.39,
+        "carbopol PAA (wt%)": 0.35,
+        "g": 1,
+        "view": "side"
+      },
+      "bytes": 1169561216,
+      "checksum": "md5:2dddf4bce267532c1b51055a57e076c5",
+      "sample_percent": 50,
+      "cluster": 585737299,
+      "frame_pixel_sha256": "c7cbfa43ac7be3d5bfb17121a8de8ca4e07c12a676f0c013bcb0db7808a68635"
+    },
+    "P11": {
+      "file": "c5_L2_1g_Q1_c2d4W.mkv",
+      "metadata": {
+        "fluid_label": "c5",
+        "extrusion_size_setting": "L2",
+        "extrusion_speed_setting": "Q1",
+        "flow rate Q (ml/s)": 2.39,
+        "carbopol PAA (wt%)": 0.5,
+        "fps": 240,
+        "g": 1,
+        "view": "side"
+      },
+      "bytes": 1176066969,
+      "checksum": "md5:31f398534f50148a676aa72aba57fc37",
+      "sample_percent": 50,
+      "cluster": 589464699,
+      "frame_pixel_sha256": "9df84400082ea91e4a04384279d10f7f9c8d8cc135afac62e145636191f4b1b6"
+    },
+    "P12": {
+      "file": "c2_L0_0g_Q1_c2d4E.mkv",
+      "metadata": {
+        "fluid_label": "c2",
+        "extrusion_size_setting": "L0",
+        "extrusion_speed_setting": "Q1",
+        "flow rate Q (ml/s)": 2.39,
+        "carbopol PAA (wt%)": 0.35,
+        "fps": 500,
+        "g": 0,
+        "view": "side"
+      },
+      "bytes": 839189405,
+      "checksum": "md5:dd25452ed0b66fc3d35b6e033d008de9",
+      "sample_percent": 24,
+      "cluster": 202626126,
+      "frame_pixel_sha256": "ba2bb81e73a20af8e6036e195790b55fa3a2bb4d22a7b05b3f74ea372c9340ab"
+    },
+    "P13": {
+      "file": "c6_L1_0g_Q1_c3d2E.mkv",
+      "metadata": {
+        "fluid_label": "c6",
+        "extrusion_size_setting": "L1",
+        "extrusion_speed_setting": "Q1",
+        "flow rate Q (ml/s)": 2.39,
+        "carbopol PAA (wt%)": 0.55,
+        "fps": 500,
+        "g": 0,
+        "view": "side"
+      },
+      "bytes": 834633668,
+      "checksum": "md5:927b7c4f9e1819b6cf1c51b06217ac76",
+      "sample_percent": 50,
+      "cluster": 418010520,
+      "frame_pixel_sha256": "e9a5b6eb54a9f1eb00d8124801027c31d13234ceff3df70b22959aa56c745ffc"
+    },
+    "P14": {
+      "file": "c2_L2_0g_Q1_c3d1W.mkv",
+      "metadata": {
+        "fluid_label": "c2",
+        "extrusion_size_setting": "L2",
+        "extrusion_speed_setting": "Q1",
+        "flow rate Q (ml/s)": 2.39,
+        "carbopol PAA (wt%)": 0.35,
+        "g": 0,
+        "view": "side"
+      },
+      "bytes": 1176814836,
+      "checksum": "md5:e5451bc0c2bfa4667eb01ffa54dcc584",
+      "sample_percent": 50,
+      "cluster": 590913519,
+      "frame_pixel_sha256": "404ec4046c5b4ccf8e2134c1f8851f5bc143da4519dce1e4567dd41104797a74"
+    },
+    "P15": {
+      "file": "c6_L1_1g_Q1_c3d2E.mkv",
+      "metadata": {
+        "fluid_label": "c6",
+        "extrusion_size_setting": "L1",
+        "extrusion_speed_setting": "Q1",
+        "flow rate Q (ml/s)": 2.39,
+        "carbopol PAA (wt%)": 0.55,
+        "fps": 500,
+        "g": 1,
+        "view": "side"
+      },
+      "bytes": 832558216,
+      "checksum": "md5:00e6940679592d469859734359095d59",
+      "sample_percent": 50,
+      "cluster": 417065770,
+      "frame_pixel_sha256": "3e2daf83546042350fea852473ffaa325dab02c522cce7cca42e98550ff48a06"
+    },
+    "P16": {
+      "file": "c4_L2_0g_Q2_c3d2W.mkv",
+      "metadata": {
+        "fluid_label": "c4",
+        "extrusion_size_setting": "L2",
+        "extrusion_speed_setting": "Q2",
+        "flow rate Q (ml/s)": 4.77,
+        "carbopol PAA (wt%)": 0.45,
+        "g": 0,
+        "view": "side"
+      },
+      "bytes": 1184372703,
+      "checksum": "md5:c61c1276d4f0e79aefe3330fa2b266dd",
+      "sample_percent": 50,
+      "cluster": 594442811,
+      "frame_pixel_sha256": "b1a43cd5a417ab6e5ff94d59abda1e26e4b75fd46285d69df3fd092bac314fe5"
+    },
+    "P17": {
+      "file": "c1_L1_1g_Q1_c2d1W.mkv",
+      "metadata": {
+        "fluid_label": "c1",
+        "extrusion_size_setting": "L1",
+        "extrusion_speed_setting": "Q1",
+        "flow rate Q (ml/s)": 2.39,
+        "carbopol PAA (wt%)": 0.3,
+        "fps": 50,
+        "g": 1,
+        "view": "side"
+      },
+      "bytes": 241886292,
+      "checksum": "md5:118f358e02d3d5f91cd93d54a2a69e38",
+      "sample_percent": 50,
+      "cluster": 123139872,
+      "frame_pixel_sha256": "2301b5fb5c8a732ac105ff2e308953fee464aa1ef84530a771985ee22bdcd336"
+    },
+    "P18": {
+      "file": "c6_L2_0g_Q0_c3d7E.mkv",
+      "metadata": {
+        "fluid_label": "c6",
+        "extrusion_size_setting": "L2",
+        "extrusion_speed_setting": "Q0",
+        "flow rate Q (ml/s)": 0.597,
+        "carbopol PAA (wt%)": 0.55,
+        "fps": 500,
+        "g": 0,
+        "view": "side"
+      },
+      "bytes": 876670197,
+      "checksum": "md5:2f0a4980e84c50b401ca17a4e6d8f2ad",
+      "sample_percent": 50,
+      "cluster": 439211759,
+      "frame_pixel_sha256": "b8b457b1e4aa62ec733bd32aa805b6e12eb790d493c7c09a3da5086bdab9ed74"
+    },
+    "P19": {
+      "file": "c4_L3_0g_Q1_c3d6E.mkv",
+      "metadata": {
+        "fluid_label": "c4",
+        "extrusion_size_setting": "L3",
+        "extrusion_speed_setting": "Q1",
+        "flow rate Q (ml/s)": 2.39,
+        "carbopol PAA (wt%)": 0.45,
+        "fps": 500,
+        "g": 0,
+        "view": "side"
+      },
+      "bytes": 863733431,
+      "checksum": "md5:fe1e7e7615e1022bb75832aa595bef0b",
+      "sample_percent": 50,
+      "cluster": 432065795,
+      "frame_pixel_sha256": "b7b47bec72d1e22f5153b2fdd847b3a180ce32369ee3ba594737b025def0ba40"
+    },
+    "P20": {
+      "file": "c6_L3_1g_Q1_c3d5W.mkv",
+      "metadata": {
+        "fluid_label": "c6",
+        "extrusion_size_setting": "L3",
+        "extrusion_speed_setting": "Q1",
+        "flow rate Q (ml/s)": 2.39,
+        "carbopol PAA (wt%)": 0.55,
+        "g": 1,
+        "view": "side"
+      },
+      "bytes": 1143941596,
+      "checksum": "md5:237e28406f3d001defff1451fa6ac750",
+      "sample_percent": 50,
+      "cluster": 574771388,
+      "frame_pixel_sha256": "4b54efb0672b42e53248921645f1338fd99b7c236de07565f68cb76f44a8cc41"
+    },
+    "P21": {
       "file": "c5_L0_0g_Q1_c2d2W.mkv",
       "metadata": {
         "fluid_label": "c5",
@@ -148,12 +368,330 @@
         "g": 0,
         "view": "side"
       },
+      "bytes": 1177982307,
       "checksum": "md5:bdb7d16bb17ef93ea8021e547abdc509",
+      "sample_percent": 50,
       "cluster": 591352916,
-      "rotate_ccw": true,
       "frame_pixel_sha256": "28c809b631e54be072549cf8348182da3757b6fc14ae5223e314855db11cd362"
     },
-    "P10": {
+    "P22": {
+      "file": "c6_L0_1g_Q1_c3d3W.mkv",
+      "metadata": {
+        "fluid_label": "c6",
+        "extrusion_size_setting": "L0",
+        "extrusion_speed_setting": "Q1",
+        "flow rate Q (ml/s)": 2.39,
+        "carbopol PAA (wt%)": 0.55,
+        "g": 1,
+        "view": "side"
+      },
+      "bytes": 1178714435,
+      "checksum": "md5:ddeed004abc46fd80bd7b0eff0aa0e7b",
+      "sample_percent": 50,
+      "cluster": 592711906,
+      "frame_pixel_sha256": "03b2fde548583f73635937879eedc1040524374ab4414b516769ead061ed2d4f"
+    },
+    "P23": {
+      "file": "c4_L3_0g_Q2_c3d6W.mkv",
+      "metadata": {
+        "fluid_label": "c4",
+        "extrusion_size_setting": "L3",
+        "extrusion_speed_setting": "Q2",
+        "flow rate Q (ml/s)": 4.77,
+        "carbopol PAA (wt%)": 0.45,
+        "g": 0,
+        "view": "side"
+      },
+      "bytes": 1177003482,
+      "checksum": "md5:a1ac0a110f140f48184414b63351ad3f",
+      "sample_percent": 50,
+      "cluster": 590759096,
+      "frame_pixel_sha256": "ae04becc54bc3cc707b6a33868f2bbc0875ea09db52982c580a8d536623dcc6f"
+    },
+    "P24": {
+      "file": "c3_L1_1g_Q1_c2d1E.mkv",
+      "metadata": {
+        "fluid_label": "c3",
+        "extrusion_size_setting": "L1",
+        "extrusion_speed_setting": "Q1",
+        "flow rate Q (ml/s)": 2.39,
+        "carbopol PAA (wt%)": 0.4,
+        "fps": 500,
+        "g": 1,
+        "view": "side"
+      },
+      "bytes": 845417696,
+      "checksum": "md5:83f7c44585cfbcaf20ff1b81cf8ef372",
+      "sample_percent": 24,
+      "cluster": 203604138,
+      "frame_pixel_sha256": "4a74c8efd810e5f0be9c30400073d5120893bf8162932122cbc724ab1e55d5e8"
+    },
+    "P25": {
+      "file": "c6_L0_0g_Q1_c3d3W.mkv",
+      "metadata": {
+        "fluid_label": "c6",
+        "extrusion_size_setting": "L0",
+        "extrusion_speed_setting": "Q1",
+        "flow rate Q (ml/s)": 2.39,
+        "carbopol PAA (wt%)": 0.55,
+        "g": 0,
+        "view": "side"
+      },
+      "bytes": 1185187809,
+      "checksum": "md5:cd33be023cf47cb7d1033e748b205ebc",
+      "sample_percent": 50,
+      "cluster": 595184336,
+      "frame_pixel_sha256": "5a83e0050ea11043ea0ea3a6865461e897e94fb32314f10c9c7da9b282d5ad3b"
+    },
+    "P26": {
+      "file": "c1_L0_1g_Q1_c2d3E.mkv",
+      "metadata": {
+        "fluid_label": "c1",
+        "extrusion_size_setting": "L0",
+        "extrusion_speed_setting": "Q1",
+        "flow rate Q (ml/s)": 2.39,
+        "carbopol PAA (wt%)": 0.3,
+        "fps": 500,
+        "g": 1,
+        "view": "side"
+      },
+      "bytes": 838817345,
+      "checksum": "md5:a3242341514a4e5406ca7bc0ba03195d",
+      "sample_percent": 24,
+      "cluster": 202137596,
+      "frame_pixel_sha256": "b62f996b8fe37e26700072573728e15d8f61d9e823635d7aae2dd145c6833b96"
+    },
+    "P27": {
+      "file": "c1_L3_0g_Q1_c3d5E.mkv",
+      "metadata": {
+        "fluid_label": "c1",
+        "extrusion_size_setting": "L3",
+        "extrusion_speed_setting": "Q1",
+        "flow rate Q (ml/s)": 2.39,
+        "carbopol PAA (wt%)": 0.3,
+        "fps": 500,
+        "g": 0,
+        "view": "side"
+      },
+      "bytes": 840740496,
+      "checksum": "md5:eed5393831b3359d11ac46a38191ce3f",
+      "sample_percent": 24,
+      "cluster": 202089606,
+      "frame_pixel_sha256": "95f37641f6fa8c408d67c616e7c20f9c8bdbc97852cbdda7a9fc449bc1fb6754"
+    },
+    "P28": {
+      "file": "c4_L2_1g_Q1_c3d1E.mkv",
+      "metadata": {
+        "fluid_label": "c4",
+        "extrusion_size_setting": "L2",
+        "extrusion_speed_setting": "Q1",
+        "flow rate Q (ml/s)": 2.39,
+        "carbopol PAA (wt%)": 0.45,
+        "fps": 500,
+        "g": 1,
+        "view": "side"
+      },
+      "bytes": 811088901,
+      "checksum": "md5:28df85ef913b306bb6b244c5be5da294",
+      "sample_percent": 50,
+      "cluster": 406217207,
+      "frame_pixel_sha256": "a5bc71951dad7271923f33f49d7dd243717847e069e777f07667637fb8927952"
+    },
+    "P29": {
+      "file": "c4_L2_0g_Q1_c3d1E.mkv",
+      "metadata": {
+        "fluid_label": "c4",
+        "extrusion_size_setting": "L2",
+        "extrusion_speed_setting": "Q1",
+        "flow rate Q (ml/s)": 2.39,
+        "carbopol PAA (wt%)": 0.45,
+        "fps": 500,
+        "g": 0,
+        "view": "side"
+      },
+      "bytes": 828057221,
+      "checksum": "md5:1afa86cb77ea3e3bd74c703e3db5897a",
+      "sample_percent": 50,
+      "cluster": 414952284,
+      "frame_pixel_sha256": "11e5f9786c44a7a4967b65e1db3257b7a9c9915e8af4129b680340072ad9afec"
+    },
+    "P30": {
+      "file": "c4_L2_1g_Q2_c3d2W.mkv",
+      "metadata": {
+        "fluid_label": "c4",
+        "extrusion_size_setting": "L2",
+        "extrusion_speed_setting": "Q2",
+        "flow rate Q (ml/s)": 4.77,
+        "carbopol PAA (wt%)": 0.45,
+        "g": 1,
+        "view": "side"
+      },
+      "bytes": 1197868653,
+      "checksum": "md5:9772fd01b77289c10671cf7b901655e5",
+      "sample_percent": 50,
+      "cluster": 602186699,
+      "frame_pixel_sha256": "97fac3e4f024d770b7cd073bd83ac56f1aa7f1b6555d12e8eaf4603503bbe49d"
+    },
+    "P31": {
+      "file": "c4_L1_1g_Q1_c2d2E.mkv",
+      "metadata": {
+        "fluid_label": "c4",
+        "extrusion_size_setting": "L1",
+        "extrusion_speed_setting": "Q1",
+        "flow rate Q (ml/s)": 2.39,
+        "carbopol PAA (wt%)": 0.45,
+        "fps": 500,
+        "g": 1,
+        "view": "side"
+      },
+      "bytes": 842652719,
+      "checksum": "md5:dc5259f7adff5b2c573db4edb0121098",
+      "sample_percent": 24,
+      "cluster": 203361490,
+      "frame_pixel_sha256": "fdf896f043f8259189d8d742227a2c0739e6122eff2b012dd93929b210b4a570"
+    },
+    "P32": {
+      "file": "c6_L2_1g_Q0_c3d7E.mkv",
+      "metadata": {
+        "fluid_label": "c6",
+        "extrusion_size_setting": "L2",
+        "extrusion_speed_setting": "Q0",
+        "flow rate Q (ml/s)": 0.597,
+        "carbopol PAA (wt%)": 0.55,
+        "fps": 500,
+        "g": 1,
+        "view": "side"
+      },
+      "bytes": 876993622,
+      "checksum": "md5:8ae7621b160d4346f881713045d4895c",
+      "sample_percent": 50,
+      "cluster": 439471201,
+      "frame_pixel_sha256": "68ff6ab8681253055a5beccc8a3e09c13580a432715cb085bd4d51a67159a534"
+    },
+    "P33": {
+      "file": "c4_L3_1g_Q1_c3d6E.mkv",
+      "metadata": {
+        "fluid_label": "c4",
+        "extrusion_size_setting": "L3",
+        "extrusion_speed_setting": "Q1",
+        "flow rate Q (ml/s)": 2.39,
+        "carbopol PAA (wt%)": 0.45,
+        "fps": 500,
+        "g": 1,
+        "view": "side"
+      },
+      "bytes": 843862857,
+      "checksum": "md5:b811f32f2cebca99894bedd0d74c2f26",
+      "sample_percent": 50,
+      "cluster": 422048019,
+      "frame_pixel_sha256": "77141047cba843f24873c46ffeb7f8203905da6e703004f0db88916bfd39acaf"
+    },
+    "P34": {
+      "file": "c4_L2_1g_Q0_c3d4W.mkv",
+      "metadata": {
+        "fluid_label": "c4",
+        "extrusion_size_setting": "L2",
+        "extrusion_speed_setting": "Q0",
+        "flow rate Q (ml/s)": 0.597,
+        "carbopol PAA (wt%)": 0.45,
+        "g": 1,
+        "view": "side"
+      },
+      "bytes": 1184683548,
+      "checksum": "md5:7f6e0976061e0b74e44a641747877224",
+      "sample_percent": 50,
+      "cluster": 595695450,
+      "frame_pixel_sha256": "20fc013e4488fdde90cb3a887064be23199e9826b00331af3af0418e758af612"
+    },
+    "P35": {
+      "file": "c1_L2_1g_Q0_c3d7W.mkv",
+      "metadata": {
+        "fluid_label": "c1",
+        "extrusion_size_setting": "L2",
+        "extrusion_speed_setting": "Q0",
+        "flow rate Q (ml/s)": 0.597,
+        "carbopol PAA (wt%)": 0.3,
+        "g": 1,
+        "view": "side"
+      },
+      "bytes": 1178549515,
+      "checksum": "md5:a1fed598d62fc1a89ffed42712d9e3b6",
+      "sample_percent": 50,
+      "cluster": 590033725,
+      "frame_pixel_sha256": "3c754becc8be90a1afdef2b09707628e9f0d104a360a3beb66ddbc06f8f2bc4e"
+    },
+    "P36": {
+      "file": "c4_L0_1g_Q1_c2d3W.mkv",
+      "metadata": {
+        "fluid_label": "c4",
+        "extrusion_size_setting": "L0",
+        "extrusion_speed_setting": "Q1",
+        "flow rate Q (ml/s)": 2.39,
+        "carbopol PAA (wt%)": 0.45,
+        "fps": 240,
+        "g": 1,
+        "view": "side"
+      },
+      "bytes": 1174612252,
+      "checksum": "md5:cc56a6e5d7b58810855d5fa481b1e245",
+      "sample_percent": 50,
+      "cluster": 589473620,
+      "frame_pixel_sha256": "8a03a984f72bcd0ff8b7403996547155b3588aa7d4a92df0b8c033b6a174f806"
+    },
+    "P37": {
+      "file": "c4_L3_0g_Q2_c3d4E.mkv",
+      "metadata": {
+        "fluid_label": "c4",
+        "extrusion_size_setting": "L3",
+        "extrusion_speed_setting": "Q2",
+        "flow rate Q (ml/s)": 4.77,
+        "carbopol PAA (wt%)": 0.45,
+        "fps": 500,
+        "g": 0,
+        "view": "side"
+      },
+      "bytes": 849646147,
+      "checksum": "md5:63a2e1e686f2053a98d39542e3959af7",
+      "sample_percent": 50,
+      "cluster": 425439515,
+      "frame_pixel_sha256": "535fcb15ebb9494801cf28acc07f7fc28aaae62ed761e20b5480f06b4c9ba13c"
+    },
+    "P38": {
+      "file": "c1_L2_0g_Q0_c3d7W.mkv",
+      "metadata": {
+        "fluid_label": "c1",
+        "extrusion_size_setting": "L2",
+        "extrusion_speed_setting": "Q0",
+        "flow rate Q (ml/s)": 0.597,
+        "carbopol PAA (wt%)": 0.3,
+        "g": 0,
+        "view": "side"
+      },
+      "bytes": 1184349459,
+      "checksum": "md5:4d8fbda684bc4f0d9a4f1f866cf75512",
+      "sample_percent": 50,
+      "cluster": 592550547,
+      "frame_pixel_sha256": "2baee42d6db28b10fd822c08d3103e1f280493df37cda7d7f8b547d455acfc5c"
+    },
+    "P39": {
+      "file": "c4_L2_1g_Q1_c3d3E.mkv",
+      "metadata": {
+        "fluid_label": "c4",
+        "extrusion_size_setting": "L2",
+        "extrusion_speed_setting": "Q1",
+        "flow rate Q (ml/s)": 2.39,
+        "carbopol PAA (wt%)": 0.45,
+        "fps": 500,
+        "g": 1,
+        "view": "side"
+      },
+      "bytes": 818998858,
+      "checksum": "md5:58c7f5c70e8890725fc47772f0ca0e1f",
+      "sample_percent": 50,
+      "cluster": 410291562,
+      "frame_pixel_sha256": "17d37f7f2101650c48952893cb651135c618e2bbd1cdd3732f9cadbe4cea1799"
+    },
+    "P40": {
       "file": "c1_L0_0g_Q1_c2d3E.mkv",
       "metadata": {
         "fluid_label": "c1",
@@ -165,10 +703,82 @@
         "g": 0,
         "view": "side"
       },
+      "bytes": 838917663,
       "checksum": "md5:bfd95561819286874cbdd693f9dbc1ab",
-      "cluster": 419488200,
-      "rotate_ccw": false,
-      "frame_pixel_sha256": "eedf88eceb9aa8dc0eb539aa7bfa047da68b954caa36c6fd66b0c51bf24c1b66"
+      "sample_percent": 24,
+      "cluster": 202272525,
+      "frame_pixel_sha256": "d529720757cafdab02e7b7e3a0a0c609b80eefcc42bec08903777d3e4aaf46e3"
+    },
+    "P41": {
+      "file": "c4_L1_0g_Q1_c2d2E.mkv",
+      "metadata": {
+        "fluid_label": "c4",
+        "extrusion_size_setting": "L1",
+        "extrusion_speed_setting": "Q1",
+        "flow rate Q (ml/s)": 2.39,
+        "carbopol PAA (wt%)": 0.45,
+        "fps": 500,
+        "g": 0,
+        "view": "side"
+      },
+      "bytes": 841536558,
+      "checksum": "md5:793fd4c108610f6230e047d55366ef7b",
+      "sample_percent": 24,
+      "cluster": 202367941,
+      "frame_pixel_sha256": "16824dfb791ccf14b30b0d3dc1923293575da46190bba223864c088db1589b95"
+    },
+    "P42": {
+      "file": "c4_L2_0g_Q0_c3d4W.mkv",
+      "metadata": {
+        "fluid_label": "c4",
+        "extrusion_size_setting": "L2",
+        "extrusion_speed_setting": "Q0",
+        "flow rate Q (ml/s)": 0.597,
+        "carbopol PAA (wt%)": 0.45,
+        "g": 0,
+        "view": "side"
+      },
+      "bytes": 1190315044,
+      "checksum": "md5:b31ad783be71d44216b92464879d3a79",
+      "sample_percent": 50,
+      "cluster": 597912209,
+      "frame_pixel_sha256": "96b3da18061eeb09164c59c56a197a8dca305bd798aa8365b758d0d513de2d7f"
+    },
+    "P43": {
+      "file": "c2_L0_1g_Q1_c2d4E.mkv",
+      "metadata": {
+        "fluid_label": "c2",
+        "extrusion_size_setting": "L0",
+        "extrusion_speed_setting": "Q1",
+        "flow rate Q (ml/s)": 2.39,
+        "carbopol PAA (wt%)": 0.35,
+        "fps": 500,
+        "g": 1,
+        "view": "side"
+      },
+      "bytes": 839901962,
+      "checksum": "md5:0992cf6f7b04679dfc94cff7dc942335",
+      "sample_percent": 24,
+      "cluster": 202344030,
+      "frame_pixel_sha256": "6716eabb9068467d25a7ef8be618583ecf1e8757184fbabdddbc5a04a640ca70"
+    },
+    "P44": {
+      "file": "c4_L3_1g_Q2_c3d4E.mkv",
+      "metadata": {
+        "fluid_label": "c4",
+        "extrusion_size_setting": "L3",
+        "extrusion_speed_setting": "Q2",
+        "flow rate Q (ml/s)": 4.77,
+        "carbopol PAA (wt%)": 0.45,
+        "fps": 500,
+        "g": 1,
+        "view": "side"
+      },
+      "bytes": 812879610,
+      "checksum": "md5:9bf3559df514406238af36465129442e",
+      "sample_percent": 50,
+      "cluster": 406861986,
+      "frame_pixel_sha256": "70e7a168dc8bc13c2cb2da699a8da1d00bb040c72387bdf66a6ca6b56963e4fa"
     }
   }
 }

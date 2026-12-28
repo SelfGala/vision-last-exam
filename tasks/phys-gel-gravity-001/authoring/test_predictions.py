@@ -7,9 +7,9 @@ import sys
 from tempfile import TemporaryDirectory
 
 # No media. Generate controls from the ordering in the public instructions.
-ids = [f"P{i:02d}" for i in range(1, 11)]
-labels = ["flight"] * 5 + ["ground"] * 5
-alternating = ["flight", "ground"] * 5
+ids = [f"P{i:02d}" for i in range(1, 45)]
+labels = ["flight"] * 22 + ["ground"] * 22
+alternating = ["flight", "ground"] * 22
 patterns = [labels[i:] + labels[:i] for i in range(len(ids))] + [alternating, alternating[::-1]]
 order_only = [json.dumps(dict(zip(ids, seq))) for seq in patterns]
 
@@ -40,7 +40,7 @@ rejected.extend(json.dumps({**target, a: v}) for v in (1, True, [], {}, None, " 
 blind = (root / "authoring/blind.json").read_bytes()
 with TemporaryDirectory() as tmp:
     d = Path(tmp)
-    for i, (expected, body) in enumerate([(1, exact), (0, blind)] + [(0, s) for s in rejected]):
+    for i, (expected, body) in enumerate([(1, exact), (int(json.loads(blind) == target), blind)] + [(0, s) for s in rejected]):
         trial = d / str(i)
         trial.mkdir()
         pred, report, reward = (trial / x for x in ("answer.json", "report.json", "reward.txt"))

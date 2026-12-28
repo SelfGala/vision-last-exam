@@ -34,6 +34,10 @@ def first_picture(path, row):
     with path.open("rb") as f:
         header = f.read(2400)
         header = header[:header.index(marker)]
+        offset = row["bytes"] * row["sample_percent"] // 100
+        f.seek(offset)
+        prefix = f.read(row["cluster"] - offset + len(marker))
+        assert offset + prefix.index(marker) == row["cluster"]
         f.seek(row["cluster"])
         chunk = f.read(6100000)
     assert chunk.startswith(marker)
@@ -46,17 +50,25 @@ def first_picture(path, row):
     return image
 
 
-def prepare(frame, ccw):
-    image = np.rot90(frame, 1 if ccw else -1).copy()
+def prepare(frame, name):
+    suffix = name.split("_")[-1].split(".")[0]
+    setup = suffix[:2] + suffix[-1]
+    image = np.rot90(frame, 1 if setup == "c2W" else -1).copy()
     h, w = image.shape
     stripe = (image[:, int(0.35*w):int(0.65*w)] < 60).sum(axis=0)
     x = round(np.mean(np.flatnonzero(stripe > 0.8 * stripe.max()))) + int(0.35*w)
     profile = np.quantile(image, 0.85, axis=1)
     y = np.flatnonzero((np.arange(h) > h * 0.6) & (profile < 112))[0]
-    s = 132 if w == 512 else 156
-    crop = image[y-s+6:y+6, x-s:x+s]
-    normal = cv.resize(crop, (292, 146), interpolation=cv.INTER_CUBIC).astype(float)
-    return np.clip(normal / normal[8:20, 55:85].mean() * 162, 0, 255).round().astype(np.uint8)
+    s = {"c2E": 221, "c2W": 411, "c3E": 231, "c3W": 422}[setup]
+    x = np.clip(x, s, w-s)
+    gap = round(s * 10 / 146)
+    crop = image[y-s+gap:y+gap, x-s:x+s]
+    if crop.shape[0] < s:
+        crop = image[y-s+3:y+3, x-s:x+s]
+    assert crop.shape == (s, 2*s)
+    normal = cv.resize(crop, (292, 146), interpolation=cv.INTER_AREA).astype(float)
+    gain = 162. / np.median(normal[8:24, 62:112])
+    return np.clip(normal * gain, 0, 255).round().astype(np.uint8)
 
 
 def main():
@@ -83,7 +95,7 @@ def main():
             path = args.folder / name
             check_file(path, row["checksum"])
             frame = first_picture(path, row)
-            rebuilt = prepare(frame, row["rotate_ccw"])
+            rebuilt = prepare(frame, name)
             packaged = cv.imread(str(ASSETS / (label + ".png")), cv.IMREAD_GRAYSCALE)
             assert np.array_equal(rebuilt, packaged), label
             print(label, "pixels and metadata verified")

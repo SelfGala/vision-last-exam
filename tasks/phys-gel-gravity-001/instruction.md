@@ -1,9 +1,9 @@
-# Can you spot a falling laboratory from a blob of gel?
+# Can a drop of gel tell you the laboratory was in free fall?
 
-These ten real side-view shadowgraphs were recorded in a drop-tower experiment. Five show the laboratory in free fall (very low effective gravity). Five are ground reference runs. Work out which is which.
+A drop-tower experiment photographed clear gel being deposited through a nozzle onto a pre-coated plate. In some runs the apparatus was in free fall, with very little effective gravity. The rest were ground reference runs. Identify the condition of each of the 44 side views.
 
-Each run deposits a nominal 0.5 mL of a clear gel through a nozzle onto a pre-coated surface. The pictures show the settled shape after dispensing, with the nozzle still present. This is a yield-stress material. It can support a non-flat shape even on the ground. Five formulations of different stiffness were tested once in each condition. You are not told which runs form pairs. The paired runs have the same apparatus configuration. Camera magnification, lighting and the appearance of the substrate can differ across configurations.
+The gel has a yield stress, so even a ground run can support a rounded mound. Formulation, target dose and flow rate vary. Each experimental setting has one flight run and one ground run on the same apparatus. The pairings are unknown. Each still samples a run during or after dispensing. The amount visible at that instant can differ between runs with the same nominal settings.
 
-Inspect `/workspace/P01.png` through `/workspace/P10.png`. Each view is oriented with the supporting surface below the gel. Crops are resized without changing aspect ratio and brightness is normalized against the background.
+The files in /workspace are P01.png through P44.png and setups.json. The four setup groups use different optics and have equal numbers of flight and ground runs within each group. The images are upright with the plate below the gel. Each group uses a common scale with the aspect ratio preserved. The bottom value in each group is a suggested last row for measuring the drop above the plate and its reflections, counting the first row as 0.
 
-Write `/workspace/answer.json` as a single JSON object containing exactly the keys `P01` through `P10`. Each value must be the string `flight` for a free-fall exposure or `ground` for a ground reference. There must be five of each. All ten must be correct for credit.
+Write /workspace/answer.json as one JSON object with exactly P01 through P44 as keys. Each value must be the string "flight" or "ground". Use 22 of each. All 44 labels must be correct for credit.

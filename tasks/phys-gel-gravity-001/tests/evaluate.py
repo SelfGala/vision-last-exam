@@ -1,4 +1,4 @@
-"""Offline all-or-nothing scoring of ten gravity labels."""
+"""Offline all-or-nothing scoring of 44 gravity labels."""
 
 import argparse
 import json
