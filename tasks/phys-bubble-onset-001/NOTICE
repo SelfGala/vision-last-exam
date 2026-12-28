@@ -3,9 +3,9 @@ Rosu (2025), Schlieren visualization of a low-soap bubble pop,
 https://doi.org/10.5281/zenodo.16570932, V7.avi.
 
 The video is licensed under the Creative Commons Attribution 4.0 International
-license, https://creativecommons.org/licenses/by/4.0/. Nine decoded frames
-are supplied as grayscale PNG files under the same license. They retain the
-original resolution and intensity values. Their filenames have been changed
+license, https://creativecommons.org/licenses/by/4.0/. Nine frames are supplied
+as single-channel PNGs under the same license. They preserve the blue
+channel of the decoded video at its original resolution and bit depth. Their filenames have been changed
 and the onset interval has been omitted. No endorsement is implied.
 
 Attribution 4.0 International

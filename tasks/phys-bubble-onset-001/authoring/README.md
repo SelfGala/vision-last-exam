@@ -1,25 +1,60 @@
-# Reconstructing a missing rupture
+# Measuring the rupture after the first frames are removed
 
-## Separate the measurement from the estimate
+## Measure the hidden event in the complete video
 
-The reference comes from [V7.avi](https://doi.org/10.5281/zenodo.16570932). The intact frame is index 263, followed in this task by 285 through 292. These are zero-based exposure indices in a sequence of 398. No acquisition rate in physical seconds is assumed. The file playback speed is irrelevant.
+The [schlieren recording](https://zenodo.org/records/16570932) is `V7.avi`, with 398 exposures indexed from zero. For every image and for the hidden measurement use the same single channel, `frame[:, :, 0]` from OpenCV's BGR decoder. Convert to signed integers before subtracting consecutive frames.
 
-For the original video, convert the decoded grayscale values to signed integers before differencing. Scan consecutive exposures after 263. At each step count pixels in rows 386 through 431 whose brightness increased by more than 35. The first count reaching 20 is at index 273, with 34 pixels and median column 140. The gap to frame 285 is 12 intervals. The independent key is therefore (140, 12). The signal spans several columns. Its median is reproducible. Even a scan with a 15-pixel count and thresholds from 25 through 40 at the six listed settings finds the same time and column.
+| Source index | Observation |
+|---|---|
+| 263 | Intact image supplied as `before.png` |
+| 264–272 | Zero pixels brighten by more than 35 levels in rows 386–431 |
+| 273 | 34 pixels pass the threshold, exceeding the required 20. Median column 140 |
+| 285–292 | The eight public rim images, in order |
 
-This onset marks a visible event on the camera grid. The solid surface can hide the first microscopic tear. We make no claim about an earlier physical nucleation time.
+The measured answer is **column 140, age 285 − 273 = 12**. `source.json` lists the qualifying pixel coordinates and signed changes. As a separate check, requiring 15 pixels at each of six thresholds from 25 to 40 gives the same onset and median. The camera event is defined in exposures, so playback speed never enters the calculation.
 
-## Estimating the key from only nine images
+## Estimate from the nine public images
 
-The soap film retreats in a ring. Near the middle of the projected bubble the upper and lower parts of that ring look like two almost parallel, sloping traces. The tilt carries the lateral direction of retreat. The intact curved outline gives a radius and center, and the dark bottom edge gives the contact height. All coordinates are in pixels, increasing rightward and downward.
+1. Fit a circle to the intact outline. Its center is (156.68, 313.12), radius 134.25 px. The dark surface begins at row 417.
+2. Fit the two sloping rim traces with a shared slope in each exposure. In a side view of a nearly spherical film, approximate the direction back to the opening by the normal to these traces. For median slope `m`, the horizontal projection is `cx − R m / sqrt(1 + m²)`. This gives 142.44 px.
+3. Convert the upper trace's height at the center column into an angle `acos((y − cy) / R)`. Fit a constant angular speed over the eight exposures, about 0.0617 rad per interval. Extrapolating to the contact angle gives 11.55 intervals. Rounding once gives **(142, 12)**.
 
-1. Detect the intact cap and robustly refine a circle on the nearby edges. The fit gives center (156.68, 313.12), radius 134.25 and contact row 417.
-2. Fit two parallel traces to the brighter rim pixels in each later view with a robust loss. The median slope m is about 0.112. Approximating the direction to the original lower pole by the image-plane normal gives the horizontal estimate cx − r m / sqrt(1 + m²). Individual fits range from 139.7 to 143.6. Median aggregation gives 141.79.
-3. Convert the upper trace height y at the fitted center column to the angle arccos((y − cy) / r). Fit its change over the eight frames by a line and continue it back to the angle at the contact row. The interval estimate is 11.55. The default integer answer is (142, 12).
+Ignoring tilt gives column 157. A straight line in image height gives 9.84 intervals. Both miss their respective tolerances.
 
-The model assumes a nearly spherical cap and approximately uniform angular retreat over this short interval. Flattening at contact and nonuniform film thickness can cause systematic errors. The roughly four-pixel spread of individual horizontal fits, the one-pixel sampling and the visible width of the onset signal motivate a five-pixel tolerance on its median. The largest angular fit residual is equivalent to about 0.09 of a frame. One interval allows for discrete sampling and extrapolation. The residual alone cannot bound all model error, so we also checked the estimate against the withheld recording and varied the fit. Five brightness thresholds crossed with three horizontal half-widths give 15 estimates, all passing, from x = 140 to 142 and age = 11 to 12. A uniform guess over the stated domains can hit at most 33 of 12,320 pairs.
+## How sensitive is the estimate?
 
-## Trial and reproduction
+| Change | Result |
+|---|---|
+| Fit each rim exposure separately | Columns 139.99–144.18, a 4.19 px spread |
+| Omit one exposure, preserving the time indices | Columns 141.41–143.47 and ages 11.42–11.68 |
+| Shift the contact row by one pixel | Ages 11.36–11.74 |
+| Five intensity thresholds × three fitting widths | All 15 pass. Rounded pairs are (141, 11), (142, 12) and (143, 12) |
+| Start the eight-frame window at indices 281–289 in the source | All nine overlapping windows predict onset 273 or 274 and columns 139.70–143.66 |
 
-A fresh GPT-6.3 Astra xhigh agent received only the released images, the prompt and local analysis tools. It tracked the rim and extrapolated toward the contact surface. Its frozen (112, 13) has an acceptable elapsed time. The horizontal error is 28 pixels, outside the allowed five. One valid trial scored 0. The agent reported zero searches and zero network calls under offline instructions on Windows. There was no separate network namespace.
+These measurements support the five-pixel spatial allowance and one exposure of timing uncertainty for this event. The last row varies the cut of the same rupture. `controls.py` keeps the estimator fixed for all nine cuts.
 
-From this task directory, run `python authoring/check.py` to check the input manifest, key derivation, blind prediction and sensitivity. Append a local path to the original `V7.avi` to verify all nine decoded images and recompute every stored crossing from the withheld source. The repository solution only needs the nine images. The verifier also has CLI tests in `authoring/test_predictions.py`.
+## Blind checks
+
+- **With media.** A fresh GPT-6.3 Astra xhigh agent received only the released question, media and local analysis tools. The model tracked the rim and returned (112, 13). Its time estimate passes, but it missed the horizontal coordinate by 28 pixels. The valid answer in `blind.json` scores **0**.
+- **Question only.** A separate GPT-6.3 Astra xhigh agent received the text of seven questions together, without media, keys or feedback. For this question it chose the image center and the middle of the time range, (176, 18). Its valid answer in `text_only.json` scores **0**.
+- **Ordering controls.** All 6 predictions using the two central columns at three time quartiles score **0**. A uniform guess can hit at most 33 of 12,320 pairs (0.268%).
+
+Both agents worked offline by instruction (`web_search = 0`, zero reported network calls). `inputs.json` fixes the prompt and media hashes.
+
+## Reproduce
+
+From the task directory with Python 3.11, NumPy, SciPy and OpenCV, the first command uses only the released assets. The others check the source mapping, controls and verifier.
+
+```sh
+python solution/solver.py environment/assets
+python authoring/check.py
+python authoring/controls.py
+python authoring/test_predictions.py
+```
+
+The first command reconstructs all nine images and the withheld trigger. The second shifts the viewing window.
+
+```sh
+python authoring/check.py /path/to/V7.avi
+python authoring/controls.py /path/to/V7.avi
+```

@@ -30,6 +30,7 @@ def verify_source(path, source):
         ok, frame = cap.read()
         if not ok:
             break
+        # The same blue plane supplies both the released PNGs and the held-out trace.
         raw.append(frame[:, :, 0])
     cap.release()
     before, begin = source["anchor"], source["begin"]
@@ -46,6 +47,15 @@ def verify_source(path, source):
                             n=len(col))
         raise AssertionError("No onset")
     assert measure(35, 20) == source["selected"]
+    evidence = source["measurement"]
+    for i, count in evidence["counts_after_anchor"].items():
+        t = int(i)
+        diff = raw[t][386:432].astype(np.int16) - raw[t - 1][386:432]
+        ys, xs = np.where(diff > 35)
+        assert len(xs) == count
+        if t == source["selected"]["frame"]:
+            records = sorted([[int(x), int(y + 386), int(diff[y, x])] for y, x in zip(ys, xs)])
+            assert records == evidence["onset_changes"]
     for level, record in source["thresholds"].items():
         assert record == measure(int(level), 15)
     print("All nine images and the held-out event match the original.")
@@ -58,6 +68,16 @@ def main():
     for name, sha in read(HERE / "inputs.json").items():
         assert digest((ROOT if name == "instruction.md" else ASSETS) / name) == sha
     event = source["selected"]
+    evidence = source["measurement"]
+    counts = evidence["counts_after_anchor"]
+    assert set(map(int, counts)) == set(range(source["anchor"] + 1, event["frame"] + 1))
+    assert min(int(i) for i, total in counts.items() if total >= 20) == event["frame"]
+    changes = evidence["onset_changes"]
+    assert len(changes) == len(set((x, y) for x, y, _ in changes)) == event["n"]
+    assert len(changes) == counts[str(event["frame"])]
+    assert all(0 <= x < 352 and 386 <= y <= 431 and d > 35 for x, y, d in changes)
+    assert sorted(x for x, _, _ in changes) == evidence["onset_columns"]
+    assert np.median(evidence["onset_columns"]) == event["x"]
     for m in source["thresholds"].values():
         assert (event["x"], event["frame"]) == (m["x"], m["frame"])
     key = read(ROOT / "tests/gt.json")

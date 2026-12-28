@@ -26,11 +26,11 @@ def geometry(im):
     return (*c, floor)
 
 
-def rim(im, cx, threshold, extent):
+def rim(im, cx, threshold, extent, cap_top):
     y, x = np.indices(im.shape)
     x = x - cx
-    # In the lower part of the frame the bright rim dominates the darker air.
-    ok = (np.abs(x) < extent) & (y > im.shape[0] * 0.62) & (im > threshold)
+    # Restrict the fit using the intact cap, independently of the time of rupture.
+    ok = (np.abs(x) < extent) & (y > cap_top) & (im > threshold)
     x, y = x[ok], y[ok]
     low, high = np.percentile(y[np.abs(x) < extent * 0.65], [18, 82])
     def error(z):
@@ -42,20 +42,27 @@ def rim(im, cx, threshold, extent):
     return m, min(a, b)
 
 
+def estimate(geometry_fit, seq, threshold=157, extent=100):
+    cx, cy, r, floor = geometry_fit
+    slopes, levels = np.array([rim(im, cx, threshold, extent, cy - r) for im in seq]).T
+    slope = np.median(slopes)
+    x = cx - r * slope / np.hypot(1, slope)
+
+    def angle(y):
+        return np.arccos(np.clip((y - cy) / r, -1, 1))
+
+    speed, start = np.polyfit(np.arange(len(seq)), angle(levels), 1)
+    age = (start - angle(floor)) / speed
+    return float(x), float(age)
+
+
 def solve(folder, threshold=157, extent=100):
     def read(p):
         return cv.imread(str(p), cv.IMREAD_GRAYSCALE)
     cx, cy, r, floor = geometry(read(folder / "before.png"))
     seq = [read(p) for p in sorted(folder.glob("Rim*.png"))]
-    slopes, levels = np.array([rim(im, cx, threshold, extent) for im in seq]).T
-    slope = np.median(slopes)
-    x = cx - r * slope / np.hypot(1, slope)
-    def angle(y):
-        return np.arccos(np.clip((y - cy) / r, -1, 1))
-    speed, start = np.polyfit(np.arange(len(seq)), angle(levels), 1)
-    age = (start - angle(floor)) / speed
-    print("Cap, radius, edge, slope, x, age", cx, cy, r, floor, slope, x, age,
-          file=sys.stderr)
+    x, age = estimate((cx, cy, r, floor), seq, threshold, extent)
+    print("Cap, radius, edge, x, age", cx, cy, r, floor, x, age, file=sys.stderr)
     return {"x": round(float(x)), "age": round(float(age))}
 
 
