@@ -2,7 +2,7 @@
 
 Run python register_edits.py VIEWING_EDIT FULL_MATCH > registration.csv.
 Both source files are private calibration inputs. Neither is needed by the solver.
-The near-end search range is specific to these two files.
+Report the local edit-to-match alignment around the viewer's selected crop.
 """
 
 import sys
@@ -55,13 +55,13 @@ def prep(g):
 
 
 ref = []
-for j in range(2010):
+for j in range(931):
     ok, f = r.read()
     ref.append(prep(cv.cvtColor(f, 6)))
 ref = np.array(ref)
 res = []
-for i in range(826):
-    if i < 795:
+for i in range(747):
+    if i < 568:
         s.grab()
         continue
     ok, f = s.read()

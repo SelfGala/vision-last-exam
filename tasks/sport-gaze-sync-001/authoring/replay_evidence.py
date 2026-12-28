@@ -16,6 +16,9 @@ from scipy.ndimage import gaussian_filter1d as gf
 
 cv.setNumThreads(2)
 
+# Inner eye corners in the first frame, in image order.
+CORNERS = (304, 151, 539, 146)
+
 
 def moving_points(reference):
     v = cv.VideoCapture(str(reference))
@@ -325,7 +328,7 @@ def extract(d, anchors):
 
 def search(directory):
     reference = directory / "reference.mp4"
-    eyes = extract(directory, (316, 148, 551, 146))
+    eyes = extract(directory, CORNERS)
     horizontal = gf((eyes[:, 11] - eyes[:, 6]) / 2, 1.6)
     vertical = gf((eyes[:, 7] + eyes[:, 12]) / 2, 2.0)
     peak = int(np.argmin(vertical))

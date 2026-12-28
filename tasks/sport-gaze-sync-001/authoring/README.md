@@ -1,69 +1,65 @@
-# Reviewer notes for sport-gaze-sync-001
+# Finding a rally from 5.5 seconds of eye motion
 
-This is a single, selected pilot. The submitted start label has whole-second provenance. The independent event label has frame-level provenance. Neither a calibrated eye tracker nor a synchronized screen capture was available.
+Find the start of the eye clip in the match and the apex of the last service toss in that interval. Both videos are silent. The eye crop has screen reflections suppressed. Frames are numbered from zero.
+
+## Label derivation
+
+**Eye recording.** The contributor identifies 8.72 s as the playback position exported by the web matcher for frame 0 of the original eye recording. The released crop contains eye frames 313–477 at 30 fps. Frame 313 starts 939174 ticks into the original recording on a 90 kHz clock. Adding that elapsed time to 8.72 s gives 19.155267 s in the viewing edit.
+
+**Match registration.** After spatial alignment with SIFT, `register_edits.py` compares each viewing-edit frame from 568 through 746 with 180 nearby match frames. For all 179 edit frames `i`, match frame `i + 102` has the smallest mean absolute pixel difference. `registration.csv` records these matches. The frame rates differ, so the offset applies locally.
+
+**Reference timeline.** VLE Matcher converts the crop start to the full match timeline using the local frame offset and the frame rate of each video. `timing.json` records the inputs and the resulting interval.
+
+```text
+edit_frame = (8.72 + 939174 / 90000) × 30
+start_s    = (edit_frame + 102) × 1001 / 30000 = 22.577822
+window     = [22.577822, 28.077822) s
+```
+
+**Toss apex.** For the server on the right, measure the ball centre in frames 816–833 within x = 551–691 and y = 105–191. Its y coordinates at frames 824–826 are 132.29, 131.73 and 132.17 pixels. All 17 brightness thresholds from 120 to 200 select frame 825, or **27.5275 s**. A quadratic fit gives frame 825.28.
+
+**Scoring.** The grading tolerances are ±1.10 s for the start and ±0.10 s for the apex. The reported interval must also contain the reported apex. At 27.5275 s, the apex lies 0.550322 s before the nominal end, so shifting the interval that far earlier would exclude it.
+
+## Finding the interval from the two inputs
+
+`replay_evidence.py` stabilizes the eye region using the two inner corners. The fastest rightward sweep occurs at frame 4. The horizontal signal stays near its rightmost value during frames 32–62. The vertical signal has downward peaks near 32 and 95 and an upward peak at 156.
+
+The search assumes the viewer followed the ball and then looked at the server. It scans 23,376 reference frames and allows 0.30 s for the viewer to redirect their gaze after a cut. The selected sequence has a rightward crossing just before the crop, a bounce at frames 700–701, a cut at 757 and a toss apex at 825. The detector picks up the low ball at frame 705 on that bounce.
+
+At a timing width of 0.45 s, nine candidate tosses match the crossing and cut. Requiring a low ball track around the expected bounce with support in at least 8 of 11 frames leaves only frame 825. In `search_result.json`, compare `controls["no_floor_gate_0.45"]` with the search entry for width 0.45 and support 8. Run `python replay_evidence.py` to regenerate both results from the released videos.
+
+Averaging the offsets from the crossing and the toss gives **22.36461 s**. The search returns the same apex in all 12 combinations of timing width (0.35, 0.45, 0.55 or 0.65 s) and floor support (7, 8 or 9 of 11 frames).
+
+## Comparing other rallies
+
+Align the final crossing of each rally to eye frame 4. For a match event at frame `f`, its position in eye frames is `4 + (f − crossing) × 1.001`. The table uses manually inspected contacts and cuts, without a reaction-time correction.
+
+| Match apex frame | Final direction | Floor contact | Cut | Apex |
+| ---: | --- | ---: | ---: | ---: |
+| Eye movement landmarks | Right | 32 | 95 | 156 |
+| 825 | Right | 28.7 | 85.3 | 153.3 |
+| 11063 | Right | 16.5 | 109.1 | 155.2 |
+| 8146 | Left | — | 111.5 | 160.6 |
+| 17024 | Right | 26.4 | 70.5 | 115.5 |
+
+The toss at frame 11063 is closer to the upward gaze peak than the target (0.028 s versus 0.088 s). Its bounce, missed by the detector but visible on inspection, precedes the first downward peak by 0.516 s, compared with 0.109 s for the target. Its cut follows the second downward peak by 0.47 s. For frame 825 the cut precedes that movement by 0.32 s. Run `python compare_points.py` to reproduce these time differences.
+
+At a 1.5 s search width, frame 17024 also survives using an earlier crossing. Using the final crossing places that apex 1.35 s before the upward gaze peak.
+
+## Blind trial
+
+We developed the search on this recording and tested several crops. Astra xhigh solved a six-second variant. On the released clip, one fresh GPT-6.3 Astra xhigh session used the prompt and both videos listed in `manifest.json` with local tools and zero web searches. It chose the toss at frame 11063. Its valid answer (364.130433 s, 369.135433 s) scored 0. The media search scored 1 and the regraded text-only control scored 0. See `baseline.json`.
 
 ## Reproduction
 
-From this directory, run the following commands with Python 3.11, NumPy, OpenCV and SciPy. The local run used 3.11.0, 2.4.6, 4.13.0 and 1.17.1 respectively. No network access or additional recordings are needed.
+From `authoring/` with Python 3.11, NumPy, SciPy and OpenCV, run `python recheck.py` to check the saved frame pairs, recalculate the start in `tests/gt.json`, remeasure the apex and grade the saved predictions. Regenerating `registration.csv` requires the two original match files.
+
+For the verifier tests, rally comparison and full search on the released videos, run
 
 ```sh
 python test_predictions.py
-python recheck.py
+python compare_points.py
 python recheck.py --scan
 ```
 
-The last command recomputes the search on both released videos. It checks the input hashes, remeasures the labeled toss, regrades the blind predictions and grades the media-derived answer. Run `python replay_evidence.py /path/to/assets` separately to inspect what the search reads and the alternatives it considers. This search has no access path in its code to labels, the original edit, eye-frame offsets or the grader. The Harbor oracle in `solution/solve.sh` writes a fixed annotation for deterministic infrastructure testing. The media search is an author-developed demonstration of feasibility. Its heuristics were developed after seeing this case.
-
-## How the two labels were obtained
-
-1. The viewer reported a player reading of 27 seconds at the end of their 539-frame capture. That reading refers to the viewing edit, which is excluded from the task. We registered the edit to the uncut match file using SIFT correspondences, robust similarity fits on eight anchor pairs and grayscale differences in the common view. For each sampled edit frame i, compare source frames i+5 through i+184. The best match for edit frame 810 is match frame 912. Its average absolute pixel error is 0.64 versus 2.93 for the runner-up. All 31 nearby frames in `registration.csv` agree on a +102 frame offset. The edit runs at 30 fps and the released match runs at 30000/1001 fps. Do not apply the frame offset globally. The optional author-side script `register_edits.py` regenerated the same 31 rows from the two original match files.
-2. Frame indices start at zero. We preserved the match frame order and retained its first 23376 frames. The time of frame 912 is 30.4304 s. The viewing crop contains frames [308, 473) of the eye capture, whose full duration is 1617301/90000 s. The nominal onset is 30.4304 − (539 − 308) × 1617301 / (90000 × 539) = 22.728967 s. Retiming the crop to 30 fps changes its duration by about 1 ms. The benchmark asks for the 5.5 s interval [start, start + 5.5).
-3. A whole-second display can round or truncate. Assuming the reading describes the recording endpoint without a further human delay, the combined range is [−0.5,+1) s plus about 0.04 s for frame registration. This motivated the inclusive 1.10 s start tolerance. The earliest plausible end is about 27.69 s. The preceding toss at frame 643 is already earlier than the earliest plausible start. The last service in this bracket is the one at frame 825. Unrecorded delay at the endpoint remains a limitation. The numeric start is a scoring centre, with no claim of subframe synchronization.
-4. The server on the right tosses a white ball before the next stroke. In frames 816–833 measure the upper bright component inside x=[551,692), y=[105,192). For frames 824/825/826 its centre y at threshold 155 is 132.29/131.73/132.17 px. All 17 thresholds from 120 to 200 in steps of 5 choose frame 825. A quadratic fit gives 825.28. Frame 825 is at 27.5275 s. The 0.10 s margin is about three frames and exceeds both the timing resolution and the measured fit discrepancy. See `apex_audit.py` and `ball_measurement.json`.
-
-## Evidence from the two inputs
-
-Stabilize the eyes using both inner corners, then track dark iris and upper-lid regions. In the eye recording, the fastest rightward sweep is at frame 9, the high-right band spans frames 37–67, the subsequent downward excursion is strongest at frame 100 and the upward extremum is at frame 164, the final frame. The last extremum is censored by the crop boundary. It cannot by itself identify a toss.
-
-Search all 23376 match frames for compact moving highlights. Use short approximately ballistic tracks to propose tosses and low rightward bounces. Use fast horizontal tracks for crossings and large frame differences for possible cuts. Treat a glance far to the right as possible tracking of a ball off the table, and allow a nominal 0.3 s to reacquire the action after a cut. The detector generates 121 arc proposals, including false positives, of which 69 are on the right. It also checks 211 low tracks. The detector may miss some services.
-
-The surviving sequence is the rightward crossing at 675.82, the visible low ball near frame 705, the edit at 757, and the next toss around 825. The corresponding times are approximately 22.55, 23.52, 25.26 and 27.53 s. Averaging the crossing and toss offsets gives 22.14794 s. The predicted pair scores 1. Without gaze calibration, variable reaction times leave substantial uncertainty in the onset.
-
-### Sensitivity and counterexample
-
-* Each of four timing widths (0.35, 0.45, 0.55 and 0.65 s) and three floor-support thresholds (7, 8 and 9 of 11 frames) gives this same sole candidate. The support test looks for a compact bright object on a nearly neutral floor.
-* Dropping the low-ball requirement at 0.45 s leaves nine candidates. At width 1.5 s and support 8, frame 17024 also survives. Its detected low track precedes the toss by about 2.84 s versus the observed eye-event gap of 4.23 s. The corresponding gap at frame 825 is about 4.00 s.
-* These conditions were developed on the recording after inspection. They rely on the viewer tracking the ball for part of the interval. Unrelated glances, missed tracks or different lags could change the answer. The grid tests stability of this interpretation. It cannot establish information-theoretic uniqueness or human difficulty. Reviewer verification is needed.
-
-### Comparing the closest alternatives
-
-Run `python compare_points.py` for the following timing comparison and the endpoint arithmetic. This is a diagnostic with manually reviewed frames, separate from the blind search. Compare at 960 × 432, using frame numbers from zero. For each point put the final ball crossing at eye frame 9, regardless of the predicted start. Convert subsequent match frame f to eye frame 9 + (f − crossing) × 1.001. This comparison uses neither the chosen end of the sustained right glance nor an assumed adjustment for cut delay.
-
-| Toss | Last crossing | Approximate first floor contact | Cut | Contact, cut and toss in eye frames |
-| ---: | --- | ---: | ---: | --- |
-| 825 | 675.8 right | 700–701 | 757 | 33.7, 90.3, 158.3 |
-| 11063 | 10912 right | 10924–10925 | 11017 | 21.5, 114.1, 160.2 |
-| 8146 | 7989.6 left | — | 8097 | —, 116.5, 165.6 |
-| 17024 | 16912.6 right | ~16935 | 16979 | 31.4, 75.5, 120.5 |
-
-The vertical eye proxy has downward peaks at frames 36 and 100. The upper extreme at 164 is a boundary observation. Identifying a cut with a change in gaze is a hypothesis. The first row places contact near the first downward peak, the edit before the second and the toss during the final rise. In the second row the toss timing fits almost as well. Inspect the right floor near (793, 350) in frames 10924–10925. The ball **does bounce** and exits at the right edge by about 10936. The automated floor test misses it. Its bounce is earlier relative to the sweep and the cut is later than the second downward movement. The third row has the opposite final travel direction. Watch frames 7989–8007 on the left.
-
-The last row illustrates a sensitivity of the search. At width 0.65 s and support 8, changing the rightward marker from 37 to 67 and the cut adjustment from 0.3 to 0 s can select 17024 via the crossing at 16884. Inspect frames 16903 and 16912–16913. There is a return and another rightward passage before the point ends. Using the last passage moves this toss to eye frame 120.5, well before the final upward movement. These comparisons favor 825 if the viewer followed the last ball out and then looked at the server. Neither gaze target nor reaction latency is measured. A viewer looking elsewhere could defeat this inference.
-
-### Endpoint sensitivity
-
-The assumed rounding and truncation models give starts in [22.188967, 23.768967) s with the stated registration allowance. Frame 825 is inside every such interval, with only about 0.161 s between it and the earliest possible end. This is a conditional margin. A further unrecorded advance of the displayed time relative to the actual endpoint can remove it. The match-to-match registration tests the identity of video frames. It does not synchronize the viewer's clock. The predicted 22.14794 s passes the verifier, about 0.58 s before the label centre. It is not used to set the label.
-
-## Blind evaluation protocol
-
-See `baseline.json` for scores and `manifest.json` for input hashes. Each final visual run used a fresh GPT-6.3 Astra xhigh context, the same two videos and the exact task prompt. No previous answer, edit, source identifier, calibration record, label or feedback was supplied. Agents were instructed to work locally in separate directories, without search, APIs or other agents. The runs used local tools with web_search = 0. They do not have a separate network-namespace attestation. A single answer was frozen before grading each time. The text-only control received the prompt alone. A uniformly drawn legal start has acceptance probability bounded above by 2.2 / 774.4792, about 0.284%, even before checking the toss. This calculation assumes uniform guessing. Actual guesses can be biased.
-
-The first visual run tracked eye corners and iris positions. It recognized the rightward saccade and a later down-then-up motion. It paired them with a different point, a cut at frame 11017 and a real toss at 11063. Its local ball-centre measurements were 125.29, 124.49 and 125.49 px. Its submitted pair was legal and the first choice was wrong by several minutes. This point is a genuine near-match, including a bounce missed by the low-track filter as discussed above. The failure concerns temporal association. The same qualitative eye movements admit competing explanations, so ambiguity remains a review question.
-
-A second independent run stabilized the eyes with optical flow, estimated iris displacement and matched the return from a downward glance to a different edit at frame 8097. It measured y = 101.71, 100.51 and 101.28 px around frame 8146. The geometric apex was plausible, but this exact-format prediction again matched the wrong rally. The nearby low tracks had only two supporting frames. Both predictions were within their own 5.5 s intervals and failed both target tolerances.
-
-This window was selected after testing several offsets and durations. In particular a different 6 s crop around the same event was solved by a fresh xhigh session. The trials overlap and do not estimate a population pass rate. A different 9.2 s one-eye task on two rally endings was also solved twice. These outcomes concern different inputs and prompts. A blinded human slow-motion trial and independent review of the gaze-to-event assumption are pending.
-
-## Data handling
-
-The full match supplied by the contributor lasts about 13 min 34 s. The task retains the play in original order, removes the closing sequence, masks the upper corner graphics and crops away the score strip. The supplied viewing edit is used only for calibration. The eye recording was processed frame by frame using tracked corneal highlight regions and interpolation from their surrounding pixels. This softens some iris detail. No readable screen image was found in the reviewed processed crop. The crop still contains identifying eye features. Only the processed eye recording is cleared by the contributor for release. See `../NOTICE` for separate rights and attribution.
+`replay_evidence.py` searches the two released videos. Harbor’s `solution/solve.sh` uses a fixed annotation to test the verifier.

@@ -1,16 +1,9 @@
-"""Review selected alternatives. This is an audit with manual frame labels.
+"""Compare manually inspected rallies against the measured eye movements."""
 
-Run `python compare_points.py` next to replay_evidence.py.  Only the latter
-searches the reference without knowing the shortlisted points.
-"""
-
-import csv
-import json
 from pathlib import Path
 
 import numpy as np
-
-from replay_evidence import extract, gf
+from replay_evidence import CORNERS, extract, gf
 
 HERE = Path(__file__).resolve().parent
 ASSETS = HERE.parent / "environment" / "assets"
@@ -25,43 +18,35 @@ POINTS = [
 ]
 
 
-def check_clock():
-    with (HERE / "registration.csv").open(encoding="utf8", newline="") as stream:
-        pairs = list(csv.DictReader(stream))
-    assert len(pairs) == 31
-    assert all(int(p["source_frame"]) - int(p["edit_frame"]) == 102 for p in pairs)
-    assert all(float(p["mae"]) < float(p["next_mae"]) for p in pairs)
-    anchor = next(int(p["source_frame"]) for p in pairs if int(p["edit_frame"]) == 810)
-    start = anchor * 1001 / 30000 - (539 - 308) * 1617301 / (90000 * 539)
-    lo, hi = start - 0.54, start + 1.04
-    truth = json.loads((HERE.parent / "tests/gt.json").read_text(encoding="utf8"))
-    apex = truth["last_apex_seconds"]
-    assert abs(truth["start_seconds"] - start) < 0.000001
-    assert truth["start_min"] <= lo < hi <= truth["start_max"]
-    assert hi < apex < lo + 5.5
-    print("Conditional on 27 s at the end of capture, no further reporting delay")
-    print(f"nominal {start:.6f} s, onset [{lo:.6f}, {hi:.6f}), "
-          f"earliest end minus apex {lo + 5.5 - apex:.6f} s")
-
-
 def compare():
-    tracks = extract(ASSETS, (316, 148, 551, 146))
+    tracks = extract(ASSETS, CORNERS)
     x = (tracks[:, 11] - tracks[:, 6]) / 2
     y = (tracks[:, 7] + tracks[:, 12]) / 2
     sweep = int(np.argmax(gf(x, 1.6, order=1)))
     vertical = gf(y, 2)
-    print("Eye frames (right sweep, early and later downward peaks, minimum y)")
-    print(sweep, int(np.argmax(vertical[:68])),
-          77 + int(np.argmax(vertical[77:])), int(np.argmin(vertical)))
+    peak = int(np.argmin(vertical))
+    horizontal = gf(x, 1.6)
+    reach = np.flatnonzero(horizontal > horizontal.max() - 0.18 * np.ptp(horizontal))
+    low = int(reach[-1]) + 10
+    first = int(np.argmax(vertical[:low]))
+    second = low + int(np.argmax(vertical[low:peak]))
+    print("Eye frames (right sweep, two downward peaks, upward extremum)")
+    print(sweep, first, second, peak)
     print("Align the last crossing to the sweep without assuming a cut delay.")
-    print("apex | direction | floor | edit | toss  (eye-frame units)")
+    print("apex | direction | floor | edit | toss | event times minus eye peaks (s)")
     for direction, cross, bounce, cut, apex in POINTS:
-        def position(frame):
-            return "-" if frame is None else f"{sweep + (frame - cross) * 1.001:.1f}"
-
-        print(apex, direction, position(bounce), position(cut), position(apex), sep=" | ")
+        # Convert match-frame gaps to 30 Hz eye frames, using the same origin for every event.
+        aligned = [
+            None if f is None else sweep + (f - cross) * 1.001
+            for f in (bounce, cut, apex)
+        ]
+        positions = ["-" if p is None else f"{p:.1f}" for p in aligned]
+        deltas = [
+            "-" if p is None else f"{(p - e) / 30:+.3f}"
+            for p, e in zip(aligned, (first, second, peak))
+        ]
+        print(apex, direction, *positions, ", ".join(deltas), sep=" | ")
 
 
 if __name__ == "__main__":
-    check_clock()
     compare()
