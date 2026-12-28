@@ -1,0 +1,25 @@
+{
+  "matches": {
+    "static": 1663,
+    "no_whitening": 1647,
+    "full": 1680,
+    "no_middle": 1676
+  },
+  "pairs_checked": 22680,
+  "hardest_swap": [
+    [
+      "U44_19",
+      "D44_25"
+    ],
+    [
+      "U44_23",
+      "D44_14"
+    ]
+  ],
+  "extra_cost_static_end_middle": [
+    -0.01809506424612286,
+    -0.005200793869367844,
+    0.027006772261640968
+  ],
+  "extra_cost_total": 0.0037109141461502647
+}

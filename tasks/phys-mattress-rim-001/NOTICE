@@ -1,0 +1,7 @@
+PoPu, Pressure Over and Pressure Under, published by rdionisio1403. Dataset article https://doi.org/10.3390/data8070120.
+https://github.com/rdionisio1403/PoPu
+
+Averaged short synchronized bursts of the two sheets, omitted the 40 interior positions of the lower array, encoded the matrices as grayscale tiles and shuffled each sheet within each session.
+
+CC0-1.0
+https://creativecommons.org/publicdomain/zero/1.0/

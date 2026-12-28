@@ -1,0 +1,30 @@
+[
+  {
+    "time": "2026-12-28T14:02:16.896493+00:00",
+    "manifest": "e6390d8e4bcc8d93b390fc707d7d0767cf19abb9d3d981a91d8a12718827ce83",
+    "model": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "web_search": 0,
+    "reward": 1,
+    "detail": {
+      "correct": 84,
+      "total": 84
+    },
+    "version": 1,
+    "submitted_inputs": false
+  },
+  {
+    "time": "2026-12-28T14:49:35.689200+00:00",
+    "manifest": "39ec6875df9863940bcb5d7cbbdb9e51545ec93d546dec297421887d1a50e0b1",
+    "model": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "web_search": 0,
+    "reward": 1,
+    "detail": {
+      "correct": 1680,
+      "total": 1680
+    },
+    "version": 2,
+    "submitted_inputs": true
+  }
+]

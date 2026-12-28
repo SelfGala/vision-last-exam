@@ -1,0 +1,29 @@
+{
+  "visual": {
+    "model": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "time": "2026-12-28T14:49:35.689200+00:00",
+    "web_search": 0,
+    "mode": "Fresh context with the task prompt and assets only. Offline by instruction.",
+    "method": "Spatial pressure smoothing, regression on other sessions and one-to-one assignment. The agent reported the same result across eight starting configurations and the closest alternatives in session 04. No web or external data reported.",
+    "reward": 1,
+    "detail": {
+      "correct": 1680,
+      "total": 1680
+    },
+    "manifest": "39ec6875df9863940bcb5d7cbbdb9e51545ec93d546dec297421887d1a50e0b1",
+    "input_files_checked": true
+  },
+  "text": {
+    "model": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "web_search": 0,
+    "mode": "An independent run saw the ten frozen instructions only. It inferred IDs, used motion and geometry priors and generated full answers. No input files, keys or feedback were supplied.",
+    "instruction_sha256": "d57eb404ea206b0b4b112ecfd9f34953a7999743c82af9d1489c6118b6c9ab13",
+    "raw_reward": 0,
+    "raw_detail": {
+      "correct": 50,
+      "total": 1680
+    }
+  }
+}

@@ -1,0 +1,41 @@
+schema_version = "1.4"
+
+artifacts = [
+    { source = "/workspace/answer.json", destination = "answer.json" },
+]
+
+[task]
+name = "vle/phys-mattress-rim-001"
+version = "0.1.0"
+description = "Pair all 1680 movements captured by a full pressure mat and the outer ring of a second mat below a mattress."
+keywords = ["vle", "pressure", "deformation", "matching"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D01 Physical Sciences"
+capability = "II. Hyper-Capacity"
+modality = "multi_image"
+source_platform = "GitHub"
+source_id = "rdionisio1403/PoPu@1697f83c1d76b53ccdfc213b7ca4f113fa63b645"
+source_license = "CC0-1.0"
+face_policy = "strict_zero_face"
+audio_removed = true
+image_count = 120
+image_resolution = "324x448, 72x84"
+reward_rule = "1 for all 1680 exact upper-to-lower tile correspondences. Otherwise 0."
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+build_timeout_sec = 900
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 180
+environment_mode = "shared"
+user = "root"
