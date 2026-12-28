@@ -63,6 +63,8 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("folder", type=Path)
     parser.add_argument("ids", nargs="*")
+    parser.add_argument("--metadata-only", action="store_true",
+                        help="Check the small metadata archive without downloading the videos.")
     args = parser.parse_args()
     source = json.loads((HERE / "source.json").read_text(encoding="utf-8"))
     archive = args.folder / "metadata.tar.gz"
@@ -75,6 +77,9 @@ def main():
             meta = json.loads(tar.extractfile("metadata/" + name[:-4] + ".json").read())
             assert meta == row["metadata"]
             assert key[label] == ("flight" if meta["g"] == 0 else "ground")
+            if args.metadata_only:
+                print(label, "gravity and experiment metadata verified")
+                continue
             path = args.folder / name
             check_file(path, row["checksum"])
             frame = first_picture(path, row)

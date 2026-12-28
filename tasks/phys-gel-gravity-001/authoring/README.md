@@ -1,31 +1,50 @@
-# Auditing the falling-laboratory task
+# Identifying a falling laboratory from the shape of a drop
 
-## What was measured
+## Why the camera setup matters
 
-Ten different experimental recordings from the [VIP-DROP2 archive](https://doi.org/10.5281/zenodo.15806543) show five formulations of Carbopol spreading on a wet film. Each formulation occurs once at ground gravity and once during free fall in the ZARM drop tower. The nominal dispense setting is L0, Q1. See [Heitmeiter et al., Spreading droplets of yield-stress fluids with and without gravity](https://arxiv.org/abs/2507.04379) for the apparatus and the role of gravity, surface tension and yield stress.
+Gravity favors spreading. A gel also has a yield stress, so even a ground run can leave a tall dome. The [experiment](https://arxiv.org/abs/2507.04379) changes formulation as well as gravity. The question supplies one flight and one ground exposure per recipe, each pair taken with the same optics.
 
-The free-fall label refers to the experiment inside the falling capsule. The camera moves with the apparatus. No part of the scene is synthetic.
+Separate the reflective plates, then use the apparent nozzle width above the drop to split the remaining views. This gives groups of two, four and four. Estimate the background in each column above the drop, omit the central nozzle and the substrate reflection, then divide silhouette height by span. Assign the higher half of each group to flight.
 
-## Source of the key
+| Setup | Highest ground ratio | Lowest flight ratio | Gap at threshold 24 |
+|---|---:|---:|---:|
+| Narrow nozzle | P06 · 0.19101 | P10 · 0.20765 | 0.01664 |
+| Wide nozzle | P01 · 0.26977 | P08 · 0.28977 | 0.02001 |
+| Reflective plate | P05 · 0.27753 | P02 · 0.37264 | 0.09511 |
 
-The archive's per-run JSON file has a `g` field. Zero maps to `flight` and one to `ground`. The same information appears in the original recording names. The cropped pictures contain neither those names nor the JSON data. The two conditions for each recipe use the same apparatus configuration. All five pairs are present.
+P01 ranks above P10 across setups despite being on the ground. A single pooled split gets 6/10. Within each group the split is unique at four contrast thresholds (21, 24, 27 and 30), even when the lower cut moves from −4 to +4 pixels. The smallest gap over all 36 settings exceeds 0.0127.
 
-The table in `source.json` lists every original filename, source checksum, exact Matroska cluster byte offset, original pixel hash, rotation direction and the source metadata. A frame was decoded from the first complete cluster at or after the midpoint of each file by byte count. This identifies a picture independently of playback rate. It does not assume that byte fraction is time fraction. Each picture was rotated to put the plate below the drop. The needle and substrate set the crop centre and height. Crops were resized isotropically and a single gain per image normalized a clear patch of background. The key never enters this transform.
+As a physical cross-check, `profiles.py` reads the experiment rows in the authors' `vipdrop2-carbopol.h5`. Group by formulation and length setting. In all 17 groups containing both gravity conditions, `height / (rmin + rmax)` is larger in free fall. One unpaired row is omitted. This checks the direction of the effect. The ten image labels come directly from run metadata.
 
-With the archive metadata and original videos available, `python authoring/rebuild.py SOURCE_DIR P01` checks an original file against the archive checksum, re-decodes the specified frame, and checks both the result and its label. Omit the ID to check all ten. Rebuilding requires FFmpeg, NumPy and OpenCV. It is separate from grading.
+## Reproduce the labeled observations
 
-## Why there is useful signal
+[VIP-DROP2](https://zenodo.org/records/15806543) supplies a JSON record for each MKV. For L0, Q1, the five recipes are c1, c2, c4, c5 and c6. `g = 0` means flight and `g = 1` means ground. The recording names encode the same field. `source.json` retains the full records, checksums, rotation flags, frame hashes and Matroska cluster offsets.
 
-On the ground the hydrostatic pressure gradient favours spreading across the plate. A yield-stress gel can still retain a dome. Comparing absolute height across different camera views or gel formulations can therefore be misleading. In this selection the effect becomes separable by comparing the ratio of height to lateral span within similar apparatus views.
+Take the first decoded picture in the first complete cluster at or after the file's byte midpoint. Rotate to put the plate below the gel. Use the needle and substrate to locate the crop, keep the aspect ratio and normalize by one background gain. None of these operations needs the gravity field.
 
-1. Inspect the apparent needle diameter above the drop. Four narrow-needle views form a group. Among the remaining six, two have a strong horizontal reflection at the substrate. This leaves three optical configurations of size 4, 4 and 2. They are recognizable without a gravity label.
-2. Estimate the unobstructed intensity in each column from the background at the top. Exclude the needle and the horizontal substrate reflection. Measure height above a common lower cut and horizontal span of the remaining silhouette. The lower cut is shared within an optical setup.
-3. Every formulation has a ground and flight exposure in the same setup. Assign the higher half of the height-to-span ratios in each group to free fall. This ordering is an empirical observation for these ten runs. A general gravity meter would require additional information about the fluid.
+## Blind checks
 
-The input-only program reads just the released PNGs. At each of four intensity differences (21, 24, 27 and 30 on the 8-bit scale) the smallest flight ratio exceeds the largest ground ratio in each group. The smallest separation is above 0.016. Even after exploiting the three equal-count groups, there are 6 × 6 × 2 = 72 balanced labelings. Without grouping there are 252.
+- **With media.** A fresh GPT-6.3 Astra xhigh agent received only the released question, media and local analysis tools. The model recognized setup differences and inspected height, edge slope and nozzle penetration. It got 6/10 right, reversing two decisions within each of the two four-image groups. The valid answer in `blind.json` scores **0**.
+- **Question only.** A separate GPT-6.3 Astra xhigh agent received the text of seven questions together, without media, keys or feedback. For this question it chose a balanced guess (4/10 correct). Its valid answer in `text_only.json` scores **0**.
+- **Ordering controls.** All 12 predictions using cyclic blocks and alternating labels score **0**. There are 252 balanced labelings, or 72 after grouping by optics.
 
-## Checks and blind trial
+Both agents worked offline by instruction (`web_search = 0`, zero reported network calls). `inputs.json` fixes the prompt and media hashes.
 
-Run `python authoring/check.py` to check the hashes of the frozen inputs, source pairing, all four single-threshold solutions and the saved blind answer. Run `python solution/solver.py environment/assets` for the combined decision and `python authoring/test_predictions.py` for verifier tests.
+## Reproduce
 
-A fresh GPT-6.3 Astra xhigh agent received only the public instruction and ten PNGs with local analysis tools. It reported zero web searches and zero network calls. Windows did not provide separate network-namespace isolation. The agent grouped frames by needle and substrate appearance and inspected edge slopes, heights and apparent nozzle penetration. Its valid five-five assignment had six correct labels. The errors are in the two groups containing more than one formulation. The recorded answer is in `blind.json`. This is one blind trial, with no claim about a model-wide success rate.
+From the task directory with Python 3.11, NumPy, SciPy and OpenCV, the first command uses only the released assets. The others check the source mapping, controls and verifier.
+
+```sh
+python solution/solver.py environment/assets
+python authoring/check.py
+python authoring/controls.py
+python authoring/test_predictions.py
+```
+
+The first command needs just `metadata.tar.gz`. The second uses h5py to check the 17 matched experiment settings. The last one uses FFmpeg, the metadata and P01's MKV to reconstruct the selected photograph. Omit P01 for all ten.
+
+```sh
+python authoring/rebuild.py /path/to/archive --metadata-only
+python authoring/profiles.py /path/to/vipdrop2-carbopol.h5
+python authoring/rebuild.py /path/to/archive P01
+```
