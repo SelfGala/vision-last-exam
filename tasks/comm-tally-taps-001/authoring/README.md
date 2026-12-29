@@ -14,14 +14,29 @@ Five other centres per photo illustrate placement. The [oracle](../solution/comp
 
 ## Could the coordinates alone identify the answer?
 
-[sidecar.py](sidecar.py) enforces the stated separation from examples and candidate taps across the whole photo. Its search finds a feasible set of permutations agreeing on 24/132 batches. Run `python authoring/controls.py` with SciPy, NumPy and OpenCV to score all six permutations by simple appearance rules. The [21 controls](diagnostic.json) include local intensity, chroma, texture and distance to intact examples. The best reaches 56/132. The independent visual trial rechecked overlapping rings in T083, T121 and T130.
+[sidecar.py](sidecar.py) enforces the stated separation from examples and candidate taps across the whole photo. Its search finds a feasible set of permutations agreeing on 24/132 batches. Run `python authoring/controls.py` with SciPy, NumPy and OpenCV to score all six permutations by simple appearance rules. The [21 controls](diagnostic.json) include local intensity, chroma, texture and distance to intact examples. The best reaches 56/132.
+
+## Where the two answers differ
+
+Open [T083 on the cereal-ring sheet](batches_081.jpg) and [the original crop](../environment/assets/P01.png). Both runs keep the middle tap at (439, 426). The first and third rows are decisive.
+
+| x in the log | Recorded y | High y | High distance to the nearest recorded centre |
+|---:|---:|---:|---:|
+| 380 | 42 | 394 | 14.14 px |
+| 439 | 426 | 426 | 0 px |
+| 257 | 394 | 42 | 14.14 px |
+
+The recorded centres are the first, second and third y entries in order. High exchanged y = 42 and y = 394 for x = 380 and x = 257. Each misplaced tap is 0.70 of P01's 20.16 px pitch from its nearest recorded centre. Only the identity permutation places all three taps at original clicks. The rest of the 132 batches agree.
 
 ## Blind evaluation
 
-One independent GPT-6.3 Astra xhigh trial received the [prompt](../instruction.md) and released assets in a fresh context. Local computation and image inspection were available. Network use was excluded by instruction, with zero web searches.
+Each GPT-6.3 Astra run started in a fresh context with the same prompt and images. Both could inspect images and execute local Python. Network use was prohibited by instruction and both reported zero web searches.
 
-**132/132 triples and 396/396 taps, reward 1.** Examined enlarged candidate crops and full-photo overlays, enforced the separation rule and cross-checked with local visual classifiers. T083, T121 and T130 were the least certain.
+| Attempt | Complete batches | Correct taps | Reward |
+|---|---:|---:|---:|
+| [High](high.json) | 131/132 | 394/396 | 0 |
+| [xhigh](visual.json) | 132/132 | 396/396 | 1 |
 
-A separate prompt-only run scored 0. The [non-image control](sidecar.py) scored 0 (24/132 scored groups). [Run records](runs.json) include the answer hashes and component scores. [Input hashes](manifest.json) identify the exact trial version. The [visual answer](visual.json), [prompt-only answer](text.json) and [non-image answer](sidecar.json) can be regraded with the submitted verifier.
+High checked permutations and neighbour spacing. The xhigh run compared enlarged patches and overlays with local visual classifiers and identified T083, T121 and T130 as its three least certain batches. The [prompt-only](text.json) and [metadata-only](sidecar.json) controls got 14/132 and 24/132, both with reward 0.
 
-From the task root run `python authoring/regrade.py`. This uses the task's verifier on copies of the saved answers in a temporary workspace.
+Run `python authoring/regrade.py` from the task root to check [input hashes](manifest.json), replay the [saved answers](runs.json) through the verifier and verify T083 against the recorded clicks.

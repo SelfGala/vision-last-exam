@@ -28,6 +28,65 @@
     "gt_sha256": "ad9405c9d81bc846b51a7ba3053fd6b46ae855abdb6c583b2f8bc64a8bdda52e",
     "evaluator_sha256": "6fa63204e98bf37dc0ad4351ca6ccf5ed33fcf5b480cb52b389213689b5ed0f2"
   },
+  "high": {
+    "effort": "high",
+    "attempts": 1,
+    "tools": [
+      "Python",
+      "OpenCV",
+      "NumPy",
+      "SciPy",
+      "image viewing"
+    ],
+    "frozen_utc": "2026-12-29T13:33:52.946171+00:00",
+    "graded_utc": "2026-12-29T13:53:19.610469+00:00",
+    "answer_sha256": "189f616777aa515e5f3b7e03bee3ce71268f1b6f2411b5808d5c82c95353a5d2",
+    "reward": 0,
+    "detail": {
+      "correct": 131,
+      "total": 132
+    },
+    "model": "GPT-6.3 Astra",
+    "web_search": 0,
+    "mode": "Fresh context with the prompt and released assets only. Local tools enabled. Network use prohibited by instruction.",
+    "answer_file": "high.json",
+    "method": "Inspected the candidate centres and checked their permutations and separation. The solver flagged occlusions among cereal rings and coffee beans.",
+    "manifest_sha256": "35845fa3a49fff73a1794a3e7858a6b8f0c56f684a895216b0ce286f3f20ba91",
+    "evaluator_sha256": "6fa63204e98bf37dc0ad4351ca6ccf5ed33fcf5b480cb52b389213689b5ed0f2",
+    "gt_sha256": "ad9405c9d81bc846b51a7ba3053fd6b46ae855abdb6c583b2f8bc64a8bdda52e",
+    "item_summary": "131/132 triples and 394/396 taps",
+    "mismatched_keys": [
+      "T083"
+    ],
+    "discrepancy": {
+      "photo": "P01",
+      "key": "T083",
+      "predicted": [
+        3,
+        2,
+        1
+      ],
+      "source": [
+        1,
+        2,
+        3
+      ],
+      "incorrect_taps": [
+        [
+          380,
+          394
+        ],
+        [
+          257,
+          42
+        ]
+      ],
+      "distance_to_nearest_click_px": [
+        14.142136,
+        14.142136
+      ]
+    }
+  },
   "text": {
     "model": "GPT-6.3 Astra",
     "effort": "xhigh",
