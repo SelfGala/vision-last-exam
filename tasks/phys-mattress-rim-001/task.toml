@@ -7,7 +7,7 @@ artifacts = [
 [task]
 name = "vle/phys-mattress-rim-001"
 version = "0.1.0"
-description = "Pair all 1680 movements captured by a full pressure mat and the outer ring of a second mat below a mattress."
+description = "Match 60 volunteers per pose using the full upper pressure mat and the two long edges of a lower mat."
 keywords = ["vle", "pressure", "deformation", "matching"]
 
 [metadata]
@@ -20,8 +20,8 @@ source_id = "rdionisio1403/PoPu@1697f83c1d76b53ccdfc213b7ca4f113fa63b645"
 source_license = "CC0-1.0"
 face_policy = "strict_zero_face"
 audio_removed = true
-image_count = 120
-image_resolution = "324x448, 72x84"
+image_count = 56
+image_resolution = "810x384, 180x72"
 reward_rule = "1 for all 1680 exact upper-to-lower tile correspondences. Otherwise 0."
 
 [agent]

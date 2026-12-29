@@ -1,25 +1,506 @@
 {
-  "matches": {
-    "static": 1663,
-    "no_whitening": 1647,
-    "full": 1680,
-    "no_middle": 1676
+  "correct": {
+    "slot_order_only": 23,
+    "prior_adapted": 1624,
+    "without_subject_effect": 1658,
+    "without_motion": 1678,
+    "without_whitening": 1670,
+    "final_independent": 1621,
+    "spread": 1233,
+    "transfer_1": 1383,
+    "transfer_2": 1420,
+    "joint_1": 1678,
+    "joint_2": 1680,
+    "joint_3": 1680
   },
-  "pairs_checked": 22680,
-  "hardest_swap": [
-    [
-      "U44_19",
-      "D44_25"
-    ],
-    [
-      "U44_23",
-      "D44_14"
+  "direct": {
+    "settings": 36,
+    "best": 1332,
+    "median": 1187.0,
+    "worst": 834,
+    "perfect": 0,
+    "best_power_width_weight": [
+      0.5,
+      3.5,
+      3.0
     ]
-  ],
-  "extra_cost_static_end_middle": [
-    -0.01809506424612286,
-    -0.005200793869367844,
-    0.027006772261640968
-  ],
-  "extra_cost_total": 0.0037109141461502647
+  },
+  "alternatives": [
+    {
+      "pose": 2,
+      "gap": 0.11067052,
+      "without_personal": -0.03588197,
+      "upper": [
+        52,
+        58
+      ],
+      "correct": [
+        12,
+        16
+      ],
+      "alternative": [
+        16,
+        12
+      ]
+    },
+    {
+      "pose": 17,
+      "gap": 0.15194902,
+      "without_personal": 0.15360679,
+      "upper": [
+        8,
+        28
+      ],
+      "correct": [
+        58,
+        10
+      ],
+      "alternative": [
+        10,
+        58
+      ]
+    },
+    {
+      "pose": 11,
+      "gap": 0.18715835,
+      "without_personal": 0.10460948,
+      "upper": [
+        5,
+        21
+      ],
+      "correct": [
+        46,
+        33
+      ],
+      "alternative": [
+        33,
+        46
+      ]
+    },
+    {
+      "pose": 19,
+      "gap": 0.2160836,
+      "without_personal": 0.09160221,
+      "upper": [
+        42,
+        47
+      ],
+      "correct": [
+        15,
+        47
+      ],
+      "alternative": [
+        47,
+        15
+      ]
+    },
+    {
+      "pose": 4,
+      "gap": 0.24572298,
+      "without_personal": 0.14287725,
+      "upper": [
+        46,
+        51
+      ],
+      "correct": [
+        28,
+        21
+      ],
+      "alternative": [
+        21,
+        28
+      ]
+    },
+    {
+      "pose": 20,
+      "gap": 0.27080011,
+      "without_personal": 0.41397461,
+      "upper": [
+        4,
+        55
+      ],
+      "correct": [
+        38,
+        13
+      ],
+      "alternative": [
+        13,
+        38
+      ]
+    },
+    {
+      "pose": 13,
+      "gap": 0.27526851,
+      "without_personal": 0.16588368,
+      "upper": [
+        6,
+        32
+      ],
+      "correct": [
+        30,
+        5
+      ],
+      "alternative": [
+        5,
+        30
+      ]
+    },
+    {
+      "pose": 23,
+      "gap": 0.27659495,
+      "without_personal": 0.32455348,
+      "upper": [
+        3,
+        53
+      ],
+      "correct": [
+        15,
+        12
+      ],
+      "alternative": [
+        12,
+        15
+      ]
+    },
+    {
+      "pose": 10,
+      "gap": 0.28270356,
+      "without_personal": 0.23181396,
+      "upper": [
+        22,
+        46
+      ],
+      "correct": [
+        52,
+        59
+      ],
+      "alternative": [
+        59,
+        52
+      ]
+    },
+    {
+      "pose": 9,
+      "gap": 0.30526427,
+      "without_personal": 0.27241774,
+      "upper": [
+        39,
+        41
+      ],
+      "correct": [
+        52,
+        23
+      ],
+      "alternative": [
+        23,
+        52
+      ]
+    },
+    {
+      "pose": 14,
+      "gap": 0.30551859,
+      "without_personal": 0.46353406,
+      "upper": [
+        49,
+        54
+      ],
+      "correct": [
+        35,
+        15
+      ],
+      "alternative": [
+        15,
+        35
+      ]
+    },
+    {
+      "pose": 21,
+      "gap": 0.30751382,
+      "without_personal": 0.20039335,
+      "upper": [
+        38,
+        58
+      ],
+      "correct": [
+        5,
+        27
+      ],
+      "alternative": [
+        27,
+        5
+      ]
+    },
+    {
+      "pose": 3,
+      "gap": 0.31086513,
+      "without_personal": 0.31148237,
+      "upper": [
+        22,
+        46
+      ],
+      "correct": [
+        24,
+        2
+      ],
+      "alternative": [
+        2,
+        24
+      ]
+    },
+    {
+      "pose": 16,
+      "gap": 0.3262873,
+      "without_personal": 0.21903949,
+      "upper": [
+        6,
+        59
+      ],
+      "correct": [
+        17,
+        22
+      ],
+      "alternative": [
+        22,
+        17
+      ]
+    },
+    {
+      "pose": 7,
+      "gap": 0.3327246,
+      "without_personal": 0.46303067,
+      "upper": [
+        24,
+        60
+      ],
+      "correct": [
+        60,
+        51
+      ],
+      "alternative": [
+        51,
+        60
+      ]
+    },
+    {
+      "pose": 18,
+      "gap": 0.36311431,
+      "without_personal": 0.17782856,
+      "upper": [
+        46,
+        51
+      ],
+      "correct": [
+        37,
+        5
+      ],
+      "alternative": [
+        5,
+        37
+      ]
+    },
+    {
+      "pose": 24,
+      "gap": 0.37602478,
+      "without_personal": 0.3430087,
+      "upper": [
+        7,
+        48
+      ],
+      "correct": [
+        22,
+        26
+      ],
+      "alternative": [
+        26,
+        22
+      ]
+    },
+    {
+      "pose": 25,
+      "gap": 0.38935486,
+      "without_personal": 0.09430305,
+      "upper": [
+        37,
+        38
+      ],
+      "correct": [
+        24,
+        23
+      ],
+      "alternative": [
+        23,
+        24
+      ]
+    },
+    {
+      "pose": 15,
+      "gap": 0.39904833,
+      "without_personal": 0.4631501,
+      "upper": [
+        8,
+        28
+      ],
+      "correct": [
+        1,
+        56
+      ],
+      "alternative": [
+        56,
+        1
+      ]
+    },
+    {
+      "pose": 28,
+      "gap": 0.40738407,
+      "without_personal": 0.45235758,
+      "upper": [
+        3,
+        53
+      ],
+      "correct": [
+        14,
+        19
+      ],
+      "alternative": [
+        19,
+        14
+      ]
+    },
+    {
+      "pose": 1,
+      "gap": 0.40953524,
+      "without_personal": 0.36395309,
+      "upper": [
+        8,
+        28
+      ],
+      "correct": [
+        33,
+        6
+      ],
+      "alternative": [
+        6,
+        33
+      ]
+    },
+    {
+      "pose": 22,
+      "gap": 0.41571878,
+      "without_personal": 0.65573866,
+      "upper": [
+        1,
+        11
+      ],
+      "correct": [
+        13,
+        50
+      ],
+      "alternative": [
+        50,
+        13
+      ]
+    },
+    {
+      "pose": 12,
+      "gap": 0.41745154,
+      "without_personal": 0.19613269,
+      "upper": [
+        22,
+        46
+      ],
+      "correct": [
+        27,
+        43
+      ],
+      "alternative": [
+        43,
+        27
+      ]
+    },
+    {
+      "pose": 8,
+      "gap": 0.43263656,
+      "without_personal": 0.39419742,
+      "upper": [
+        3,
+        40
+      ],
+      "correct": [
+        9,
+        49
+      ],
+      "alternative": [
+        49,
+        9
+      ]
+    },
+    {
+      "pose": 6,
+      "gap": 0.47863237,
+      "without_personal": 0.57177127,
+      "upper": [
+        49,
+        54
+      ],
+      "correct": [
+        24,
+        56
+      ],
+      "alternative": [
+        56,
+        24
+      ]
+    },
+    {
+      "pose": 27,
+      "gap": 0.4889631,
+      "without_personal": 0.33944486,
+      "upper": [
+        37,
+        54
+      ],
+      "correct": [
+        30,
+        41
+      ],
+      "alternative": [
+        41,
+        30
+      ]
+    },
+    {
+      "pose": 26,
+      "gap": 0.50772242,
+      "without_personal": 0.23425369,
+      "upper": [
+        9,
+        30
+      ],
+      "correct": [
+        10,
+        3
+      ],
+      "alternative": [
+        3,
+        10
+      ]
+    },
+    {
+      "pose": 5,
+      "gap": 0.57875252,
+      "without_personal": 0.70122769,
+      "upper": [
+        41,
+        53
+      ],
+      "correct": [
+        34,
+        24
+      ],
+      "alternative": [
+        24,
+        34
+      ]
+    }
+  ]
 }

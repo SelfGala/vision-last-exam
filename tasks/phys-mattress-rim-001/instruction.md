@@ -1,12 +1,14 @@
-# Can the edges of a mattress tell how someone shifted in bed?
+# Can you tell 60 sleepers apart from the two edges of a mattress?
 
-A volunteer lies down, adjusts their position slightly and shifts again. A fine pressure mat above the mattress records the three states. A second mat underneath records the load after it has spread through the mattress. Only the outermost ring of sensors on that mat is available. Pair the two records of each movement.
+Sixty volunteers each tried the same 28 lying positions. In each position a volunteer settled, shifted slightly, then shifted again. Two pressure mats recorded the same three states. The upper mat was just under the volunteer. The other mat was underneath the mattress. Only its two long sides are visible.
 
-There are 60 independent sessions. The upper sheet U and the lower sheet D with the same two-digit session number belong to the same volunteer. Each session contains 28 movements. In /workspace, U01.png through U60.png and D01.png through D60.png are grayscale contact sheets. Each sheet contains 7 rows of 4 tiles without gaps. Number the tiles 01 through 28 in reading order. Within a session the order of the upper tiles and the order of the lower tiles were shuffled independently.
+For each position, match the 60 upper records to the 60 lower records. The volunteer in a given slot on the upper sheets stays the same across all positions. The lower records were shuffled independently for every position.
 
-Each tile shows three measurements side by side in time order, from left to right. Each measurement is the mean over a short synchronized burst, rounded to a tenth. Larger values mean greater pressure. Both mats span approximately the same area. They are displayed from above, with the head end at the top. There may be small placement differences and the response to a given load depends on sensor location.
+In `/workspace`, `U01.png` and `D01.png` are the upper and lower sheets for one position, and so on through `U28.png` and `D28.png`. Each sheet contains 6 rows of 10 tiles without gaps. Number the tiles 01 through 60 in reading order. Each tile contains three maps side by side in time order, viewed from above with the head end at the top.
 
-* In U each measurement is 64 rows by 27 columns. Read the PNG at full 16-bit depth. Divide by 500 for the instrument reading.
-* In D each measurement is 12 rows by 6 columns. Only the perimeter is measured here. Ignore the zero interior. Divide the other 8-bit pixel values by 10 and add 475 for the instrument reading. The two instruments have different scales and offsets.
+* Each upper map has 64 rows and 27 columns. Read the 16-bit grayscale PNG and divide by 500.
+* Each lower map has 12 rows and 6 columns. Only the first and last columns are readings. Divide their 8-bit levels by 10 and add 475. Ignore the four zero-filled columns.
 
-Write /workspace/answer.json as one JSON object. For each upper tile use a key Uss_nn and give the corresponding lower tile as the string Dss_mm, where ss is the same session number and nn and mm are tile numbers. Always use two digits for each number. Use all 1,680 keys and all 1,680 values exactly once. Reward is 1 for a completely correct pairing and 0 otherwise.
+Each reading is the mean of a short synchronized burst rounded to a tenth. Higher readings mean more pressure. The two mats span approximately the same area but have different responses and may be slightly offset.
+
+Write one JSON object to `/workspace/answer.json`. For each upper tile `Upp_nn`, give the corresponding lower tile ID `Dpp_mm` as a string. Here `pp` is the two-digit position number on both sheets, and `nn` and `mm` are two-digit tile numbers. Use all 1,680 keys and all 1,680 values exactly once. Reward is 1 for a completely correct pairing and 0 otherwise.

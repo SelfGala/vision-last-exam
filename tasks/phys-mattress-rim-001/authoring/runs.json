@@ -2,28 +2,45 @@
   "visual": {
     "model": "gpt-6.3-astra",
     "effort": "xhigh",
-    "time": "2026-12-28T14:49:35.689200+00:00",
+    "time": "2026-12-29T03:25:25.282161+00:00",
     "web_search": 0,
-    "mode": "Fresh context with the task prompt and assets only. Offline by instruction.",
-    "method": "Spatial pressure smoothing, regression on other sessions and one-to-one assignment. The agent reported the same result across eight starting configurations and the closest alternatives in session 04. No web or external data reported.",
+    "mode": "Fresh context, offline by instruction.",
+    "method": "Estimated spatial offsets, matched the mean and changes of the three maps, and corrected volunteer-specific residuals across poses. Independently flagged U02_52 and U02_58 as the closest swap.",
     "reward": 1,
     "detail": {
       "correct": 1680,
       "total": 1680
     },
-    "manifest": "39ec6875df9863940bcb5d7cbbdb9e51545ec93d546dec297421887d1a50e0b1",
+    "answer_file": "visual.json",
+    "answer_sha256": "9b1a1ad75b58f97387f7187ffa6629c4507079b5092aea1fda67f0fe7d373dbb",
+    "instruction_sha256": "ace813ea56eb79ef7011849f56f0a8ec485c3dd108b8e722de9eb04ec3a17519",
+    "manifest": "e9eb33260c4aba29f50fabb8d22d912d5773bd9ad67240733791832095b5fe23",
     "input_files_checked": true
   },
   "text": {
     "model": "gpt-6.3-astra",
     "effort": "xhigh",
+    "time": "2026-12-29T03:33:40.904846+00:00",
     "web_search": 0,
-    "mode": "An independent run saw the ten frozen instructions only. It inferred IDs, used motion and geometry priors and generated full answers. No input files, keys or feedback were supplied.",
-    "instruction_sha256": "d57eb404ea206b0b4b112ecfd9f34953a7999743c82af9d1489c6118b6c9ab13",
-    "raw_reward": 0,
-    "raw_detail": {
-      "correct": 50,
+    "mode": "Fresh context, offline by instruction.",
+    "method": "Used the prompt only and a seeded guess satisfying the output constraints. The agent read two instructions together with no assets.",
+    "reward": 0,
+    "detail": {
+      "correct": 22,
       "total": 1680
-    }
+    },
+    "answer_file": "text.json",
+    "answer_sha256": "4ecae2120bf0584aaee9da438de110eab092c7bad64ad4951af0cb101dcbebe8",
+    "instruction_sha256": "ace813ea56eb79ef7011849f56f0a8ec485c3dd108b8e722de9eb04ec3a17519"
+  },
+  "metadata": {
+    "method": "No auxiliary data files. The sheet names and order alone suggest the identical slot on both sides.",
+    "reward": 0,
+    "detail": {
+      "correct": 23,
+      "total": 1680
+    },
+    "answer_file": "metadata.json",
+    "answer_sha256": "3db79d8a10c5b723a934de7456d8bf145a7ed3deac94bb1eca8e941ed61777b2"
   }
 }

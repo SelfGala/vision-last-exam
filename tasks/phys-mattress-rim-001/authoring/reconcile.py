@@ -1,75 +1,98 @@
-"""Reconcile source measurements with the task. See README for the input path."""
+"""Rejoin the two PoPu sensors using archive identifiers and check every tile."""
 import hashlib
 import json
-import sys
 from pathlib import Path
-
-import cv2 as cv
-import numpy as np
-
-here = Path(__file__).resolve().parent
-src = json.loads((here/"source.json").read_text(encoding="utf-8"))
-assets = here.parent/"environment"/"assets"
-recorded = json.loads((here.parent/"tests"/"gt.json").read_text(encoding="utf-8"))
-raw = Path(sys.argv[1])
-cv.setNumThreads(1)
-
-
-def sha(path):
-    with path.open("rb") as handle:
-        digest = hashlib.sha256()
-        for part in iter(lambda: handle.read(1048576), b""):
-            digest.update(part)
-        return digest.hexdigest()
-
-
+import sys
 import zipfile
 
+import numpy as np
 
-def check():
-    path = raw/src["file"]
-    assert sha(path) == src["archive_sha256"]
-    labels = [p+str(k) for p in ("left","right","prone","supine") for k in range(1,8)]
-    skips, truth = [], {}
-    with zipfile.ZipFile(path) as archive:
-        for sid,row in src["sessions"].items():
-            person = row["person"]
-            upper = cv.imread(str(assets/("U"+sid+".png")),cv.IMREAD_UNCHANGED)
-            lower = cv.imread(str(assets/("D"+sid+".png")),cv.IMREAD_UNCHANGED)
-            upper = upper.reshape(7,64,4,3,27).transpose(0,2,3,1,4).reshape(28,3,64,27)
-            lower = lower.reshape(7,12,4,3,6).transpose(0,2,3,1,4).reshape(28,3,12,6)
-            stamps = []
-            for pose in labels:
-                a = row["top"].index(pose)
-                b = row["bottom"].index(pose)
-                truth[f"U{sid}_{a+1:02d}"] = f"D{sid}_{b+1:02d}"
-                for part in range(3):
-                    tag = f"{pose}_{part}"
-                    def data(sensor):
-                        key = f"PoPu_data/{sensor}_data/{person}/{tag}.json"
-                        rows = list(json.loads(archive.read(key))["snapshots"].values())
-                        return [u["id"] for u in rows],[u[sensor+"_readings"] for u in rows]
-                    ids, x = data("tactilus")
-                    other, y = data("sensomatt")
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "solution"))
+import compute
+
+SOURCE = json.loads((ROOT / "authoring/source.json").read_text(encoding="utf-8"))
+POSES = [side+str(n) for side in ("left", "right", "prone", "supine")
+         for n in range(1, 8)]
+
+
+def from_archive(folder):
+    with (folder / SOURCE["file"]).open("rb") as stream:
+        assert hashlib.file_digest(stream, "sha256").hexdigest() == SOURCE["archive_sha256"]
+    upper = np.zeros((60, 28, 3, 10, 64, 27), dtype=np.int16)
+    lower = np.zeros((60, 28, 3, 10, 12, 2), dtype=np.int16)
+    valid = np.zeros((60, 28, 3, 10), dtype=bool)
+    stamps, dropped = [], []
+    with zipfile.ZipFile(folder / SOURCE["file"]) as archive:
+        for who in range(1, 61):
+            session = []
+            for pos, pose in enumerate(POSES):
+                for state in range(3):
+                    label = f"{pose}_{state}"
+
+                    def read(layer):
+                        name = f"PoPu_data/{layer}_data/{who}/{label}.json"
+                        rows = list(json.loads(archive.read(name))["snapshots"].values())
+                        return [r["id"] for r in rows], [r[layer+"_readings"] for r in rows]
+
+                    ids, a = read("tactilus")
+                    other, b = read("sensomatt")
                     assert ids == other and len(ids) == len(set(ids)) == 10
-                    stamps.append(ids)
-                    valid = []
-                    for n,(p,q) in enumerate(zip(x,y)):
-                        if (len(p),len(q)) == (1728,72):
-                            valid.append(n)
-                        else:
-                            skips.append([person,tag,n,len(p),len(q)])
-                    top = np.mean([x[j] for j in valid],0).reshape(64,27)
-                    bottom = np.mean([y[j] for j in valid],0).reshape(12,6)[::-1]
-                    codes = np.rint((np.round(bottom,1)-475)*10)
-                    codes[1:-1,1:-1] = 0
-                    assert np.array_equal(np.rint(np.round(top,1)*500),upper[a,part])
-                    assert np.array_equal(codes,lower[b,part])
-            assert hashlib.sha256(json.dumps(stamps).encode()).hexdigest() == row["paired_id_sha256"]
-    assert sorted(skips)==sorted(src["excluded_snapshots"])
-    assert truth == recorded
-    print("50,400 paired IDs, 50,396 valid snapshots and 1,680 movement labels agree.")
+                    session.append(ids)
+                    for i, (u, d) in enumerate(zip(a, b)):
+                        if (len(u), len(d)) != (1728, 72):
+                            dropped.append([who, label, i, len(u), len(d)])
+                            continue
+                        index = who-1, pos, state, i
+                        upper[index] = np.reshape(u, (64, 27))
+                        lower[index] = np.reshape(d, (12, 6))[::-1, [0, 5]]
+                        valid[index] = True
+            stamps.append(session)
+    assert hashlib.sha256(json.dumps(stamps).encode()).hexdigest() == SOURCE["paired_id_sha256"]
+    assert sorted(dropped) == sorted(SOURCE["excluded_snapshots"])
+    assert valid.sum() == 50396
+    return upper, lower, valid
+
+
+def arrange(arrays, window):
+    a, b, ok = arrays
+    counts = ok[:, :, :, window].sum(3)[..., None, None]
+    means = [np.round(z[:, :, :, window].sum(3) / counts, 1) for z in (a, b)]
+    people = SOURCE["upper_order"]
+    assert sorted(people) == list(range(1, 61))
+    poses = SOURCE["positions"]
+    assert sorted(z["condition"] for z in poses.values()) == sorted(POSES)
+    top, bottom, gt = [], [], {}
+    for code in sorted(poses):
+        spec = poses[code]
+        pos = POSES.index(spec["condition"])
+        order = spec["lower_order"]
+        assert sorted(order) == sorted(people)
+        top.append(means[0][np.array(people)-1, pos])
+        bottom.append(means[1][np.array(order)-1, pos])
+        for n, person in enumerate(people, 1):
+            gt[f"U{code}_{n:02d}"] = f"D{code}_{order.index(person)+1:02d}"
+    return np.stack(top), np.stack(bottom).reshape(28, 60, 3, 24), gt
+
+
+def main(folder):
+    data = from_archive(folder)
+    top, bot, labels = arrange(data, slice(None))
+    assert labels == json.loads((ROOT / "tests/gt.json").read_text(encoding="utf-8"))
+    assets = ROOT / "environment/assets"
+    for code in sorted(SOURCE["positions"]):
+        slot = int(code) - 1
+        u = compute.tiles(assets/f"U{code}.png", 64, 27)
+        d = compute.tiles(assets/f"D{code}.png", 12, 6)
+        assert np.array_equal(np.rint(top[slot]*500), u)
+        assert not d[..., 1:-1].any()
+        assert np.array_equal(np.rint((bot[slot]-475)*10), compute.sides(d))
+    print("50,400 joins, 50,396 valid pairs, 56 images and 1,680 answers verified.")
+    for name, window in [("first eight", slice(0, 8)), ("last eight", slice(2, 10))]:
+        a, b, _ = arrange(data, window)
+        pred = compute.as_answer(compute.match(a, b))
+        print(name, sum(pred[k] == labels[k] for k in labels), "/", len(labels))
 
 
 if __name__ == "__main__":
-    check()
+    main(Path(sys.argv[1]))

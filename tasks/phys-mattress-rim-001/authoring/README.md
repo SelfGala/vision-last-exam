@@ -1,43 +1,44 @@
-# Can the edge of a mattress tell how someone shifted in bed?
+# Same pose, different sleepers
 
-## Where the decision changes
+On [upper sheet 02](../environment/assets/U02.png), volunteers 52 and 58 made similar adjustments. The two candidate records on [lower sheet 02](../environment/assets/D02.png) are slots 12 and 16. A fit that treats the volunteers alike prefers the swapped assignment by 0.03588 cost units. Estimating each volunteer's response from the other 27 poses puts **52 → 12 and 58 → 16** ahead by 0.11067. The independent model named this same pair as the hardest to separate.
 
-In session 44, U44_19 belongs to D44_25 and U44_23 to D44_14. The closest two-tile swap changes the static cost by −0.01810 and the endpoint cost by −0.00520. The middle adjustment adds +0.02701, leaving the true match ahead by 0.00371. Omitting the middle term loses four assignments. A static fit alone loses 17. The input measurements fix the pairings independently of these small model margins.
+## What changed
 
-The edge sensors retain a spatially spread version of the pressure above them. Use coarse matches from other sessions to estimate that transfer, then compare the static profile, the net shift and the intermediate departure separately. A one-to-one minimum-cost assignment gives all 1,680 matches, with a positive gap in each session. In session 44 the middle state reverses the closest swap, which the static profile and net motion both favor.
+The earlier sheets compared 28 poses of one volunteer using 32 perimeter sites. Every sheet now compares 60 volunteers in the **same pose**. The two lower strips provide 24 sites, with no measurements across the head or foot of the bed. The original 1,680 movements are all present. The same anonymous upper slot recurs across poses and each lower sheet has its own random order.
 
-## Source and labels
+## What resolves the pairs
 
-The two layers in PoPu share participant, position, adjustment index and snapshot IDs. The label joins use those records across all 60 volunteers and 28 movements each.
+Start with a spread of the upper pressure map at the bed edges. Use provisional pairs from the other poses to fit a transfer between the mats. The remaining error includes a repeatable offset for each volunteer. Estimate it from the other poses, then score average pressure, the net movement and the middle adjustment separately using their residual covariances. Assign each lower record once and refine the fit.
 
-Use all 60 participants and the 28 lying positions, each sampled in three states. Match the ten snapshot IDs of each state exactly across sheets. Four of the 50,400 pairs contain 71 instead of 72 lower readings. Remove those four samples on both sides. Reverse the row order of the lower mat, average the remaining readings to tenths and retain its 32 perimeter positions. Shuffle each sheet independently and keep all 1,680 movements.
+| Estimate on the new sheets | Correct out of 1,680 |
+| --- | ---: |
+| Best of 36 direct spreading settings with one-to-one assignment | 1,332 |
+| Previous solver adapted to the new layout and 24 sites | 1,624 |
+| Joint scores, choosing a lower record for each upper independently | 1,621 |
+| Omit the volunteer-specific correction | 1,658 |
+| Omit the two changes and retain only the average | 1,678 |
+| Full fit and one-to-one assignment | 1,680 |
 
-[GitHub](https://github.com/rdionisio1403/PoPu) · `rdionisio1403/PoPu@1697f83c1d76b53ccdfc213b7ca4f113fa63b645` · CC0-1.0. See `../NOTICE` for credits and `source.json` for the source records.
+For each final cost matrix, forbid each chosen edge in turn and solve again. Every alternative must omit at least one chosen edge. All 28 matrices have a positive gap to the next assignment, with the smallest on sheet 02. [diagnostic.json](diagnostic.json) lists the competing slots and costs. Rebuilding the means from the first eight or last eight samples of every burst also recovers every pair.
 
-## Measurement checks
+## Measurements
 
-The full allocation passes when each burst is restricted to its first eight or its last eight samples. Alternating half-bursts each miss two matches. Raising the compression exponent from 0.50 to 0.55 or 0.60 also loses two. The closest pair and these sensitivities are available in the authoring records.
+[PoPu](https://github.com/rdionisio1403/PoPu) recorded the same volunteer above and below the mattress during three states of each pose. The [dataset paper](https://doi.org/10.3390/data8070120) describes the protocol. The two records share a participant, pose, adjustment index and ordered snapshot IDs. These identifiers determine the pairs before any pressure calculation.
 
-The extra tables include the cost of the next assignment in each session. See `ablation.json`, `alternatives.json`, `sensitivity.json`, `spread.json`.
+Use the 28 lying positions of all 60 volunteers. Join all 50,400 snapshot pairs. Four lower snapshots have 71 readings. Drop both records in each of those pairs, reverse the lower row order and average each burst to tenths. Take the first and last columns of the lower array. The file hash, four exclusions and slot orders are in [source.json](source.json). The data are CC0-1.0.
 
 ## Independent evaluation
 
-GPT-6.3 Astra xhigh received the prompt and assets in a fresh context with offline instructions (`web_search = 0`). 1,680/1,680. The model learned a cross-session pressure map and solved the one-to-one allocations. The best of 5,184 direct spreading settings missed six movements.
+GPT-6.3 Astra xhigh solved the previous version and scored **1,680/1,680** in one fresh run on this revision (`web_search = 0`, offline by instruction). It estimated the relative mat alignment, compared the average and changes, then used the recurring upper slots to correct across poses. A separate prompt-only run got 22. Using matching slot numbers alone got 23. Both controls scored 0. [runs.json](runs.json) records these evaluations. [iterations.json](iterations.json) distinguishes earlier inputs.
 
-A separate context received only the ten task prompts. This answer scored 0.
+## Reproduction
 
-`runs.json` records the evaluations. `visual.json` and `text.json` are the answers scored by the verifier. `iterations.json` records all 2 tested versions of this idea, each with one successful visual run.
-
-## Reproduce
-
-From the task root use Python 3.11 with NumPy, SciPy and OpenCV.
+From the task root with Python 3.11, NumPy, SciPy and OpenCV, run
 
 ```sh
 python authoring/check.py
 python authoring/diagnostic.py
-python authoring/reconcile.py "PATH_TO_SOURCE"
+python authoring/reconcile.py PATH_TO_ARCHIVE_DIRECTORY
 ```
 
-The first command checks the frozen inputs and verifier, including both saved predictions. The second reproduces the comparison in `diagnostic.json`. For the last command, set `PATH_TO_SOURCE` to the directory containing PoPu_data_no_segments.zip. The source check reads the public records independently of the visual solver.
-
-To run the solver, copy `environment/assets` to an empty work directory, set `VLE_WORKSPACE_DIR` to that copy and run `python solution/compute.py`. The solver writes `answer.json` there. The verifier compares it with `tests/gt.json`. 1 for all 1680 exact upper-to-lower tile correspondences. Otherwise 0.
+The first two commands check the input hashes, verifier, saved predictions and the comparison above. The last command reads `PoPu_data_no_segments.zip` to verify every ID join, pixel and label, then tests the two shorter bursts.
