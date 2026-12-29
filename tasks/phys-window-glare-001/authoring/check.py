@@ -61,10 +61,23 @@ def check():
             except (ValueError, TypeError, KeyError, ArithmeticError, RecursionError):
                 got = 0
             assert got == expected, (i, expected, got)
-    for key, score in (("visual",1),("text",0)):
-        assert bench["grade"](HERE / (key+".json"))[0] == score
-    print(json.dumps({"input_files":fingerprints(), "verifier_checks":len(cases)+2,
-                      "visual":1, "prompt_only":0}))
+    runs = load(HERE / "runs.json")
+    for key, score in (("visual", 1), ("text", 0), ("metadata", 0)):
+        path = HERE / (key + ".json")
+        reward, detail = bench["grade"](path)
+        record = runs[key]
+        assert reward == score == record.get("reward", record.get("raw_reward"))
+        expected = record.get("detail", record.get("raw_detail"))
+        assert detail.keys() == expected.keys()
+        for name, value in detail.items():
+            if isinstance(value, float):
+                assert abs(value - expected[name]) < 1.e-12
+            else:
+                assert value == expected[name]
+        if "answer_sha256" in record:
+            assert hashlib.sha256(path.read_bytes()).hexdigest() == record["answer_sha256"]
+    print(json.dumps({"input_files":fingerprints(), "verifier_checks":len(cases)+3,
+                      "visual":1, "prompt_only":0, "metadata_only":0}))
 
 
 if __name__ == "__main__":

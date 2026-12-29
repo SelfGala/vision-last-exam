@@ -53,6 +53,21 @@
       "total": 116
     },
     "version": 4,
+    "submitted_inputs": false,
+    "pr_commit": "0172f010b74baaa0774492f1ce7632111bf33cc3"
+  },
+  {
+    "time": "2026-12-29T03:36:53.881034+00:00",
+    "manifest": "6dc1f08bdb7d7adb0c73f3e133b187c102c63ef32c57f80787392f1a51372615",
+    "model": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "web_search": 0,
+    "reward": 1,
+    "detail": {
+      "correct": 310,
+      "total": 310
+    },
+    "version": 5,
     "submitted_inputs": true
   }
 ]

@@ -7,7 +7,7 @@ artifacts = [
 [task]
 name = "vle/phys-window-glare-001"
 version = "0.1.0"
-description = "Decide the reflection-suppressed brightness order of 116 pairs of patches behind glass."
+description = "Decide the reflection-suppressed brightness order of 310 pairs of patches behind glass from polarimetric views and pooled photometry."
 keywords = ["vle", "polarization", "reflections", "radiometry"]
 
 [metadata]
@@ -20,9 +20,9 @@ source_id = "Mingde/PolaRGB@ea2829b16b02a25183708702b73592577ae9c313"
 source_license = "CC-BY-NC-4.0"
 face_policy = "strict_zero_face"
 audio_removed = true
-image_count = 28
+image_count = 64
 image_resolution = "1224x432"
-reward_rule = "1 for all 116 correct A, B or T decisions. Otherwise 0."
+reward_rule = "1 for all 310 correct A, B or T decisions. Otherwise 0."
 
 [agent]
 timeout_sec = 7200

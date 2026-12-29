@@ -1,60 +1,89 @@
-"""Reconcile source measurements with the task. See README for the input path."""
+"""Check the reference, the calibration pools, the input PNGs and all labels."""
 import hashlib
+import itertools
 import json
-import sys
 from pathlib import Path
+import sys
 
-import cv2 as cv
+import cv2
 import numpy as np
+from scipy.spatial.distance import cdist
 
-here = Path(__file__).resolve().parent
-src = json.loads((here/"source.json").read_text(encoding="utf-8"))
-assets = here.parent/"environment"/"assets"
-recorded = json.loads((here.parent/"tests"/"gt.json").read_text(encoding="utf-8"))
-raw = Path(sys.argv[1])
-cv.setNumThreads(1)
+HERE = Path(__file__).resolve().parent
+TASK = HERE.parent
+SOURCE = json.loads((HERE/"source.json").read_text(encoding="utf-8"))
 
 
-def sha(path):
-    with path.open("rb") as handle:
-        digest = hashlib.sha256()
-        for part in iter(lambda: handle.read(1048576), b""):
-            digest.update(part)
-        return digest.hexdigest()
+def reading(image, x, y):
+    patch = image[y-5:y+6, x-5:x+6]
+    assert patch.shape == (11, 11)
+    return float(patch.mean())
 
 
-def reading(image,xy):
-    x,y = xy
-    return float(image[y-5:y+6,x-5:x+6].mean())
-
-
-def check():
+def check(root):
     truth = {}
-    for tag, pane in src["panels"].items():
-        folder = assets/("pane_"+tag)
-        for name, digest in pane["source_sha256"].items():
-            assert sha(raw/name) == digest
-        original = raw/"input"/f"{pane['scene']:02d}"
-        for suffix in ("000","045","090","135"):
-            image = cv.imread(str(original/(pane["lighting"]+"_"+suffix+".png")),0)
-            assert np.array_equal(image[:432], cv.imread(str(folder/(suffix+".png")),0))
-        ref = cv.imread(str(raw/"gt"/f"{pane['scene']:02d}"/"0000_rgb.png"),0)
-        meter = json.loads((folder/"meter.json").read_text(encoding="utf-8"))
-        for x,y,value in meter["reference_grid"]:
-            assert abs(reading(ref,(int(x),int(y)))-value) < 0.000001
-        for key,(a,b) in meter["spots"].items():
-            delta = reading(ref,a)-reading(ref,b)
-            assert abs(delta)<6 or abs(delta)>36
-            truth[key] = "T" if abs(delta)<6 else ("A" if delta>0 else "B")
-            # Independently shift each center by up to three pixels on both axes.
-            def neighborhood(p):
-                return [reading(ref,(p[0]+x,p[1]+y)) for x in (-3,0,3) for y in (-3,0,3)]
-            for u in neighborhood(a):
-                for v in neighborhood(b):
-                    assert abs(u-v)<6 if truth[key]=="T" else (u-v if truth[key]=="A" else v-u)>36
-    assert truth == recorded
-    print("Four analyzer images per pane and 116 reference decisions verified at 81 offset pairs each.")
+    seen_scenes = set()
+    shifts = list(itertools.product((-3, 0, 3), repeat=2))
+    for tag, scene in SOURCE["panels"].items():
+        directory = TASK / "environment" / "assets" / ("pane_" + tag)
+        n = scene["scene"]
+        seen_scenes.add(n)
+        for name, digest in scene["source_sha256"].items():
+            with (root / name).open("rb") as handle:
+                assert hashlib.file_digest(handle, "sha256").hexdigest() == digest
+        originals = sorted(p for p in (root/"input"/f"{n:02d}").glob("*.png")
+                           if not p.name.endswith("rgb.png"))
+        assert len(originals) == 8
+        images = []
+        for index, file in enumerate(originals):
+            image = cv2.imread(str(file), 0)[:432]
+            name = ("I_" if index < 4 else "II_") + file.name[5:]
+            assert image.shape == (432, 1224)
+            assert np.array_equal(image, cv2.imread(str(directory/name), 0))
+            images.append(image)
+        ref = cv2.imread(str(root/"gt"/f"{n:02d}"/"0000_rgb.png"), 0)[:432]
+        meter = json.loads((directory/"meter.json").read_text(encoding="utf-8"))
+        spots = meter["spots"]
+        assert spots.keys() == scene["measurements"].keys()
+        calibration = []
+        for pool in meter["pools"]:
+            assert len(pool["centers"]) == 6
+            calibration.extend(pool["centers"])
+            avg = sum(reading(ref, *p) for p in pool["centers"]) / 6
+            assert round(avg, 2) == pool["mean"]
+        tested = np.array(list(spots.values())).reshape(-1, 2)
+        assert len(calibration) == len(set(map(tuple, calibration))) == 918
+        assert len(tested) == len(set(map(tuple, tested)))
+        assert cdist(calibration, tested, "chebyshev").min() > 10
+        for key, (a, b) in spots.items():
+            assert key not in truth
+            case = scene["measurements"][key]
+            pair = [reading(ref, *p) for p in (a, b)]
+            assert [round(t, 7) for t in pair] == case["reference"]
+            delta = pair[0] - pair[1]
+            assert abs(delta) < 6 or abs(delta) > 36
+            truth[key] = "T" if abs(delta) < 6 else "A" if delta > 0 else "B"
+            observed = np.array([reading(im, *a) - reading(im, *b) for im in images])
+            d = observed.reshape(2, 4).mean(1)
+            if case["group"] == "strong":
+                assert d[0] * d[1] > 0 and min(abs(d)) > 24 and max(abs(d)) < 85
+            elif case["group"] == "weak":
+                assert max(abs(d)) < 13
+            else:
+                assert case["group"] == "retained" and 24 < abs(d[0]) < 66
+
+            def moves(x, y):
+                return [reading(ref, x+i, y+j) for i, j in shifts]
+
+            for u, v in itertools.product(moves(*a), moves(*b)):
+                if truth[key] == "T":
+                    assert abs(u-v) < 6
+                else:
+                    assert (u-v if truth[key] == "A" else v-u) > 36
+    assert seen_scenes == set(range(8))
+    assert truth == json.loads((TASK/"tests/gt.json").read_text(encoding="utf-8"))
+    print("Verified 64 input images, 1,224 pools and 310 labels under 81 offset pairs each.")
 
 
 if __name__ == "__main__":
-    check()
+    check(Path(sys.argv[1]))
