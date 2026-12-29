@@ -1,0 +1,22 @@
+{
+  "mean_fraction_5": 1,
+  "gradient_5": 3,
+  "half_change_5": 4,
+  "end_match_5": 1,
+  "mean_fraction_12": 2,
+  "gradient_12": 3,
+  "half_change_12": 2,
+  "end_match_12": 2,
+  "mean_fraction_20": 4,
+  "gradient_20": 1,
+  "half_change_20": 3,
+  "end_match_20": 5,
+  "mean_fraction_32": 4,
+  "gradient_32": 2,
+  "half_change_32": 5,
+  "end_match_32": 3,
+  "mean_fraction_45": 7,
+  "gradient_45": 4,
+  "half_change_45": 7,
+  "end_match_45": 3
+}

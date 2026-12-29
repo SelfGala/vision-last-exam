@@ -1,0 +1,41 @@
+schema_version = "1.4"
+
+artifacts = [
+    { source = "/workspace/answer.json", destination = "answer.json" },
+]
+
+[task]
+name = "vle/bio-pasta-shutter-001"
+version = "0.1.0"
+description = "Recover the release order of fifteen pieces of fresh pasta from coded photographs of one take."
+keywords = ["vle", "food", "motion", "coded-exposure", "temporal-order"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D03 Life Sciences & Agri-Food"
+capability = "III. Super-Decoding"
+modality = "multi_image"
+source_platform = "Hugging Face"
+source_id = "davidegarde/VISTA, 34_gnocchi_making"
+source_license = "CC-BY-4.0"
+face_policy = "strict_zero_face"
+audio_removed = true
+image_count = 9
+image_resolution = "626x520"
+reward_rule = "All fifteen release ranks must match."
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+build_timeout_sec = 900
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 180
+environment_mode = "shared"
+user = "root"

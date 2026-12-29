@@ -1,0 +1,57 @@
+{
+  "visual": {
+    "model": "GPT-6.3 Astra",
+    "effort": "xhigh",
+    "attempts": 1,
+    "web_search": 0,
+    "mode": "Fresh context. Only the prompt and released assets. Local Python and image inspection available. No network use by instruction.",
+    "frozen_utc": "2026-12-29T10:56:59.525123+00:00",
+    "manifest_sha256": "24f1a1d3462ece4472d09f0735c79f228129679793bd546e9f904b153cc44284",
+    "answer_file": "visual.json",
+    "answer_sha256": "b9afd490e370a279690dc6e555b24df5eb42776f54e545fd0f5ed7f323b955a3",
+    "reward": 1,
+    "detail": {
+      "correct": 15,
+      "total": 15
+    },
+    "method": "Decoded temporal Fourier modes, inspected sparse changes and short pulses in local patches and distinguished the arriving piece at frame 102 from an older piece rotating as it was struck.",
+    "tools": [
+      "PowerShell",
+      "Python",
+      "OpenCV",
+      "NumPy",
+      "SciPy",
+      "image viewer"
+    ],
+    "item_summary": "15/15 release ranks",
+    "mismatched_keys": [],
+    "gt_sha256": "10c71f87ef7988356ef4058e28caa77353292c05045414d9a4c43faa52badee6",
+    "evaluator_sha256": "6fa63204e98bf37dc0ad4351ca6ccf5ed33fcf5b480cb52b389213689b5ed0f2"
+  },
+  "text": {
+    "model": "GPT-6.3 Astra",
+    "effort": "xhigh",
+    "attempts": 1,
+    "web_search": 0,
+    "mode": "One fresh context for eight independent prompts with output key ranges. No images or sidecar data. No network use by instruction.",
+    "answer_file": "text.json",
+    "answer_sha256": "69db054e93c9c5679d6ea7112643c02f401d8b296f1be707c57f68ed0b4666dc",
+    "reward": 0,
+    "detail": {
+      "correct": 3,
+      "total": 15
+    },
+    "method": "Assigned the piece number as release rank."
+  },
+  "sidecar": {
+    "kind": "Deterministic non-image control. Executed on a copy containing JSON sidecars only.",
+    "method": "sidecar.py",
+    "answer_file": "sidecar.json",
+    "answer_sha256": "bd640dbab99f6a23af1b930566ae437c12581bf733ed8cf3fae301637b589e7a",
+    "reward": 0,
+    "detail": {
+      "correct": 1,
+      "total": 15
+    }
+  }
+}

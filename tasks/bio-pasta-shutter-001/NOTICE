@@ -1,0 +1,10 @@
+VISTA: Video Instances, States, and Transformation Annotations
+Davide Gardenal, Mingxuan Liu, Flavio Vella, Quentin Guimard and Elisa Ricci
+https://huggingface.co/datasets/davidegarde/VISTA/tree/d9e1190f4e1a3d8da158e1bc64e16befef0b4233
+Taking Apart and Putting Together: Tracking Objects Through Physical Transformations
+https://davidegardenal.github.io/tipo-tracking/
+
+Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+
+Adapted by SelfGala. The board in custom recording 34_gnocchi_making was cropped and stabilized. The endpoints are colour photographs. The other images integrate the real grayscale frames under the stated shutter weights. Labels link the transformation and final mask records.
