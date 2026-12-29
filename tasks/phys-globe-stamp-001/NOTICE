@@ -1,0 +1,8 @@
+The RBO Dataset of Articulated Objects and Interactions
+Roberto Martín-Martín, Clemens Eppner and Oliver Brock
+https://doi.org/10.5281/zenodo.1036660
+
+Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+
+Adapted by SelfGala. The RGB streams of globe01_o, globe02_o and globe05_o were cropped vertically, subsampled and encoded as JPEG. Selected camera parameters, stand orientations and joint measurements were converted into directions of a material point on the globe. The original archive names and checksums are in authoring/source.json.

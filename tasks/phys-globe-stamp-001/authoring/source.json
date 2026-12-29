@@ -1,0 +1,18 @@
+{
+  "url": "https://zenodo.org/records/1036660",
+  "geometry": "184c8765105a64d0874d437baee25ef86be4d5266433b179d3f8563bcebec973",
+  "takes": {
+    "A": {
+      "archive": "globe01_o.tar.gz",
+      "sha256": "f202cd6c2ff4b125cba8a819a7b75dd8994f2777c5dbabe8f4af83ac2344ed85"
+    },
+    "B": {
+      "archive": "globe02_o.tar.gz",
+      "sha256": "4ffe118e26e13beec52f507d9947e60846fac8fbd212364c4167ae950324a61a"
+    },
+    "C": {
+      "archive": "globe05_o.tar.gz",
+      "sha256": "4ec2f086769d0d70c4f461e8f61d4d84709382814118bbd356f7727f14d51cc2"
+    }
+  }
+}
