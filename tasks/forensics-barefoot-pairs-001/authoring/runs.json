@@ -1,36 +1,43 @@
 {
-  "manifest_sha256": "3ff30729ae3d744dfc990cfa0167a165b7e3d4d008a5e045455e12ef8a8c4910",
-  "inputs_frozen_utc": "2026-12-29T05:29:47.767415+00:00",
+  "inputs_frozen_utc": "2026-12-29T06:54:50.271306+00:00",
+  "manifest_sha256": "d2331d781a7d0ec387e4f6c2732c84802fe17e1012099721316358bd64baa5b3",
   "visual": {
-    "correct": 53,
-    "total": 55,
-    "reward": 0,
-    "answer_sha256": "17de9698f07c1addb9088666ab5ad8245243684309d1c3a12e197e90ab958e3e",
+    "walkers": 55,
+    "links": 275,
+    "total_walkers": 55,
+    "total_links": 275,
+    "reward": 1,
+    "answer_sha256": "654b44a771e2ce53cf7cc52aa5e00016c590582a5a7829e90e1a8d734ed66410",
+    "method": "The initial joint match crossed LB40 and LB54. The model checked disagreements using toe contacts, load curves and within-group feature variability estimated without the disputed groups. It assigned LB40 to LA20 and LB54 to LA38 after comparing the early force peaks and depth of the mid-stance dip.",
     "model": "gpt-6.3-astra",
     "effort": "xhigh",
     "web_search": 0,
-    "network": "Offline by instruction, no network use reported.",
-    "context": "Fresh context, released prompt and assets, local Python tools.",
-    "method": "Compared mirrored and registered pressure fields, stance timing, load and centre-of-pressure trajectories. A final one-to-one assignment exchanged L22 and L55."
+    "network": "Offline by instruction. No network use reported.",
+    "context": "Fresh context, prompt and 330 PNGs, local Python tools.",
+    "differences": {}
   },
   "text_only": {
-    "correct": 0,
-    "total": 55,
+    "walkers": 0,
+    "links": 4,
+    "total_walkers": 55,
+    "total_links": 275,
     "reward": 0,
-    "answer_sha256": "0878f15401a2f232c9932f144434136c0204030f9a56f0249c984be4f23fe3f7",
+    "answer_sha256": "c3f4fcfeb6e594ec0c14b4b917af625351cc79f8e8b81c2630f649d4e19e8445",
+    "method": "Five independent shuffles with seed 4242.",
     "model": "gpt-6.3-astra",
     "effort": "xhigh",
     "web_search": 0,
-    "network": "Offline by instruction, no network use reported.",
-    "context": "Separate fresh context with the three prompts only.",
-    "method": "Matched numeric suffixes or distributed the guessed angular labels over a revolution."
+    "network": "Offline by instruction. No network use reported.",
+    "context": "Fresh context, prompt only."
   },
   "metadata_only": {
-    "correct": 5,
-    "total": 55,
+    "walkers": 0,
+    "links": 18,
+    "total_walkers": 55,
+    "total_links": 275,
     "reward": 0,
-    "answer_sha256": "5075b44128e4f7d8c12cd374ae7a0a139468f864d3c3f23b556eda28bebee9a0",
-    "method": "File-size ranks and any nonvisual sidecars, implemented in metadata.py."
+    "answer_sha256": "5b22cab61080d1fbc2cf3787ee2269d341d3438b18cb031498ceff0cc8d0ccd7",
+    "method": "Match equal file-size ranks. Break byte-count ties by local ID. File names and stat only."
   },
   "history": [
     {
@@ -52,6 +59,28 @@
       "answer_sha256": "30112fb1ebf4f339666e2a858c84d65b7ea7347072c0af44b748dd35d1b432e0",
       "method": "Two trials per foot sampled at 4 ms intervals on individually scaled 16-bit sheets. The blind solver inferred relative gains from quantization spacing. The release integrates the raw readings over 20 ms before 8-bit display.",
       "inputs_frozen_utc": "2026-12-29T05:17:38.377786+00:00"
+    },
+    {
+      "revision": "8925dec8c72c220870e8d247dbcfc52e565df4d3",
+      "correct": 53,
+      "total": 55,
+      "reward": 0,
+      "source": "Two sets of paired trials 01 and 24. See the prior commit for records."
+    },
+    {
+      "revision": "Four-set development trial",
+      "inputs_frozen_utc": "2026-12-29T06:37:23.142758+00:00",
+      "manifest_sha256": "e4ea0c552ef2b2eda96e81ce5046d81f8983214031b438a2f76dcd2f70596bd4",
+      "answer_sha256": "38a3298945865f93e2cb1f3ef9c34d78a7e5985ac466e8be0f5097c07187dfb8",
+      "model": "gpt-6.3-astra",
+      "effort": "xhigh",
+      "web_search": 0,
+      "correct": 55,
+      "total": 55,
+      "links": 165,
+      "total_links": 165,
+      "reward": 1,
+      "method": "The same 330 pressure sheets with the two slower walks per foot already linked. The blind solver matched pace within each side and then paired sides. The submitted version shuffles each set independently."
     }
   ]
 }

@@ -1,97 +1,118 @@
-"""Render the reviewer figure from the released inputs and the independent source labels."""
+"""Print the underlying measurements and render the two-walker counterexample."""
 from pathlib import Path
-import json
 import sys
 
 import cv2 as cv
 import numpy as np
 
-here = Path(__file__).resolve().parent
-assets = here.parent / "environment" / "assets"
-sys.path.insert(0, str(here.parent / "solution"))
-labels = json.loads((here.parent / "tests" / "gt.json").read_text(encoding="utf-8"))
-ink, muted, rule = (58, 41, 21), (111, 93, 71), (231, 224, 212)
-teal, orange = (116, 114, 0), (36, 84, 191)
-page = np.full((760, 1360, 3), 255, np.uint8)
+root = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(root / "solution"))
+from solver import loading
+
+paper = np.full((986, 1160, 3), 255, np.uint8)
+ink = (50, 36, 23)
+muted = (108, 88, 66)
+teal = (110, 102, 2)
+plum = (153, 63, 114)
+aa = cv.LINE_AA
 
 
-def text(x, y, label, size=.65, colour=ink, weight=1):
-    cv.putText(page, str(label), (x, y), cv.FONT_HERSHEY_SIMPLEX, size, colour, weight, cv.LINE_AA)
+def text(x, y, label, scale=.56, color=ink, bold=1, middle=False):
+    font = cv.FONT_HERSHEY_SIMPLEX
+    w = cv.getTextSize(label, font, scale, bold)[0][0] if middle else 0
+    cv.putText(paper, label, (x-w//2, y), font, scale, color, bold, aa)
 
 
-def line(x, y, u, v, colour=rule, width=1):
-    cv.line(page, (x,y), (u,v), colour, width, cv.LINE_AA)
+def read(label):
+    image = cv.imread(str(root / "environment/assets" / (label+".png")), -1)
+    return image[::3, ::2].reshape(4, 44, 11, 32).transpose(0, 2, 1, 3).reshape(44, 44, 32)
 
 
-def picture(x, y, image, scale):
-    img = cv.resize(image, None, fx=scale, fy=scale, interpolation=cv.INTER_NEAREST)
-    page[y:y+img.shape[0], x:x+img.shape[1]] = img
+def panel(label, y, color):
+    step = read(label)
+    force, _, sd = loading(step[None])
+    phase = (force[0].cumsum()-.5*force[0])/force[0].sum()
+    frames = [int(np.argmin(np.abs(phase-t))) for t in (.39, .58, .67, .82)]
+    text(38, y+75, label, .72, color, 2)
+    text(38, y+103, "left foot", .45, muted)
+    for j, v in enumerate([step.max(0), *step[frames]]):
+        x = 153+j*113
+        # Same monotonic display curve and pixel aspect ratio throughout.
+        tile = np.repeat(np.repeat(np.rint(255*np.sqrt(v/255)).astype('uint8'), 6, 0), 4, 1)
+        tile = cv.resize(tile, (80, 165), interpolation=cv.INTER_AREA)
+        paper[y:y+165, x:x+80] = cv.applyColorMap(tile, cv.COLORMAP_INFERNO)
+        code = "peak" if j == 0 else "f"+str(frames[j-1]+1)
+        text(x+40, y+186, code, .48, muted, middle=True)
+    a, b = 747, 1102
+    nodes = np.linspace(.015, .985, 32)
+    x = np.rint(a+(b-a)*nodes).astype(int)
+    to_y = lambda mm: y+153-int(round(1.6*mm))
+    for mm in (0, 40, 80):
+        cv.line(paper, (a, to_y(mm)), (b, to_y(mm)), (227, 226, 221), 1)
+        text(a-13, to_y(mm)+5, str(mm), .4, muted, middle=True)
+    cv.line(paper, (x[18], y+4), (x[18], y+153), (183, 183, 183), 1)
+    pts = np.column_stack([x, [to_y(m) for m in sd[0]]])
+    cv.polylines(paper, [pts.astype(np.int32)], False, color, 3, aa)
+    cv.circle(paper, tuple(pts[18]), 5, color, -1, aa)
+    text(b-98, y+18, f"{sd[0, 18]:.1f} mm", .49, color, 1)
+    for percent in (0, 58, 100):
+        text(a+int(percent*.01*(b-a)), y+184, str(percent)+"%", .43, muted, middle=True)
+    frame = step[frames[1]]
+    print(label, "share in rows 27-44", round(float(frame[26:].sum()/frame.sum()), 5))
+    print(label, "frames", [t+1 for t in frames],
+          "sampled phase", phase[frames].round(3), "spread at", round(nodes[18], 4),
+          round(float(sd[0, 18]), 2), "mm")
 
 
-def title(domain, header):
-    text(45, 44, domain, .63, teal, 2)
-    text(44, 97, header, 1.05, ink, 2)
-    line(45, 121, 1313, 121, rule, 2)
+def draw():
+    text(35, 43, "When does the heel unload?", .96, ink, 2)
+    text(36, 77, "Frame numbers start at 1. Each column shows the frame closest to that fraction of total impulse.", .54, muted)
+    for j, name in enumerate(("Peak", "39%", "58%", "67%", "82%")):
+        text(193+j*113, 120, name, .55, ink, 1, True)
+    text(923, 120, "Pressure spread along the foot (mm)", .55, ink, 1, True)
+    for k, name in enumerate(("LA49", "LB42", "LA50", "LB19")):
+        panel(name, 137+208*k, teal if k < 2 else plum)
+    cv.line(paper, (35, 541), (1124, 541), (218, 216, 211), 1)
+    text(35, 974, "Bright pixels carry more pressure within a sheet. The dot marks the smoothed spread at 57.8% of total impulse.", .51, muted)
+    assert cv.imwrite(str(root / "authoring" / "heel.png"), paper)
 
-import solver
 
-title("PRESSURE PLATE   /   20 ms PER FRAME", "The two right feet the blind answer exchanged")
-text(46, 160, "Trial A, peak contact", .73, ink, 2)
-text(530, 160, "Mean of the two load curves", .73, ink, 2)
-for col, (s, color) in enumerate([("L", teal), ("R", orange)]):
-    contacts, curves = solver.observations(assets, s)
-    for row, lk in enumerate(["L22", "L55"]):
-        rk = labels[lk]
-        key = lk if s == "L" else rk
-        idx = int(key[1:])-1
-        x = 50 + 210*col
-        y = 210 + row*245
-        text(x+36, y-12, key, .72, color, 2)
-        mask = contacts[2*idx]
-        gray = np.uint8(np.rint(255*(mask/255)**.4))
-        field = cv.applyColorMap(gray, cv.COLORMAP_INFERNO)
-        picture(x, y, cv.resize(field, (140,205),interpolation=cv.INTER_NEAREST),1)
-        if col == 0:
-            for gy, tick in [(y+15, "1"), (y+103, ".5"), (y+191, "0")]:
-                line(539, gy, 1295, gy)
-                text(493,gy+6,tick,.55,muted)
-            for j in range(5):
-                xx = 539+j*172
-                line(xx,y+15,xx,y+191)
-                text(xx-8,y+213,j*200,.53,muted)
-            text(1271,y+213,"ms",.50,muted)
-        load = curves[idx].mean(0)
-        xs = np.rint(539+(10+20*np.arange(len(load)))*.86)
-        points = np.column_stack([xs, y+191-np.rint(176*load)]).astype(np.int32)
-        cv.polylines(page, [points], False, color, 3, cv.LINE_AA)
-line(45, 695, 1313, 695)
-text(45, 732, "Right prints mirrored. Each trace uses its own peak load. Rows show the recorded pairs.", .68, muted)
-assert cv.imwrite(str(here/"evidence.png"), page)
+def blind_choice():
+    """Independent pixel check of the comparison described by the visual trial."""
+    paper[:] = 255
+    text(39, 47, "The last two left-foot matches", .95, ink, 2)
+    text(40, 88, "Sum of sensor readings per frame, divided by each step's maximum sum.", .6, muted)
+    for i, (pair, color) in enumerate([(("LA20", "LB40", "LF54"), teal),
+                                       (("LA38", "LB54", "LF18"), plum)]):
+        left, right = 70+566*i, 529+566*i
+        to_x = lambda k: left+int(round((right-left)*(k-1)/34))
+        to_y = lambda f: 525-int(round(300*f))
+        text(left, 150, "   /   ".join(pair), .74, color, 2)
+        cv.rectangle(paper, (to_x(11), 197), (to_x(20), 525), (244, 242, 237), -1)
+        for tick in (0, .25, .50, .75, 1.):
+            cv.line(paper, (left, to_y(tick)), (right, to_y(tick)), (221, 221, 221), 1)
+            text(left-33, to_y(tick)+5, f"{tick:.2f}", .42, muted, 1, True)
+        for tick in (1, 7, 11, 16, 20, 25, 30, 35):
+            text(to_x(tick), 551, str(tick), .46, muted, 1, True)
+        text((left+right)//2, 578, "Frame", .47, muted, 1, True)
+        for k, name in enumerate(pair):
+            f = read(name).sum((1, 2)).astype(float)
+            f /= f.max()
+            peak, trough = int(f.argmax()), 10+int(f[10:20].argmin())
+            pen = [color, ink, (140, 133, 115)][k]
+            points = np.array([(to_x(t+1), to_y(h)) for t, h in enumerate(f[:35])])
+            cv.polylines(paper, [points.astype(np.int32)], False, pen, 3, aa)
+            for z in (peak, trough):
+                cv.circle(paper, tuple(points[z]), 5, pen, -1, aa)
+            y = 641 + 36*k
+            cv.line(paper, (left, y-6), (left+28, y-6), pen, 4, aa)
+            text(left+42, y, name, .54, pen, 1)
+            text(left+130, y, f"peak f{peak+1}     dip {f[trough]:.3f} at f{trough+1}", .52, ink)
+            print(name, "peak frame", peak+1, "dip", round(float(f[trough]), 3), "frame", trough+1)
+    text(39, 771, "The shaded interval covers frames 11-20. Dots mark the overall peak and the lowest load in that interval.", .53, muted)
+    assert cv.imwrite(str(root / "authoring" / "decision.png"), paper[:800])
 
-# Show the failure of the spatial control independently of the model's prediction.
-report = json.loads((here / "diagnostic.json").read_text(encoding="utf-8"))["reference"]
-rows = report["shape_only_changes"]
-curves = {s: solver.observations(assets, s)[1].mean(1) for s in "LR"}
-page.fill(255)
-title("PRESSURE PLATE   /   THE FOUR DISPLACED PARTNERS", "Why the better template match loses on timing")
-for j, caption in enumerate(["Spatial assignment", "Recorded pairing"]):
-    x = 48 + j*655
-    text(x, 161, caption, .79, ink, 2)
-    k = j + 1
-    for i, row in enumerate(rows):
-        y = 188 + i*115
-        for frac in [0, .5, 1]:
-            line(x+90,y+int(92*frac),x+605,y+int(92*frac))
-        for name, colour, pos in [(row[0], teal, 33), (row[k], orange, 73)]:
-            text(x, y+pos, name, .72, colour, 2)
-            values = curves[name[0]][int(name[1:])-1]
-            px = x + 90 + np.rint((np.arange(44)+.5)*515/44)
-            pts = np.column_stack([px, y+92-np.rint(92*values)]).astype(np.int32)
-            cv.polylines(page, [pts], False, colour, 3, cv.LINE_AA)
-    for t in range(0, 801, 200):
-        text(x+86+round(t*515/880), 658, t, .5, muted)
-    text(x+604, 658, "ms", .5, muted)
-    scores = report["shape_vs_recorded"]
-    label = "Spatial cost %.3f    Load cost %.3f" % (scores["geometry"][j], scores["load"][j])
-    text(x, 713, label, .72, ink, 2)
-assert cv.imwrite(str(here / "cycle.png"),page)
+
+if __name__ == "__main__":
+    draw()
+    blind_choice()

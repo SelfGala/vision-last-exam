@@ -1,207 +1,815 @@
 {
-  "reference": {
-    "total": 20.106131,
-    "second": 20.235482,
-    "margin": 0.129351,
-    "changed": [
-      [
-        "L12",
-        "R24",
-        "R25"
-      ],
-      [
-        "L32",
-        "R25",
-        "R24"
-      ]
-    ],
-    "shape_only_changes": [
-      [
-        "L19",
-        "R27",
-        "R41"
-      ],
-      [
-        "L29",
-        "R35",
-        "R27"
-      ],
-      [
-        "L45",
-        "R01",
-        "R35"
-      ],
-      [
-        "L55",
-        "R41",
-        "R01"
-      ]
-    ],
-    "shape_best_and_alternative": [
-      0.342059,
-      0.444845
-    ],
-    "force_best_and_alternative": [
-      0.784308,
-      0.860208
-    ],
-    "combined_best_and_alternative": [
-      0.616566,
-      0.745918
-    ],
-    "blind_vs_recorded": {
-      "left": [
-        "L22",
-        "L55"
-      ],
-      "geometry": [
-        1.553293,
-        1.397435
-      ],
-      "load": [
-        0.26833,
-        0.241886
-      ],
-      "joint": [
-        1.647209,
-        1.482095
-      ]
+  "metadata": {
+    "byte_rank": {
+      "links": 18,
+      "walkers": 0,
+      "reward": 0
     },
-    "shape_vs_recorded": {
-      "left": [
-        "L19",
-        "L29",
-        "L45",
-        "L55"
-      ],
-      "geometry": [
-        2.007839,
-        2.189926
-      ],
-      "load": [
-        6.537499,
-        0.603688
-      ],
-      "joint": [
-        4.295964,
-        2.401217
+    "same_number": {
+      "links": 3,
+      "walkers": 0,
+      "reward": 0
+    }
+  },
+  "encoding": {
+    "sheets": 330,
+    "chunks": [
+      "IDAT",
+      "IEND",
+      "IHDR"
+    ],
+    "unit_gcd": 330,
+    "intensity_histogram": {
+      "direct": {
+        "links": 19,
+        "walkers": 0,
+        "reward": 0
+      },
+      "correct_per_edge": [
+        6,
+        3,
+        6,
+        1,
+        3,
+        5,
+        2,
+        5,
+        4,
+        7,
+        1,
+        2,
+        2,
+        2,
+        6
       ]
     }
   },
-  "controls": [
+  "edge_order": [
+    "LA-LB",
+    "LA-LF",
+    "LA-RA",
+    "LA-RB",
+    "LA-RF",
+    "LB-LF",
+    "LB-RA",
+    "LB-RB",
+    "LB-RF",
+    "LF-RA",
+    "LF-RB",
+    "LF-RF",
+    "RA-RB",
+    "RA-RF",
+    "RB-RF"
+  ],
+  "old_nine": [
     {
-      "gamma": 0.25,
-      "sigma": 1.5,
-      "trials_AA_AB_BA_BB": [
-        45,
-        37,
-        36,
-        45
-      ],
-      "mean_template": 51,
-      "min_template": 51,
-      "normalized_min": 51,
-      "load_only": 17,
-      "combined_025_035_050": [
-        55,
-        55,
-        55
-      ]
-    },
-    {
-      "gamma": 0,
-      "sigma": 1.5,
-      "trials_AA_AB_BA_BB": [
-        38,
-        36,
-        33,
-        40
-      ],
-      "mean_template": 48,
-      "min_template": 44,
-      "normalized_min": 47,
-      "load_only": 17,
-      "combined_025_035_050": [
-        51,
-        53,
-        53
-      ]
-    },
-    {
-      "gamma": 0,
       "sigma": 1.0,
-      "trials_AA_AB_BA_BB": [
-        38,
-        36,
-        33,
-        40
-      ],
-      "mean_template": 48,
-      "min_template": 43,
-      "normalized_min": 47,
-      "load_only": 17,
-      "combined_025_035_050": [
-        51,
+      "load_weight": 0.25,
+      "direct": {
+        "links": 246,
+        "walkers": 38,
+        "reward": 0
+      },
+      "correct_per_edge": [
         53,
-        53
-      ]
-    },
-    {
-      "gamma": 0,
-      "sigma": 2.0,
-      "trials_AA_AB_BA_BB": [
-        35,
-        34,
-        32,
-        38
-      ],
-      "mean_template": 48,
-      "min_template": 43,
-      "normalized_min": 46,
-      "load_only": 17,
-      "combined_025_035_050": [
         51,
-        53,
-        53
-      ]
-    },
-    {
-      "gamma": 0.25,
-      "sigma": 1.0,
-      "trials_AA_AB_BA_BB": [
+        50,
+        44,
+        48,
+        47,
+        55,
+        46,
+        51,
+        47,
+        44,
         45,
-        37,
-        36,
-        48
+        55,
+        55,
+        51
       ],
-      "mean_template": 51,
-      "min_template": 52,
-      "normalized_min": 52,
-      "load_only": 17,
-      "combined_025_035_050": [
-        55,
-        55,
-        55
-      ]
+      "swapped_minus_true": -0.6951993837606523
     },
     {
-      "gamma": 0.25,
+      "sigma": 1.0,
+      "load_weight": 0.35,
+      "direct": {
+        "links": 246,
+        "walkers": 38,
+        "reward": 0
+      },
+      "correct_per_edge": [
+        53,
+        51,
+        50,
+        44,
+        48,
+        47,
+        53,
+        45,
+        50,
+        46,
+        45,
+        44,
+        53,
+        55,
+        51
+      ],
+      "swapped_minus_true": -0.6830408214058643
+    },
+    {
+      "sigma": 1.0,
+      "load_weight": 0.5,
+      "direct": {
+        "links": 240,
+        "walkers": 36,
+        "reward": 0
+      },
+      "correct_per_edge": [
+        49,
+        51,
+        50,
+        42,
+        48,
+        50,
+        49,
+        42,
+        45,
+        46,
+        37,
+        45,
+        53,
+        55,
+        51
+      ],
+      "swapped_minus_true": -0.664802977873677
+    },
+    {
+      "sigma": 1.5,
+      "load_weight": 0.25,
+      "direct": {
+        "links": 246,
+        "walkers": 38,
+        "reward": 0
+      },
+      "correct_per_edge": [
+        53,
+        52,
+        50,
+        43,
+        48,
+        47,
+        55,
+        46,
+        49,
+        44,
+        44,
+        43,
+        55,
+        55,
+        51
+      ],
+      "swapped_minus_true": -0.9540536580487746
+    },
+    {
+      "sigma": 1.5,
+      "load_weight": 0.35,
+      "direct": {
+        "links": 246,
+        "walkers": 38,
+        "reward": 0
+      },
+      "correct_per_edge": [
+        53,
+        51,
+        50,
+        44,
+        48,
+        47,
+        53,
+        45,
+        46,
+        44,
+        45,
+        44,
+        53,
+        55,
+        51
+      ],
+      "swapped_minus_true": -0.9418950956939831
+    },
+    {
+      "sigma": 1.5,
+      "load_weight": 0.5,
+      "direct": {
+        "links": 238,
+        "walkers": 35,
+        "reward": 0
+      },
+      "correct_per_edge": [
+        47,
+        51,
+        50,
+        42,
+        48,
+        50,
+        49,
+        42,
+        44,
+        43,
+        37,
+        44,
+        53,
+        55,
+        51
+      ],
+      "swapped_minus_true": -0.9236572521617994
+    },
+    {
       "sigma": 2.0,
-      "trials_AA_AB_BA_BB": [
+      "load_weight": 0.25,
+      "direct": {
+        "links": 241,
+        "walkers": 39,
+        "reward": 0
+      },
+      "correct_per_edge": [
+        48,
+        52,
+        49,
+        44,
+        48,
+        47,
+        55,
+        46,
+        47,
+        45,
+        39,
+        42,
+        55,
+        55,
+        51
+      ],
+      "swapped_minus_true": -1.2330510829476395
+    },
+    {
+      "sigma": 2.0,
+      "load_weight": 0.35,
+      "direct": {
+        "links": 237,
+        "walkers": 37,
+        "reward": 0
+      },
+      "correct_per_edge": [
+        49,
+        48,
+        49,
+        43,
+        48,
+        47,
+        53,
+        45,
+        46,
+        45,
+        40,
+        43,
+        53,
+        55,
+        51
+      ],
+      "swapped_minus_true": -1.220892520592848
+    },
+    {
+      "sigma": 2.0,
+      "load_weight": 0.5,
+      "direct": {
+        "links": 234,
+        "walkers": 33,
+        "reward": 0
+      },
+      "correct_per_edge": [
+        44,
+        51,
+        49,
+        42,
+        48,
+        47,
+        49,
+        42,
         41,
-        35,
-        36,
-        41
+        39,
+        37,
+        44,
+        53,
+        55,
+        51
       ],
-      "mean_template": 48,
-      "min_template": 51,
-      "normalized_min": 48,
-      "load_only": 17,
-      "combined_025_035_050": [
-        55,
-        55,
-        55
+      "swapped_minus_true": -1.2026546770606608
+    }
+  ],
+  "full_direct": {
+    "direct": {
+      "links": 248,
+      "walkers": 36,
+      "reward": 0
+    },
+    "correct_per_edge": [
+      53,
+      49,
+      53,
+      44,
+      49,
+      48,
+      49,
+      44,
+      49,
+      42,
+      41,
+      44,
+      55,
+      55,
+      51
+    ]
+  },
+  "full_joint": {
+    "0.1": {
+      "links": 275,
+      "walkers": 55,
+      "reward": 1,
+      "value": 442.66590386734146,
+      "unused_edge_discount": 0.0001,
+      "discounted_value": 442.66590386734146,
+      "rounds": [
+        3,
+        1
+      ]
+    },
+    "0.15": {
+      "links": 275,
+      "walkers": 55,
+      "reward": 1,
+      "value": 453.7241922511597,
+      "unused_edge_discount": 0.0001,
+      "discounted_value": 453.7241922511597,
+      "rounds": [
+        3,
+        1
+      ]
+    },
+    "0.2": {
+      "links": 275,
+      "walkers": 55,
+      "reward": 1,
+      "value": 464.78248063497773,
+      "unused_edge_discount": 0.0001,
+      "discounted_value": 464.78248063497773,
+      "rounds": [
+        3,
+        1
       ]
     }
-  ]
+  },
+  "joint_ablation": {
+    "old_default": {
+      "links": 263,
+      "walkers": 49,
+      "reward": 0,
+      "cost": 383.3569930628033,
+      "wrong": [
+        "LA11",
+        "LA20",
+        "LA32",
+        "LA38",
+        "LA49",
+        "LA50"
+      ]
+    },
+    "without_recording_clock": {
+      "links": 260,
+      "walkers": 47,
+      "reward": 0,
+      "cost": 378.32258728704096,
+      "wrong": [
+        "LA02",
+        "LA06",
+        "LA15",
+        "LA20",
+        "LA21",
+        "LA29",
+        "LA34",
+        "LA38"
+      ]
+    },
+    "without_impulse_load": {
+      "links": 264,
+      "walkers": 50,
+      "reward": 0,
+      "cost": 361.78045110352514,
+      "wrong": [
+        "LA06",
+        "LA15",
+        "LA20",
+        "LA34",
+        "LA38"
+      ]
+    },
+    "without_spread": {
+      "links": 272,
+      "walkers": 52,
+      "reward": 0,
+      "cost": 419.3661332474805,
+      "wrong": [
+        "LA48",
+        "LA49",
+        "LA50"
+      ]
+    }
+  },
+  "other_controls": {
+    "shape_only": {
+      "direct": {
+        "links": 224,
+        "walkers": 30,
+        "reward": 0
+      },
+      "correct_per_edge": [
+        46,
+        48,
+        43,
+        44,
+        43,
+        46,
+        48,
+        38,
+        41,
+        41,
+        35,
+        45,
+        55,
+        52,
+        55
+      ],
+      "counterexample": {
+        "sets": [
+          "LA"
+        ],
+        "gain": 0.26323572928902195,
+        "permute_rows": {
+          "8": 21,
+          "21": 32,
+          "32": 8
+        }
+      }
+    },
+    "time_only": {
+      "direct": {
+        "links": 49,
+        "walkers": 0,
+        "reward": 0
+      },
+      "correct_per_edge": [
+        15,
+        9,
+        9,
+        12,
+        4,
+        9,
+        7,
+        12,
+        7,
+        5,
+        11,
+        15,
+        16,
+        13,
+        15
+      ],
+      "counterexample": {
+        "sets": [
+          "LA"
+        ],
+        "gain": 26.17176819593743,
+        "permute_rows": {
+          "1": 13,
+          "3": 10,
+          "5": 16,
+          "6": 20,
+          "7": 1,
+          "8": 39,
+          "9": 47,
+          "10": 6,
+          "11": 12,
+          "12": 45,
+          "13": 7,
+          "16": 5,
+          "18": 53,
+          "19": 48,
+          "20": 3,
+          "21": 19,
+          "22": 9,
+          "23": 37,
+          "26": 23,
+          "28": 42,
+          "30": 32,
+          "32": 33,
+          "33": 49,
+          "35": 40,
+          "36": 21,
+          "37": 26,
+          "39": 46,
+          "40": 18,
+          "41": 54,
+          "42": 35,
+          "43": 41,
+          "44": 55,
+          "45": 44,
+          "46": 43,
+          "47": 22,
+          "48": 11,
+          "49": 30,
+          "50": 36,
+          "53": 50,
+          "54": 8,
+          "55": 28
+        }
+      }
+    },
+    "without_shape": {
+      "direct": {
+        "links": 84,
+        "walkers": 2,
+        "reward": 0
+      },
+      "correct_per_edge": [
+        24,
+        12,
+        21,
+        19,
+        8,
+        16,
+        12,
+        12,
+        8,
+        15,
+        16,
+        26,
+        23,
+        18,
+        19
+      ],
+      "counterexample": {
+        "sets": [
+          "LA"
+        ],
+        "gain": 6.516888888672909,
+        "permute_rows": {
+          "3": 38,
+          "9": 47,
+          "11": 45,
+          "15": 36,
+          "19": 11,
+          "30": 33,
+          "33": 53,
+          "35": 40,
+          "36": 19,
+          "38": 3,
+          "40": 15,
+          "41": 46,
+          "43": 41,
+          "44": 55,
+          "45": 35,
+          "46": 43,
+          "47": 9,
+          "49": 30,
+          "53": 49,
+          "55": 44
+        }
+      }
+    },
+    "shape_plus_sorted_load": {
+      "direct": {
+        "links": 237,
+        "walkers": 36,
+        "reward": 0
+      },
+      "correct_per_edge": [
+        49,
+        49,
+        51,
+        45,
+        43,
+        45,
+        47,
+        46,
+        47,
+        42,
+        38,
+        43,
+        55,
+        53,
+        51
+      ],
+      "counterexample": {
+        "sets": [
+          "LA"
+        ],
+        "gain": 0.4125951953879792,
+        "permute_rows": {
+          "44": 55,
+          "55": 44
+        }
+      }
+    },
+    "shape_plus_load_and_area": {
+      "direct": {
+        "links": 246,
+        "walkers": 39,
+        "reward": 0
+      },
+      "correct_per_edge": [
+        53,
+        50,
+        50,
+        44,
+        49,
+        47,
+        53,
+        45,
+        49,
+        47,
+        42,
+        45,
+        53,
+        55,
+        51
+      ],
+      "counterexample": {
+        "sets": [
+          "LB"
+        ],
+        "gain": 0.5497680734419816,
+        "permute_rows": {
+          "49": 50,
+          "50": 49
+        }
+      }
+    },
+    "replace_spread_with_area": {
+      "direct": {
+        "links": 245,
+        "walkers": 34,
+        "reward": 0
+      },
+      "correct_per_edge": [
+        53,
+        51,
+        53,
+        39,
+        49,
+        48,
+        53,
+        46,
+        53,
+        46,
+        39,
+        41,
+        55,
+        55,
+        51
+      ],
+      "counterexample": {
+        "sets": [
+          "LB"
+        ],
+        "gain": 1.0244739376687448,
+        "permute_rows": {
+          "48": 50,
+          "49": 48,
+          "50": 49
+        }
+      }
+    },
+    "euclidean_load": {
+      "direct": {
+        "links": 249,
+        "walkers": 40,
+        "reward": 0
+      },
+      "correct_per_edge": [
+        53,
+        50,
+        51,
+        47,
+        48,
+        48,
+        55,
+        46,
+        51,
+        43,
+        40,
+        43,
+        55,
+        55,
+        52
+      ],
+      "counterexample": {
+        "sets": [
+          "LB"
+        ],
+        "gain": 0.9906132990469132,
+        "permute_rows": {
+          "49": 50,
+          "50": 49
+        }
+      }
+    },
+    "log1p": {
+      "direct": {
+        "links": 250,
+        "walkers": 41,
+        "reward": 0
+      },
+      "correct_per_edge": [
+        53,
+        52,
+        50,
+        47,
+        48,
+        48,
+        53,
+        45,
+        51,
+        45,
+        43,
+        44,
+        55,
+        55,
+        51
+      ],
+      "counterexample": {
+        "sets": [
+          "LB"
+        ],
+        "gain": 0.6314878441684186,
+        "permute_rows": {
+          "49": 50,
+          "50": 49
+        }
+      }
+    }
+  },
+  "swapped_minus_true": {
+    "shape": -0.9844500639357499,
+    "time": 0.12158562354790448,
+    "impulse": 1.3164654102107392,
+    "spread": 11.586009905946586,
+    "full": 1.0410616287079684
+  },
+  "sorted_spread": {
+    "fixed_scale": {
+      "links": 272,
+      "walkers": 52,
+      "reward": 0,
+      "cost": 434.21601536967484,
+      "wrong": [
+        "LA48",
+        "LA49",
+        "LA50"
+      ],
+      "lower_cost": {
+        "sets": [
+          "LB"
+        ],
+        "gain": 0.6806175219346073,
+        "permute_rows": {
+          "48": 50,
+          "49": 48,
+          "50": 49
+        }
+      }
+    },
+    "rescaled": {
+      "links": 264,
+      "walkers": 50,
+      "reward": 0,
+      "cost": 452.51780761076463,
+      "wrong": [
+        "LA20",
+        "LA38",
+        "LA48",
+        "LA49",
+        "LA50"
+      ],
+      "lower_cost": {
+        "sets": [
+          "LB"
+        ],
+        "gain": 0.0479711236568221,
+        "permute_rows": {
+          "48": 50,
+          "49": 48,
+          "50": 49
+        }
+      }
+    }
+  }
 }

@@ -1,59 +1,48 @@
-"""Verify fixed input digests and replay the visual, text and metadata predictions."""
+"""Replay the three predictions and verify the submitted input manifest."""
 import hashlib
 import json
-import os
 from pathlib import Path
-import subprocess
 import sys
-import tempfile
-
-from metadata import metadata_only
 
 here = Path(__file__).resolve().parent
 root = here.parent
 media = root / "environment" / "assets"
+sys.path.insert(0, str(root / "tests"))
+from evaluate import judge
 
 
 def load(file):
     return json.loads(file.read_text(encoding="utf-8"))
 
 
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def by_size():
+    # Use filenames and stat only. Sort ties by local ID.
+    columns = [sorted(media.glob(prefix + "??.png"), key=lambda p: (p.stat().st_size, p.name))
+               for prefix in ("LA", "LB", "LF", "RA", "RB", "RF")]
+    return {x.stem: [p.stem for p in rest] for x, *rest in zip(*columns)}
+
+
 def check():
-    files = {"instruction.md":root / "instruction.md"}
-    files.update({"workspace/"+p.relative_to(media).as_posix():p for p in media.rglob("*") if p.is_file()})
-    assert {k:hashlib.sha256(v.read_bytes()).hexdigest() for k,v in files.items()} == load(here / "manifest.json")
-    assert metadata_only(media) == load(here / "metadata_only.json")
+    paths = {"instruction.md": root / "instruction.md"}
+    paths.update({"workspace/"+f.name: f for f in media.iterdir()})
+    assert {k: digest(p) for k, p in paths.items()} == load(here / "manifest.json")
     runs = load(here / "runs.json")
-    assert runs["manifest_sha256"] == hashlib.sha256((here / "manifest.json").read_bytes()).hexdigest()
+    assert runs["manifest_sha256"] == digest(here / "manifest.json")
+    assert by_size() == load(here / "metadata_only.json")
     gt = load(root / "tests" / "gt.json")
-    pilot = runs["history"][-1]
-    assert pilot["manifest_sha256"] != runs["manifest_sha256"]
-    assert hashlib.sha256((here / "pilot.json").read_bytes()).hexdigest() == pilot["answer_sha256"]
-    assert load(here / "pilot.json") == gt
-    with tempfile.TemporaryDirectory() as tmp:
-        directory = Path(tmp)
-        for name in ["visual","text_only","metadata_only"]:
-            data = (here / (name+".json")).read_bytes()
-            assert hashlib.sha256(data).hexdigest() == runs[name]["answer_sha256"]
-            (directory / "answer.json").write_bytes(data)
-            proc = [sys.executable, str(root / "tests" / "evaluate.py")]
-            if (root / "solution" / "solver.py").exists():
-                proc += ["--gt", str(root / "tests" / "gt.json"), "--pred", str(directory/"answer.json"),
-                         "--report", str(directory/"report.json"), "--reward", str(directory/"reward.txt")]
-            subprocess.run(proc, env=dict(os.environ, VLE_WORKSPACE_DIR=tmp, VLE_LOG_DIR=tmp), check=True)
-            reward = float((directory/"reward.txt").read_text(encoding="utf-8"))
-            assert reward == runs[name]["reward"]
-            pred = load(directory/"answer.json")
-            assert set(pred)==set(gt)
-            if isinstance(next(iter(gt.values())), str):
-                assert sorted(pred.values()) == sorted(gt.values())
-                hits = sum(pred[k]==v for k,v in gt.items())
-            else:
-                from decimal import Decimal
-                errors = [abs(Decimal(str(pred[k]))-Decimal(str(v))) for k,v in gt.items()]
-                hits = sum(min(e,360-e)<=Decimal("0.91") for e in errors)
-            assert hits == runs[name]["correct"]
-            print(f"{name}: {hits}/{len(gt)}, reward={reward:g}")
+    for tag in ("visual", "text_only", "metadata_only"):
+        path = here / (tag+".json")
+        assert digest(path) == runs[tag]["answer_sha256"]
+        score, reason = judge(gt, path)
+        pred = load(path)
+        links = sum(a == b for k, row in gt.items() for a, b in zip(row, pred[k]))
+        complete = sum(pred[k] == gt[k] for k in gt)
+        assert (score, links, complete) == tuple(runs[tag][k] for k in ("reward", "links", "walkers"))
+        print(f"{tag}  {links}/275 links, {complete}/55 walkers, reward {score} ({reason})")
 
 
 if __name__ == "__main__":

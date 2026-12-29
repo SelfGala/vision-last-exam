@@ -1,4 +1,4 @@
-"""Offline all-or-nothing scoring of a one-to-one assignment."""
+"""Offline all-or-nothing scoring of a six-set exact cover."""
 
 import argparse
 import json
@@ -25,10 +25,13 @@ def judge(key, submission):
         )
         if type(obj) is not dict or set(obj) != set(key):
             return 0, "keys"
-        if not all(type(v) is str for v in obj.values()):
-            return 0, "value type"
-        if sorted(obj.values()) != sorted(key.values()):
-            return 0, "assignment"
+        if not all(type(row) is list and len(row) == 5 and
+                   all(type(v) is str for v in row) for row in obj.values()):
+            return 0, "each value must be a five-ID array"
+        for column in range(5):
+            expected = {row[column] for row in key.values()}
+            if {row[column] for row in obj.values()} != expected:
+                return 0, "wrong bank, unknown or repeated ID"
         return (1, "correct") if obj == key else (0, "different assignment")
     except (ValueError, OSError, RecursionError, OverflowError):
         return 0, "missing or malformed answer"

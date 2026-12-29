@@ -9,7 +9,7 @@ the archive's notice, the pressure map adaptations are shared under
 Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International.
 The media license is distinct from the benchmark's code license.
 
-Included trials 01 and 24 for both sides of all 55 records. Integrated measured
-pressure in 20 ms windows, normalized each trial to its own peak and displayed
-the sensor grid at physical aspect ratio. Only pseudonymous study codes occur
-in the source map. No demographic records or speed spreadsheets are distributed.
+All 55 participants are included. For each foot, two slower trials and a
+faster one were selected by recorded walking speed. The pressure data were
+integrated in 20 ms windows, normalized per trial and displayed at the
+physical sensor aspect ratio. No demographic or speed tables are included.

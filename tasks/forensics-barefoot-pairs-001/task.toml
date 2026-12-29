@@ -7,8 +7,8 @@ artifacts = [
 [task]
 name = "vle/forensics-barefoot-pairs-001"
 version = "0.1.0"
-description = "Reunite opposite feet using the pressure transfer in two independently recorded steps on each side."
-keywords = ["vle", "footprints", "pressure-plate", "bilateral-asymmetry", "correspondence"]
+description = "Match left and right plantar pressure sequences of the same 55 walkers across slower and faster passes."
+keywords = ["vle", "footprints", "pressure-plate", "bilateral-asymmetry", "gait", "correspondence"]
 
 [metadata]
 benchmark = "Vision's Last Exam (VLE)"
@@ -20,9 +20,9 @@ source_id = "10.5281/zenodo.1265420"
 source_license = "CC-BY-NC-SA-4.0"
 face_policy = "strict_zero_face"
 audio_removed = true
-image_count = 220
+image_count = 330
 image_resolution = "704x528"
-reward_rule = "1 for all 55 left-right pairs in the specified bijection. Otherwise 0."
+reward_rule = "1 for all 55 correct LA groups with one use of every LB, LF, RA, RB and RF record. Otherwise 0."
 
 [agent]
 timeout_sec = 7200

@@ -1,50 +1,67 @@
-# When a good footprint match picks the wrong walker
+# When does the heel unload?
 
-![The same four left feet beside the spatial and recorded partners](cycle.png)
+At about 58% of the step's total vertical impulse, LA49 and LB42 still load both the heel and the forefoot. LA50 and LB19 have shifted almost entirely onto the forefoot. See LA49 frame 22, LB42 frame 19, and frame 20 in both LA50 and LB19. In those frames, sensor rows 27–44 carry 46.1%, 52.2%, 0.0% and 0.13% of the total load, respectively. The pressure-weighted spread along the foot at this phase is 74.5 and 77.2 mm for the first pair, against 25.7 and 30.7 mm for the second.
 
-The spatial control pairs L45 with R01. At 610 ms the mean normalized load is 0.11 for L45 and 0.98 for R01. The recorded partner, R35, is already down to 0.15. Each time refers to the centre of a bin in its own recording.
+![Peak pressure, four stance phases and longitudinal pressure spread for the two walkers](heel.png)
 
-The same assignment also mispairs L19, L29 and L55. For these four records the wrong cycle costs 2.008 in spatial mismatch, less than the recorded pairing at 2.190. Comparing how each walker loads and unloads the plate reverses that preference. The mismatch in the load traces falls from 6.537 for the cycle to 0.604 for the recorded pairing.
+Frames use one-based indices. For the display only, the heat maps use a square-root brightness curve. The dots are estimates on a common impulse grid, so a dot and its nearest recorded frame can differ slightly in phase.
 
-## Two separate observations per foot
+## Replaying the previous solution
 
-The [CAD WALK Healthy Controls data](https://zenodo.org/records/1265420) contain separate left and right trials. The study folder identifies the participant. We use the first and last trials (01 and 24) on each side for all 55 participants. The 220 original paths and hashes are in [source.json](source.json). The two sides have independent permutations. The labels come from joining the study codes.
+The previous task supplied two known walks per foot. Here every walk has a separate ID. We retain the [8925dec registration](https://github.com/SelfGala/vision-last-exam/blob/8925dec8c72c220870e8d247dbcfc52e565df4d3/tasks/forensics-barefoot-pairs-001/solution/solver.py), template search, load normalization and squared distance. With a single walk per ID the within-ID minimum and average each have one input.
 
-Each PNG shows the measured pressure field over time. Average ten consecutive 500 Hz samples for each 20 ms frame, zero-pad after the recording and display the sensor grid at its physical aspect ratio. Normalize each trial by its own maximum before rounding to eight bits. In a 16-bit pilot, a solver recovered relative pressure scales from the quantization intervals. Averaging before display removes the regular spacing of the raw readings.
+| Method on the six sets | Correct links / 275 | Complete walkers / 55 |
+| --- | ---: | ---: |
+| Five assignments from LA, nine original settings | 234–246 | 33–39 |
+| Original default costs, joint assignment over all 15 set pairs | 263 | 49 |
+| Full costs, five independent assignments from LA | 248 | 36 |
+| Joint, omit load on the recording clock | 260 | 47 |
+| Joint, omit load on the impulse grid | 264 | 50 |
+| Joint, omit longitudinal spread | 272 | 52 |
+| Joint, sort spread values within each step, keep scales fixed | 272 | 52 |
+| Joint, all terms | 275 | 55 |
 
-## Replaying the template baseline
+**One swap rules out the correct optimum for all nine original costs.** Fix the other 328 records and exchange LB42 and LB19 between LA49 and LA50. This lowers the sum over all 15 set pairs by 0.665 to 1.233 for every combination of image smoothing in {1, 1.5, 2} and load weight in {0.25, 0.35, 0.50}. Even an exact optimizer of this objective would prefer an incorrect grouping. Including the pressure transfer terms makes the exchange cost **1.041 more** than the recorded grouping. Replacing spread with contact area still admits a cheaper wrong grouping.
 
-[previous.py](previous.py) restores the earlier canvas and applies the PCA alignment, rotation search, `cv.matchTemplate` and one-to-one assignment from [40f72f7](https://github.com/SelfGala/vision-last-exam/blob/40f72f70159fe72de8ee13f916a61330c64d3b93/tasks/forensics-barefoot-pairs-001/solution/solver.py) to each trial's maximum-pressure image. Each cell gives correct pairs out of 55 at smoothing widths of 1, 1.5 and 2 pixels.
+**Does the timing matter?** Sort the 32 spread values within each step, preserving every value and keeping all distance scales and other terms fixed. A three-way reassignment of the second left walks for LA48, LA49 and LA50 now lowers the cost by 0.681. Even after recomputing the median scales, the unordered version recovers only 50/55 complete groups.
 
-| Input | First trial | Last trial |
-| --- | --- | --- |
-| Binary contact | 40, 42, 37 | 45, 40, 40 |
-| Pressure | 45, 45, 41 | 48, 45, 41 |
+## Reading a step
 
-Pooling both trials gives the spatial method more evidence. Across the four trial combinations, their mean, their minimum cost and a median-normalized minimum, the best binary result is 48/55. The best pressure result is 52/55. Timing alone recovers 17/55.
+1. Mirror the right foot, align the long axis, then search small rotations and translations. Retain absolute size. The peak pressure template records where contact occurred.
+2. Sum each frame's pressure and divide by that step's peak sum to get a relative load curve. Compare it both in 20 ms bins and at equal fractions of cumulative load. With a fixed sensor area and frame duration, the scale cancels when computing the fraction of total impulse.
+3. On the impulse grid use the early and late centres of pressure to define the heel-to-forefoot axis. Measure the pressure-weighted standard deviation of projected sensor positions in millimetres. A loaded heel and forefoot give a wider distribution than a forefoot bearing the load alone. Compare that spread between slower walks and between faster walks.
+4. For every pair of sets divide each distance matrix by its median. Use shape + 0.20 × (clock load + impulse load) + 0.15 × spread. Require the 15 pairwise bijections to agree on every three-set cycle.
 
-## How the two signals combine
+[cycles.py](../solution/cycles.py) relaxes the assignments into doubly stochastic matrices and adds violated triangle inequalities. The optimum is integral. Reducing the cost of every unused edge by 0.0001 leaves the same optimum, so every alternative grouping costs more under this model. The check succeeds at spread weights 0.10 and 0.20 as well. Since each grouping's cost is affine in that weight, the winner holds throughout the interval. The source folders establish identity independently.
 
-Mirror the right foot and align the long axes at physical scale. Keep the best of the four trial comparisons after normalizing each cost matrix by its median. For the time signal, sum the pressure across the plate at each instant, divide by the trial's peak load and average the two curves for each foot. Compare these curves by squared distance, retaining the timing of lift-off. Divide both final matrices by their respective medians and minimize spatial cost plus 0.35 times timing cost over complete assignments.
+## Source and controls
 
-The [reference solver](../solution/solver.py) recovers 55/55. The same assignment wins at all nine combinations of three smoothing widths and timing weights 0.25, 0.35 and 0.50 with pressure retained. Forbidding each winning pair in turn and solving again gives a best alternative of 20.235482 versus 20.106131. That alternative exchanges the right feet of L12 and L32.
+[CAD WALK](https://zenodo.org/records/1265420) supplies 24 trials per foot for each of 55 participants. The speed workbook records walking speed separately from the pressure measurement. Rank each person's trials separately for each foot and take the two lowest and the highest speeds, breaking ties by earlier trial number. Apply this rule to every participant. The six sets use independent permutations.
 
-## The blind run
+The 500 Hz plate data are integrated into 20 ms bins, normalized by the largest binned pressure per walk, rounded to eight bits and tiled in time order. [source.json](source.json) gives each input's original NIfTI path and SHA-256. [reconcile.py](reconcile.py) reads all 2,640 speed entries, rebuilds every image and reconstructs the 275 links by participant ID. The archive's license notice and the record-level difference are in [NOTICE](../NOTICE).
 
-![Recorded pairs and load curves for the two right feet exchanged by the model](evidence.png)
+- Matching numerical suffixes, PNG byte-size ranks or intensity histograms each recovers zero complete walkers. All 330 images contain only IHDR, IDAT and IEND chunks, with unit GCD of observed intensity codes.
+- As a stronger scale control, give the matcher the original per-sheet peak pressure. Ranking by this value recovers 0/55 walkers. Ranking by mean load over active bins from the source recovers 1/55.
+- [diagnostic.json](diagnostic.json) lists all nine settings and the lower-cost alternatives for the other controls. [runs.json](runs.json) records the blind trials and their input manifest.
 
-In a fresh offline run GPT-6.3 Astra xhigh got 53/55. It exchanged the partners of L22 and L55. For those two rows its assignment costs 1.647209 and the recorded one costs 1.482095. The prompt-only and metadata-only controls got 0/55 and 5/55.
+## The blind model's last decision
+
+GPT-6.3 Astra xhigh recovered all 275 links in one fresh run with local Python. Its first joint match put LB54 with LA20 and LB40 with LA38. The model reported checking the toe contacts and load curves after its estimates disagreed. It chose LA20 with LB40 and LA38 with LB54.
+
+We checked those comparisons directly on the sheets. The total load peaks in frames 7 and 8 for LA20 and LB40. It peaks in frame 25 for both LA38 and LB54. The minimum between frames 11 and 20, as a fraction of each step's peak, is 0.60–0.62 for the first slow pair and 0.70–0.75 for the second. Their faster passes show the same ordering of dip depths.
+
+![Load curves for the two disputed walkers, measured from the anonymous sheets](decision.png)
+
+The earlier four-set pilot supplied both slow walks together on each side. It scored 165/165 with the same 330 recordings. The released six-set version removes these links. The 53/55 result on [8925dec](https://github.com/SelfGala/vision-last-exam/blob/8925dec8c72c220870e8d247dbcfc52e565df4d3/tasks/forensics-barefoot-pairs-001/authoring/runs.json) used different recordings.
 
 ## Reproduction
 
-Run from the task root with Python 3.11, NumPy, SciPy and OpenCV.
+Run from the task directory with Python 3.11, NumPy, SciPy and OpenCV. The source check alone needs the CAD WALK archive.
 
 ```sh
 python authoring/check.py
-python authoring/previous.py
-python authoring/diagnostic.py
 python authoring/evidence.py
-python authoring/reconcile.py "SOURCE"
+python authoring/diagnostic.py
+python authoring/reconcile.py /path/to/CAD_WALK_Healthy_Controls_Dataset.zip
+python solution/solver.py environment/assets
 ```
-
-The first command checks hashes and replays the saved predictions through the verifier. The next three reproduce [the original template results](previous.json), the comparison across both walks and the two figures. The last command rebuilds the visual inputs and labels from the original `CAD_WALK_Healthy_Controls_Dataset.zip` (SOURCE). See [runs.json](runs.json) for the blind trials and [diagnostic.json](diagnostic.json) for the measured comparisons.

@@ -1,28 +1,35 @@
-"""Combine plantar contact geometry with the timing of the load transfer."""
+"""Match six views of each walker using the supplied pressure sheets alone."""
+from concurrent.futures import ThreadPoolExecutor
 import json
-import sys
 from pathlib import Path
+import sys
 
 import cv2 as cv
 import numpy as np
-from scipy.optimize import linear_sum_assignment
 from scipy.spatial.distance import cdist
 
+from cycles import PAIRS, solve
+
 cv.setNumThreads(1)
+BANKS = ("LA", "LB", "LF", "RA", "RB", "RF")
+SAME_PACE = np.array([(i % 3 == 2) == (j % 3 == 2) for i, j in PAIRS])
 
 
-def observations(folder, side):
-    footprints, loads = [], []
-    for path in sorted(folder.glob(side + "??_?.png")):
-        sheet = cv.imread(str(path), cv.IMREAD_UNCHANGED)
-        frames = sheet[::3, ::2].reshape(4, 44, 11, 32).transpose(0, 2, 1, 3).reshape(44, 44, 32)
-        peak = frames.max(0)
-        footprints.append(peak if side == "L" else peak[:, ::-1])
-        load = frames.sum((1, 2), dtype=float)
-        loads.append(load / load.max())
-    return np.array(footprints), np.array(loads).reshape(-1, 2, 44)
+def series(folder):
+    groups = []
+    for prefix in BANKS:
+        steps = []
+        for idx in range(1, 56):
+            name = folder / f"{prefix}{idx:02d}.png"
+            sheet = cv.imread(str(name), cv.IMREAD_UNCHANGED)
+            cells = sheet[::3, ::2].reshape(4, 44, 11, 32)
+            x = cells.transpose(0, 2, 1, 3).reshape(44, 44, 32)
+            steps.append(x[:, :, ::-1] if prefix[0] == "R" else x)
+        groups.append(np.array(steps))
+    return groups
 
 
+# Registration and template search held fixed from the previous two-set task.
 def align(peak, gamma, sigma):
     # Use square pixels before measuring the long axis. Keep the measured foot length.
     x = np.repeat(np.repeat(peak, 3, 0), 2, 1)
@@ -40,7 +47,6 @@ def align(peak, gamma, sigma):
 
 
 def templates(left, right, gamma=.25, sigma=1.5):
-    # Spatial control. Keep the four trial combinations so a missed heel need not dominate.
     fixed = [cv.copyMakeBorder(align(x, gamma, sigma), 9, 9, 9, 9, cv.BORDER_CONSTANT)
              for x in left]
     scores = np.zeros((len(left), len(right)))
@@ -52,36 +58,72 @@ def templates(left, right, gamma=.25, sigma=1.5):
             v /= np.linalg.norm(v)
             sim = [cv.matchTemplate(ref, v, cv.TM_CCORR).max() for ref in fixed]
             scores[:, j] = np.maximum(scores[:, j], sim)
-    return (1 - scores).reshape(len(left)//2, 2, len(right)//2, 2).transpose(1, 3, 0, 2)
+    return 1 - scores
 
 
-def normalize(cost):
-    return cost / np.median(cost)
+def scale(cost):
+    return cost / max(float(np.median(cost)), 1.e-10)
 
 
-def terms(cubes, left, right):
-    # Independent scales preclude comparing absolute peak pressure. Compare the time course
-    # of the fraction of peak force on the plate. Keep the clock in ms, including lift-off.
-    shape = normalize(normalize_each(cubes).min((0, 1)))
-    force = normalize(cdist(left.mean(1), right.mean(1), "sqeuclidean"))
-    return shape, force
+def geometry(steps, sigma=1.5, gamma=.25):
+    peaks = [bank.max(axis=1) for bank in steps]
+
+    def register(edge):
+        i, j = edge
+        return scale(templates(peaks[i], peaks[j], gamma=gamma, sigma=sigma))
+
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        return np.array(list(pool.map(register, PAIRS)))
 
 
-def normalize_each(cubes):
-    return cubes / np.median(cubes, axis=(2, 3), keepdims=True)
+def distances(features):
+    return np.stack([scale(cdist(features[i], features[j], "sqeuclidean"))
+                     for i, j in PAIRS])
 
 
-def assignment(cost):
-    i, j = linear_sum_assignment(cost)
-    return {f"L{a+1:02d}": f"R{b+1:02d}" for a, b in zip(i, j)}
+def loading(steps, width=.035):
+    """Relative load on the recording clock and on a cumulative-impulse clock.
+    Resolve the spatial spread of load along the heel-to-forefoot direction.
+    """
+    y, x = np.indices((44, 32))
+    positions = np.column_stack([x.ravel()*5.08, (43-y.ravel())*7.62])
+    grid = np.linspace(.015, .985, 32)
+    p = steps.reshape(len(steps), 44, -1).astype(float)
+    total = p.sum(2)
+    force = total / total.max(1, keepdims=True)
+    u = (np.cumsum(force, axis=1) - .5*force) / force.sum(1, keepdims=True)
+    # Integrate on the impulse axis. An unloaded frame contributes zero.
+    w = np.exp(-.5*((grid[None, :, None]-u[:, None, :])/width)**2)
+    w *= force[:, None, :]
+    w /= w.sum(2, keepdims=True)
+    relative = (w @ force[..., None])[:, :, 0]
+    fields = w @ (p / np.maximum(total[..., None], 1.))
+    cop = fields @ positions
+    heel = cop[:, 1:4].mean(1)
+    forefoot = cop[:, 20:25].mean(1)
+    axis = forefoot-heel
+    axis /= np.linalg.norm(axis, axis=1, keepdims=True)
+    projection = ((positions[None]-heel[:, None]) @ axis[..., None])
+    mean = fields @ projection
+    variance = fields @ (projection**2) - mean**2
+    spread = np.sqrt(np.maximum(variance[:, :, 0], 0))
+    return force, relative, spread
 
 
-def solve(folder):
-    left, loads_l = observations(folder, "L")
-    right, loads_r = observations(folder, "R")
-    shape, force = terms(templates(left, right), loads_l, loads_r)
-    return assignment(shape + .35 * force)
+def dynamics(steps):
+    force, impulse, spread = zip(*(loading(z) for z in steps))
+    # Compare heel-to-forefoot dispersion only within the same pace class.
+    return distances(force), distances(impulse), distances(spread)*SAME_PACE[:, None, None]
+
+
+def answer(group):
+    return {f"LA{row[0]+1:02d}": [f"{tag}{idx+1:02d}" for tag, idx in zip(BANKS[1:], row[1:])]
+            for row in group}
 
 
 if __name__ == "__main__":
-    print(json.dumps(solve(Path(sys.argv[1]))))
+    banks = series(Path(sys.argv[1]))
+    shape = geometry(banks)
+    time, impulse, spread = dynamics(banks)
+    matches, _ = solve(shape + .20*(time + impulse) + .15*spread)
+    print(json.dumps(answer(matches)))
