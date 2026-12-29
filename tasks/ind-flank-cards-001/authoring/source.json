@@ -1,0 +1,1646 @@
+{
+  "records": {
+    "R01": {
+      "insert": "11A",
+      "files": [
+        {
+          "name": "11A (1).jpg",
+          "sha256": "74a1c6fa0fd2c6fb3bbb9afecc451b58236f6a5d84c1543d454f2caf2d58e47a"
+        },
+        {
+          "name": "11A (3).jpg",
+          "sha256": "8da87e2d4ed669b4fc2cc91b60809234b03e0e98d88e0d34f8ccc563cc3f9e81"
+        },
+        {
+          "name": "11A (2).jpg",
+          "sha256": "78c77142bf30dfe7bc568a30b642d8146cee4e85c211edf4b16066ceeaca0e38"
+        }
+      ],
+      "max_width_001mm": 77,
+      "area_001mm2": 30,
+      "scale": 180
+    },
+    "R02": {
+      "insert": "11B",
+      "files": [
+        {
+          "name": "11B (1).jpg",
+          "sha256": "9551c7c567ea9348d54600d565dd5ec7475d36798cf4216a6b270345a67c3ada"
+        },
+        {
+          "name": "11B (3).jpg",
+          "sha256": "40d93ce2150054611d570588bb59f1e0271a3ac8d930cb45f99868821c129672"
+        },
+        {
+          "name": "11B (2).jpg",
+          "sha256": "5af0b08b07bbfeb93119e74d5cfaba1998f92a0ebf58fb58a5287a4b567cfc84"
+        }
+      ],
+      "max_width_001mm": 20,
+      "area_001mm2": 1,
+      "scale": 180
+    },
+    "R03": {
+      "insert": "11C",
+      "files": [
+        {
+          "name": "11C (1).jpg",
+          "sha256": "74b41ec7e35c0c8c9365ebc21db34013a95bdfc96b2f1f8d94cefe6acdd1203e"
+        },
+        {
+          "name": "11C (3).jpg",
+          "sha256": "afaf300420b1a0870fe4f29777b39490cca3a983f1f670c476aa873953286edb"
+        },
+        {
+          "name": "11C (2).jpg",
+          "sha256": "7a4c359b768055a48bd4566bcf8c579cb15b90f77a819847c9edd26097020075"
+        }
+      ],
+      "max_width_001mm": 153,
+      "area_001mm2": 84,
+      "scale": 180
+    },
+    "R04": {
+      "insert": "11D",
+      "files": [
+        {
+          "name": "11D (1).jpg",
+          "sha256": "cf14899baf91cb72ef5106e0733e0977e4383fa46df94cb27d3d9cf91886c510"
+        },
+        {
+          "name": "11D (3).jpg",
+          "sha256": "580b69baa621bf768357b8e32ecd94b6fbaa59b586739a863498f9dad8ed699c"
+        },
+        {
+          "name": "11D (2).jpg",
+          "sha256": "1c9feb5c6dfa60be9fff264a12bce449ef410e260d7eb28a8339eab4bd3775cc"
+        }
+      ],
+      "max_width_001mm": 141,
+      "area_001mm2": 78,
+      "scale": 180
+    },
+    "R05": {
+      "insert": "17A",
+      "files": [
+        {
+          "name": "17A (1).jpg",
+          "sha256": "40cf4013fd246666981f4679da1cab7941ecfd78c6416ca232f31be690b450c0"
+        },
+        {
+          "name": "17A (3).jpg",
+          "sha256": "ea92aad4f8979e5ab978ebf390e4b8cf419602d434a31350a6063f57b2c4cec2"
+        },
+        {
+          "name": "17A (2).jpg",
+          "sha256": "84ef8a89ff55a25062c8fb1581434b83d34fa5a8cd4e9ade162abd1494bdb4a6"
+        }
+      ],
+      "max_width_001mm": 120,
+      "area_001mm2": 101,
+      "scale": 180
+    },
+    "R06": {
+      "insert": "38A",
+      "files": [
+        {
+          "name": "38A (1).jpg",
+          "sha256": "5e4f0f61cb67a98f8b8467324ee0efbe8812b530d4a1a4dbea3b6ad4e2c8aeb3"
+        },
+        {
+          "name": "38A (3).jpg",
+          "sha256": "a9811b3d9159f14af35c5bbcf17b76a3eaf02d3745658482056534ffa3bb9c43"
+        },
+        {
+          "name": "38A (2).jpg",
+          "sha256": "33f3656c3d7417339a3318f450565521d68a35be052fb5371434dd51c02d1b4a"
+        }
+      ],
+      "max_width_001mm": 181,
+      "area_001mm2": 93,
+      "scale": 190
+    },
+    "R07": {
+      "insert": "38C",
+      "files": [
+        {
+          "name": "38C (1).jpg",
+          "sha256": "98bde95d047d86b1222c83e5decd7410d53dd6513fe65dd341a3b4fdfaeb88da"
+        },
+        {
+          "name": "38C (3).jpg",
+          "sha256": "343a8198c11c2ece6cbfbb8ae4d0836855d6369cc94bb7ee4f0d818c15f85f01"
+        },
+        {
+          "name": "38C (2).jpg",
+          "sha256": "011f4ed0ccd4b26ede06ec98d947c62c5e83c03442b8ef338fd048c9df1395fe"
+        }
+      ],
+      "max_width_001mm": 132,
+      "area_001mm2": 45,
+      "scale": 190
+    },
+    "R08": {
+      "insert": "38D",
+      "files": [
+        {
+          "name": "38D (2).jpg",
+          "sha256": "b633f80777e8b4f9bd23f07e7a41d0769fc90bfbea0378cb14fb59c0c2782eeb"
+        },
+        {
+          "name": "38D (1).jpg",
+          "sha256": "d46451b332f80f3250638d4b013ccd2f95d3a02e552111b229250709f057c160"
+        },
+        {
+          "name": "38D (3).jpg",
+          "sha256": "1119f9c3a946f1c2c809d8a12696e8404f0aa077873eea75ea914fc0649d46c6"
+        }
+      ],
+      "max_width_001mm": 48,
+      "area_001mm2": 14,
+      "scale": 190
+    },
+    "T01-X01": {
+      "insert": "32B",
+      "files": [
+        {
+          "name": "32B (2).jpg",
+          "sha256": "2abf16b19e0fba17c54baa1f6c17b0f828e45935d3586b3bd8a05482a42482ee"
+        },
+        {
+          "name": "32B (1).jpg",
+          "sha256": "7ad8b108d3c8cc78bf1e3bd5687d6fc99620cfb6b4e3a797f7d7dc7bdbf08889"
+        },
+        {
+          "name": "32B (3).jpg",
+          "sha256": "d6db972beb86f0f587659693de01bdb6ee4088d6cd841ab8697e1e0cbc4ae3d9"
+        }
+      ],
+      "max_width_001mm": 88,
+      "area_001mm2": 21,
+      "scale": 190
+    },
+    "T01-X02": {
+      "insert": "15B",
+      "files": [
+        {
+          "name": "15B (1).jpg",
+          "sha256": "385260e41f5b7dfa3b652f74b4fe8bd069b188484912b75ba735ca08299ca982"
+        },
+        {
+          "name": "15B (3).jpg",
+          "sha256": "5ba4ec5320ff0f34bdb6fd1d5015ed71a7daf1ecf98b3c42b8f815ac23566976"
+        },
+        {
+          "name": "15B (2).jpg",
+          "sha256": "492a8e236a01f3dbb69b6a8449d91912460b071d74eff0c4845de21c07720022"
+        }
+      ],
+      "max_width_001mm": 197,
+      "area_001mm2": 50,
+      "scale": 180
+    },
+    "T01-X03": {
+      "insert": "14D",
+      "files": [
+        {
+          "name": "14D (1).jpg",
+          "sha256": "2ce544aca29d084978b97dc6acf6f96b3b6e8718861afab04f0bce381cb44034"
+        },
+        {
+          "name": "14D (3).jpg",
+          "sha256": "baf7cb49a6c8db4b1986d9114946c24ccfc9c3e2b18a3e32935e2eec9e1a4d7b"
+        },
+        {
+          "name": "14D (2).jpg",
+          "sha256": "d497858e839fe88ed74e2e3ccf7a970b384f886274a5232b111d15b4541a9adc"
+        }
+      ],
+      "max_width_001mm": 114,
+      "area_001mm2": 58,
+      "scale": 180
+    },
+    "T01-X04": {
+      "insert": "35A",
+      "files": [
+        {
+          "name": "35A (1).jpg",
+          "sha256": "47aad3dd6effa3c81eb9e823a1ef64f852f53747812125b419bfd0886ef8b4ba"
+        },
+        {
+          "name": "35A (3).jpg",
+          "sha256": "6124331669ef6b9b94d8ee9a81231ab3c11551c8988a77398a79935734ac4bd8"
+        },
+        {
+          "name": "35A (2).jpg",
+          "sha256": "9a6813dc584f8ddc628ac2abfdbdde64101eeecf2143232e938e94b6ed5a33cf"
+        }
+      ],
+      "max_width_001mm": 33,
+      "area_001mm2": 6,
+      "scale": 190
+    },
+    "T01-X05": {
+      "insert": "25A",
+      "files": [
+        {
+          "name": "25A (2).jpg",
+          "sha256": "ee8c85641af2115d7d87aef395075fadc03a9755db87a8258b5160e74110e6eb"
+        },
+        {
+          "name": "25A (1).jpg",
+          "sha256": "1dc3cdb3a188e323dcd4a7536bc6205b05a8910ef2ac892e9a2aa66fc1084ef9"
+        },
+        {
+          "name": "25A (3).jpg",
+          "sha256": "e3874748502e1f49bf642f82ffc2e5616eb38c60c4bce93029350f167ba16d64"
+        }
+      ],
+      "max_width_001mm": 145,
+      "area_001mm2": 57,
+      "scale": 180
+    },
+    "T01-X06": {
+      "insert": "26A",
+      "files": [
+        {
+          "name": "26A (2).jpg",
+          "sha256": "bed0f77c013f141ed8df12a0a7386a0ab0f8af533751b37966cbe9c51529bd74"
+        },
+        {
+          "name": "26A (1).jpg",
+          "sha256": "3ebe8e082dcca0d3b2c9caf3c6ecbfcb254d13e8f6d07fbc5e90627beab337d4"
+        },
+        {
+          "name": "26A (3).jpg",
+          "sha256": "157d3bfc462ae04479c570ef4c8e06fc654d645d9a535c57b4b0e70482fced18"
+        }
+      ],
+      "max_width_001mm": 84,
+      "area_001mm2": 65,
+      "scale": 180
+    },
+    "T01-X07": {
+      "insert": "30B",
+      "files": [
+        {
+          "name": "30B (1).jpg",
+          "sha256": "7569be6fc318373d0de570eaafbe711adee67d1c05174a859725faa8ba79c807"
+        },
+        {
+          "name": "30B (3).jpg",
+          "sha256": "4476b94795f228b25feaf3e460e0eba1d42ecfd814648a38ce606272ff025351"
+        },
+        {
+          "name": "30B (2).jpg",
+          "sha256": "beefdf30f82d4e28dc08dddf1e496c051fdc6ff3244471cd287b3b9786ae2ecd"
+        }
+      ],
+      "max_width_001mm": 101,
+      "area_001mm2": 41,
+      "scale": 180
+    },
+    "T01-X08": {
+      "insert": "29C",
+      "files": [
+        {
+          "name": "29C (2).jpg",
+          "sha256": "e3e4e055cbeaee388b6c4dbb9b6e192bebda9b480aeb78065cbca453c0f051d0"
+        },
+        {
+          "name": "29C (1).jpg",
+          "sha256": "79dccdca01bb730663707d55e2467f99a62ce810da81d9e9710631b637e310e0"
+        },
+        {
+          "name": "29C (3).jpg",
+          "sha256": "5597d2ac9768fd70e7b22ddc3a8143abc97ee55a9f703d96342a9cb0758e3c79"
+        }
+      ],
+      "max_width_001mm": 54,
+      "area_001mm2": 15,
+      "scale": 190
+    },
+    "T02-X01": {
+      "insert": "19B",
+      "files": [
+        {
+          "name": "19B (1).jpg",
+          "sha256": "42acdb451eb0ff3001fc352c0dc8229915ff174c31e396ef5ad8c1974237039f"
+        },
+        {
+          "name": "19B (3).jpg",
+          "sha256": "f650644a90edbee86e8f9c8942951568349795edc1cfa80d094dc45755ef87a3"
+        },
+        {
+          "name": "19B (2).jpg",
+          "sha256": "06d2572ae67c05446d36e8dbe6727496683c32d4363e81728c47fc4c24370e43"
+        }
+      ],
+      "max_width_001mm": 164,
+      "area_001mm2": 183,
+      "scale": 180
+    },
+    "T02-X02": {
+      "insert": "37B",
+      "files": [
+        {
+          "name": "37B (3).jpg",
+          "sha256": "0f17fc26dc15c1c52d255caea757b207af39820e430cfadbe6a1c4d0813f5d5e"
+        },
+        {
+          "name": "37B (2).jpg",
+          "sha256": "d90826d9745615e6fd7dfa7ebebaa27743131bd31b8a61ffbc42b858ef441767"
+        },
+        {
+          "name": "37B (1).jpg",
+          "sha256": "117bf7c82e4454f59617583572d382acb5a03ff678eceeea138a9474f5eebe28"
+        }
+      ],
+      "max_width_001mm": 132,
+      "area_001mm2": 81,
+      "scale": 190
+    },
+    "T02-X03": {
+      "insert": "12C",
+      "files": [
+        {
+          "name": "12C (1).jpg",
+          "sha256": "0db6f222cd6db4f2b3ff8ce78eec481ec46b001e9c3a526f8e44e4dcf7d7089b"
+        },
+        {
+          "name": "12C (3).jpg",
+          "sha256": "626d3cd41fa8577d7f8a30923efd419af8fc14aefdc8dd0fcede5640514a9377"
+        },
+        {
+          "name": "12C (2).jpg",
+          "sha256": "89cb2a272e239cd1d078cc43a6df7bdf8a3a8355f6438f7545b39ea66488733b"
+        }
+      ],
+      "max_width_001mm": 152,
+      "area_001mm2": 91,
+      "scale": 180
+    },
+    "T02-X04": {
+      "insert": "30D",
+      "files": [
+        {
+          "name": "30D (1).jpg",
+          "sha256": "e3ba9e5771d48e2d7d60eb15501619126d1771f678f858f47cf6963e7da0513d"
+        },
+        {
+          "name": "30D (3).jpg",
+          "sha256": "b0a4379f99232f78d0a8b3beb67263e21d2abe0005d235abecebcbe7caf3fab8"
+        },
+        {
+          "name": "30D (2).jpg",
+          "sha256": "004a4f8be0eb7528939ba83ada5b8bf7a0ce6bce78bafef9a433cce3a78c3dad"
+        }
+      ],
+      "max_width_001mm": 124,
+      "area_001mm2": 61,
+      "scale": 180
+    },
+    "T02-X05": {
+      "insert": "16B",
+      "files": [
+        {
+          "name": "16B (1).jpg",
+          "sha256": "4cc489e7232ad86403778f13b40d6764513af14cd53ed7b0227966c69dafe0d8"
+        },
+        {
+          "name": "16B (3).jpg",
+          "sha256": "c2cd8d36ca5fd1281d8761128af4741673ee933614ca30e870166ae581312bd2"
+        },
+        {
+          "name": "16B (2).jpg",
+          "sha256": "e160446b5a51b0ad804c6f028da338673bdd48b6b6a63bb931e32670a7a1d1cc"
+        }
+      ],
+      "max_width_001mm": 116,
+      "area_001mm2": 37,
+      "scale": 180
+    },
+    "T02-X06": {
+      "insert": "25C",
+      "files": [
+        {
+          "name": "25C (1).jpg",
+          "sha256": "d6bedacb4a4eb030fe89bc8bab0f713b609964a376926136462b2eda6572f395"
+        },
+        {
+          "name": "25C (3).jpg",
+          "sha256": "11164d238a1e639a46e6327b5b038e5bbb964f9ad4334de624a31b646b1d0ced"
+        },
+        {
+          "name": "25C (2).jpg",
+          "sha256": "15bcad0d5f30bafbc882f62515258924c1ce9570190992cdf2bbc76e3c141294"
+        }
+      ],
+      "max_width_001mm": 60,
+      "area_001mm2": 10,
+      "scale": 180
+    },
+    "T02-X07": {
+      "insert": "31B",
+      "files": [
+        {
+          "name": "31B (1).jpg",
+          "sha256": "edfb889886185e2bd6d68456a23bcc4c2fa12d4a4744aa71a839a17409830155"
+        },
+        {
+          "name": "31B (3).jpg",
+          "sha256": "27fe6b7a3aa7c910efc6303af280a613e864076631edeb92fb0cc49e309a066b"
+        },
+        {
+          "name": "31B (2).jpg",
+          "sha256": "4f21652a6fe32994b8e12f8e593755f02f7ca95e69d60128556bb6ad5de8ea04"
+        }
+      ],
+      "max_width_001mm": 31,
+      "area_001mm2": 5,
+      "scale": 190
+    },
+    "T02-X08": {
+      "insert": "15C",
+      "files": [
+        {
+          "name": "15C (1).jpg",
+          "sha256": "bfd0214c77a1e56f9a118e19108aa32ad77039cfd83ec707d152721e85c59f0c"
+        },
+        {
+          "name": "15C (3).jpg",
+          "sha256": "d5d1e20a0a9a6b526c78dfef42908b9937e51e1586d161437820e56970477f3a"
+        },
+        {
+          "name": "15C (2).jpg",
+          "sha256": "3d57213a12481e1ef880bc6a121601dbf56f16f47b374a81a2ff5140ba6b50e7"
+        }
+      ],
+      "max_width_001mm": 93,
+      "area_001mm2": 36,
+      "scale": 180
+    },
+    "T03-X01": {
+      "insert": "13A",
+      "files": [
+        {
+          "name": "13A (1).jpg",
+          "sha256": "25f0169ced5433042278cba0c259c7eb7e1604abac90959febab0db9211329b1"
+        },
+        {
+          "name": "13A (3).jpg",
+          "sha256": "67d2c81b0b90b0ee48447bed21abee3d0aee3a92b81e24fa28a4ac4605c53d0b"
+        },
+        {
+          "name": "13A (2).jpg",
+          "sha256": "45c6c51e9e3f63dc718f4deb89bd91d46e99d1f84416f4cf8aae9427ad7946f9"
+        }
+      ],
+      "max_width_001mm": 57,
+      "area_001mm2": 7,
+      "scale": 180
+    },
+    "T03-X02": {
+      "insert": "33C",
+      "files": [
+        {
+          "name": "33C (1).jpg",
+          "sha256": "482db6e34089a39f925d164986374b0ba7e5e64cc55353e57a1806773beacd1c"
+        },
+        {
+          "name": "33C (3).jpg",
+          "sha256": "9ba4440db345fdd9cd61c98546779567a6171e24561e8bd289878de23e009233"
+        },
+        {
+          "name": "33C (2).jpg",
+          "sha256": "585d05456f2720fc19b922479cc2f8e04efead037fb376a26a8f74667b363e2e"
+        }
+      ],
+      "max_width_001mm": 84,
+      "area_001mm2": 21,
+      "scale": 190
+    },
+    "T03-X03": {
+      "insert": "12D",
+      "files": [
+        {
+          "name": "12D (1).jpg",
+          "sha256": "81358d4b24c2dc7e87b1cb4f8ba433b8caa89e8de5f30ee5c26e224dd29a2480"
+        },
+        {
+          "name": "12D (3).jpg",
+          "sha256": "6a0f357af26a72f36a3cce1910e9e739a2b4f5783d013072bd5e085f96b60534"
+        },
+        {
+          "name": "12D (2).jpg",
+          "sha256": "2f72e7413f07de5f23b47d67bbb45c3a035d4100425a7283fd1dece91c404d74"
+        }
+      ],
+      "max_width_001mm": 200,
+      "area_001mm2": 195,
+      "scale": 180
+    },
+    "T03-X04": {
+      "insert": "19A",
+      "files": [
+        {
+          "name": "19A (1).jpg",
+          "sha256": "a5ed6924ea396693f29e6c25411d708af0e8f4e35e35449acf1a7cfe7a193da0"
+        },
+        {
+          "name": "19A (3).jpg",
+          "sha256": "5f7e595540c90c0f0831bd10bd46d42ca9f743df0eac0ab88b6ce58973294e2e"
+        },
+        {
+          "name": "19A (2).jpg",
+          "sha256": "654e4cdc382700c4f24c8decbc6550c544b9ddeb785a4ef1f463c783a5061e90"
+        }
+      ],
+      "max_width_001mm": 179,
+      "area_001mm2": 66,
+      "scale": 180
+    },
+    "T03-X05": {
+      "insert": "37A",
+      "files": [
+        {
+          "name": "37A (1).jpg",
+          "sha256": "0fa86530f073297171506ef69671c966b266ed3271cd980d314d46b83e80e91a"
+        },
+        {
+          "name": "37A (3).jpg",
+          "sha256": "9bfbda7af8c2977f466158112ddb7e2e19c45e6a2d562b24fd5c2b7c8b5d7627"
+        },
+        {
+          "name": "37A (2).jpg",
+          "sha256": "4ec030830c99bbdef0b19b4998a3500569aaf36ecb823c8ee88b3748075378ca"
+        }
+      ],
+      "max_width_001mm": 231,
+      "area_001mm2": 156,
+      "scale": 190
+    },
+    "T03-X06": {
+      "insert": "18A",
+      "files": [
+        {
+          "name": "18A (1).jpg",
+          "sha256": "6021b4389771295db78738f298b102c2167e1c7db8e54afba8986d294d4ddea4"
+        },
+        {
+          "name": "18A (3).jpg",
+          "sha256": "4d649b3f1e781ed966bc76c629dc653d1e44d83433b8ec35ad7315462e0711e8"
+        },
+        {
+          "name": "18A (2).jpg",
+          "sha256": "5028192f59fd7d9ffa4c0bb5a108d48575a1b2ef42eec478405f845c17d6034a"
+        }
+      ],
+      "max_width_001mm": 28,
+      "area_001mm2": 3,
+      "scale": 180
+    },
+    "T03-X07": {
+      "insert": "19C",
+      "files": [
+        {
+          "name": "19C (1).jpg",
+          "sha256": "83a19d86c64998b9b1d70d5d64d7584fe97baadae1c22ae1fc246604226e6f15"
+        },
+        {
+          "name": "19C (3).jpg",
+          "sha256": "a8cf0af209d68bec3c8cffa585bc477dfbfd38a07293165f45af98e7230d0225"
+        },
+        {
+          "name": "19C (2).jpg",
+          "sha256": "04fa9b967b97af044ceddeace2240000d043167e195427cfaf667668dc0924ba"
+        }
+      ],
+      "max_width_001mm": 133,
+      "area_001mm2": 43,
+      "scale": 180
+    },
+    "T03-X08": {
+      "insert": "37D",
+      "files": [
+        {
+          "name": "37D (1).jpg",
+          "sha256": "ea754f4307498c45ec1174bb41bb27babe17762dbf01ea0907fb928c908732f6"
+        },
+        {
+          "name": "37D (3).jpg",
+          "sha256": "73990b56061d9b57bfee918607f3abf8ebbdebeb3158c4981dd930fc5e7c375e"
+        },
+        {
+          "name": "37D (2).jpg",
+          "sha256": "3b09562ef78232cb0c7ffac7fba485336b7d5d4cafd0b1e1bed417723d776ae0"
+        }
+      ],
+      "max_width_001mm": 110,
+      "area_001mm2": 39,
+      "scale": 190
+    },
+    "T04-X01": {
+      "insert": "13C",
+      "files": [
+        {
+          "name": "13C (1).jpg",
+          "sha256": "283d5494379525bc5d374008d72b3aa9510f39d583ba2aa9067120e896a362b4"
+        },
+        {
+          "name": "13C (3).jpg",
+          "sha256": "984dce6bc03f54d16df87e2890d01f14d354d35820c7f368dea74795030952e7"
+        },
+        {
+          "name": "13C (2).jpg",
+          "sha256": "cddb6d6797a5da84f3625bab7b36a67e315140eb10c05d3e541905d56d999871"
+        }
+      ],
+      "max_width_001mm": 108,
+      "area_001mm2": 21,
+      "scale": 180
+    },
+    "T04-X02": {
+      "insert": "14A",
+      "files": [
+        {
+          "name": "14A (1).jpg",
+          "sha256": "f8aa5de5a5c7b8211490f386e0ff3fd35a57de3a2cc14e02a48fd8df64aa827a"
+        },
+        {
+          "name": "14A (3).jpg",
+          "sha256": "accb4628c2ca0b4e45169255a50eeadcaf36a29065f151e220a033ef44547ccc"
+        },
+        {
+          "name": "14A (2).jpg",
+          "sha256": "b0d3740e63a545bc481dc254587147660c3272baa91d8546dafdf4b8e0e473dc"
+        }
+      ],
+      "max_width_001mm": 227,
+      "area_001mm2": 240,
+      "scale": 180
+    },
+    "T04-X03": {
+      "insert": "26B",
+      "files": [
+        {
+          "name": "26B (1).jpg",
+          "sha256": "c5e145f4d40e5bf2e258c8d1df59df70717565f4a70e8e198410b43b13b634de"
+        },
+        {
+          "name": "26B (3).jpg",
+          "sha256": "c5cd8f4588508213ef3d298f661a791d94a45f46829fd0efa5298ee3908e5ea3"
+        },
+        {
+          "name": "26B (2).jpg",
+          "sha256": "4389412ca9b0ade3c159d938da340cafba6a32c2697c0a6c4c0633d960969fa4"
+        }
+      ],
+      "max_width_001mm": 173,
+      "area_001mm2": 89,
+      "scale": 180
+    },
+    "T04-X04": {
+      "insert": "20B",
+      "files": [
+        {
+          "name": "20B (1).jpg",
+          "sha256": "876e25ad9affec2608a79919aecad9a75762296c5a936bf18418899409319e3d"
+        },
+        {
+          "name": "20B (3).jpg",
+          "sha256": "0472d301f28e99e2f767788d04bfe0e67cbd1752888d0143fb5b8454fc7d329e"
+        },
+        {
+          "name": "20B (2).jpg",
+          "sha256": "e794968003e20fa8803992ecbdb70b44b97061fe60e8e49ca4fce5a73626915e"
+        }
+      ],
+      "max_width_001mm": 73,
+      "area_001mm2": 27,
+      "scale": 180
+    },
+    "T04-X05": {
+      "insert": "14B",
+      "files": [
+        {
+          "name": "14B (1).jpg",
+          "sha256": "f2fabe672f79772c63b193cad38fedca8c6c6d37b8a6354a9e4255313c84bd54"
+        },
+        {
+          "name": "14B (3).jpg",
+          "sha256": "c96894f5d91741ba23a173805b8fa5c6e3e1ee84ec39ad27d7b804d5001eb659"
+        },
+        {
+          "name": "14B (2).jpg",
+          "sha256": "ede8811503b91480796a1811d05099e9a6921f23546e1f2fa13665a14ac3f0cf"
+        }
+      ],
+      "max_width_001mm": 205,
+      "area_001mm2": 133,
+      "scale": 180
+    },
+    "T04-X06": {
+      "insert": "18D",
+      "files": [
+        {
+          "name": "18D (1).jpg",
+          "sha256": "64fff2db209ff81c459d1fb40050f5eb1334bef8a537d0cf1e9146f1d8724636"
+        },
+        {
+          "name": "18D (3).jpg",
+          "sha256": "0fb704c120e0e7897a3886c83efb20825925798aa970b77a0999d50093e117e7"
+        },
+        {
+          "name": "18D (2).jpg",
+          "sha256": "9e7510fd7e8f92f2c1f547b69bc27df9cda3b7921ef246653f89f1a89a5ea658"
+        }
+      ],
+      "max_width_001mm": 72,
+      "area_001mm2": 10,
+      "scale": 180
+    },
+    "T04-X07": {
+      "insert": "35D",
+      "files": [
+        {
+          "name": "35D (3).jpg",
+          "sha256": "3187aac1fd63b70a4be7f61f4319d3527c3c80615708bcca62def1e7d2735193"
+        },
+        {
+          "name": "35D (2).jpg",
+          "sha256": "96c70266d141d1a85e975dd38cce12d809916acc9f929e6bed6f22001a183b29"
+        },
+        {
+          "name": "35D (1).jpg",
+          "sha256": "4afdc4968fa7e4133f6d08e8c8bd0ecc2e8974f7fc0280f923b915b30bc370da"
+        }
+      ],
+      "max_width_001mm": 101,
+      "area_001mm2": 50,
+      "scale": 190
+    },
+    "T04-X08": {
+      "insert": "29D",
+      "files": [
+        {
+          "name": "29D (1).jpg",
+          "sha256": "49351d7bbb6f877c1669b8e3bc4584b84a603a8621a51e5cdf5d046b0b5b061d"
+        },
+        {
+          "name": "29D (3).jpg",
+          "sha256": "73fb3400883ae977a0150b218a03934fe49a64117f081481372671e90582ac0c"
+        },
+        {
+          "name": "29D (2).jpg",
+          "sha256": "2b5c6d97be22b2b429673d03e7f4f6e2ceb377cf9fee656d28b2b527c1361946"
+        }
+      ],
+      "max_width_001mm": 138,
+      "area_001mm2": 46,
+      "scale": 190
+    },
+    "T05-X01": {
+      "insert": "12A",
+      "files": [
+        {
+          "name": "12A (1).jpg",
+          "sha256": "6da3c52750c06acb8e4b1e77fcb4dd16bedb01397f8ad58903b8f688605954b9"
+        },
+        {
+          "name": "12A (3).jpg",
+          "sha256": "85606aff2789cb65b28d47ea1a2dbdffb18c8e448fdf7714291b0b0dd9754b51"
+        },
+        {
+          "name": "12A (2).jpg",
+          "sha256": "3a4e2161a8a4e4b030db5dd08af7466829cbaf68f6a1075a472cd2f96edf6459"
+        }
+      ],
+      "max_width_001mm": 51,
+      "area_001mm2": 10,
+      "scale": 180
+    },
+    "T05-X02": {
+      "insert": "31C",
+      "files": [
+        {
+          "name": "31C (1).jpg",
+          "sha256": "2eba49d9e62808249569473736e8fef112e39b3737c0580228e2bc04bfbc9277"
+        },
+        {
+          "name": "31C (3).jpg",
+          "sha256": "6e519506b6938473b242d88039497879ad94c45c4d9db246b13763dd225bd807"
+        },
+        {
+          "name": "31C (2).jpg",
+          "sha256": "197f67711d549bfa33bedfaffbe857b14aa390cde799b0c9523330a7428b6678"
+        }
+      ],
+      "max_width_001mm": 113,
+      "area_001mm2": 35,
+      "scale": 190
+    },
+    "T05-X03": {
+      "insert": "14C",
+      "files": [
+        {
+          "name": "14C (1).jpg",
+          "sha256": "a233519faad29d82c7108f80e655131a0912a7fd9ccb6a1d12ddfaac027f58a4"
+        },
+        {
+          "name": "14C (3).jpg",
+          "sha256": "c54fa5f641896df57d4f8d76ccc16066ec778a6f0f5d1d84f71fda781e61ce11"
+        },
+        {
+          "name": "14C (2).jpg",
+          "sha256": "699094f1dccb4a712456d8ae55c55f28f5cdd3fa48322dcf34016e119d342f3d"
+        }
+      ],
+      "max_width_001mm": 168,
+      "area_001mm2": 79,
+      "scale": 180
+    },
+    "T05-X04": {
+      "insert": "37C",
+      "files": [
+        {
+          "name": "37C (1).jpg",
+          "sha256": "64decd7634b064f4f5b2bb9cea2e821b460e850edf25f3f37eb8ee6e1e5ba339"
+        },
+        {
+          "name": "37C (3).jpg",
+          "sha256": "16218fb3d1eec7751a408721d691de08764d05699077de83f134355ebb5bd34c"
+        },
+        {
+          "name": "37C (2).jpg",
+          "sha256": "31e50f465bbc6b59f89150b3a639558400654f91593a77285bea222e6adc451d"
+        }
+      ],
+      "max_width_001mm": 135,
+      "area_001mm2": 81,
+      "scale": 190
+    },
+    "T05-X05": {
+      "insert": "22A",
+      "files": [
+        {
+          "name": "22A (1).jpg",
+          "sha256": "a6817ab7bd42212ed839843ee5092287f011df618ee0d35366df56ca4ece9678"
+        },
+        {
+          "name": "22A (3).jpg",
+          "sha256": "5005ce673ee418e7ff70c334899514db4db9178f129547fd6eb3ca15f7c3d48a"
+        },
+        {
+          "name": "22A (2).jpg",
+          "sha256": "183d89dab5b92935438be2d7713f547277b7acfb123665d5b7a5cb1cae7b10b7"
+        }
+      ],
+      "max_width_001mm": 172,
+      "area_001mm2": 115,
+      "scale": 180
+    },
+    "T05-X06": {
+      "insert": "32A",
+      "files": [
+        {
+          "name": "32A (1).jpg",
+          "sha256": "cf7e098f58b1477561fe7e67c86298651436c03dea5509975321630e05c37fc5"
+        },
+        {
+          "name": "32A (3).jpg",
+          "sha256": "c9f8ced810fc0af80fe182321708ab64098cf9722117b26584785ded3fa63114"
+        },
+        {
+          "name": "32A (2).jpg",
+          "sha256": "860fa22df72bb0161887e79293d24ddd038b45b5e7670681a91f9509b036296d"
+        }
+      ],
+      "max_width_001mm": 200,
+      "area_001mm2": 68,
+      "scale": 190
+    },
+    "T05-X07": {
+      "insert": "18C",
+      "files": [
+        {
+          "name": "18C (1).jpg",
+          "sha256": "922f55d35b468b9866f8a4e321bf7664dd455790837b3e6b74254dc65cfbf278"
+        },
+        {
+          "name": "18C (3).jpg",
+          "sha256": "9aa891e92830922964c46f4ecab0570d2487172233b41154b4a4e3ae7f542a11"
+        },
+        {
+          "name": "18C (2).jpg",
+          "sha256": "1b67c594a13cf7286448370141dc322ab35f1690a2df5f920557ab1ae21a362c"
+        }
+      ],
+      "max_width_001mm": 138,
+      "area_001mm2": 56,
+      "scale": 180
+    },
+    "T05-X08": {
+      "insert": "32D",
+      "files": [
+        {
+          "name": "32D (1).jpg",
+          "sha256": "9bde034f3a66b887a2f9ec919b8b4bed48e04523d346b0b57ced5e34aa7029de"
+        },
+        {
+          "name": "32D (3).jpg",
+          "sha256": "9c7aaec6237d7c829a471c3f372b3c1ee3d23d5e9b582726a987caba2214efce"
+        },
+        {
+          "name": "32D (2).jpg",
+          "sha256": "2cdd41823c651192a9ff77fcfc26dd97d2e6a0ed2fcf0e8b59762614bc0124e9"
+        }
+      ],
+      "max_width_001mm": 93,
+      "area_001mm2": 21,
+      "scale": 190
+    },
+    "T06-X01": {
+      "insert": "21C",
+      "files": [
+        {
+          "name": "21C (2).jpg",
+          "sha256": "41dcd1386f6bfc7df2a1b09fe94b0e365c18eec5b1cda75a48a02294a5c54fd5"
+        },
+        {
+          "name": "21C (3).jpg",
+          "sha256": "5ec9ec55e70910c8abbf858b32941c77a536cb4c259286e5c13712a829538986"
+        },
+        {
+          "name": "21C (1).jpg",
+          "sha256": "dd1dfa15d6ed720da2a9a92d5faa89b4c37de034f9c1bdda5973ea28c1421960"
+        }
+      ],
+      "max_width_001mm": 244,
+      "area_001mm2": 81,
+      "scale": 180
+    },
+    "T06-X02": {
+      "insert": "15D",
+      "files": [
+        {
+          "name": "15D (1).jpg",
+          "sha256": "2e335cf87de6e221486336a8fd6c1f65a38665af7760953db6c8807bda08bc98"
+        },
+        {
+          "name": "15D (3).jpg",
+          "sha256": "5dc633fc702cf5c6bf9359717b21e84bec4e289006fde1a48e3d013fbbac9ba7"
+        },
+        {
+          "name": "15D (2).jpg",
+          "sha256": "0e6c176b164dd99c884371e772a90eb10ee0f57c93553d89c773c154fe7bc4e0"
+        }
+      ],
+      "max_width_001mm": 120,
+      "area_001mm2": 40,
+      "scale": 180
+    },
+    "T06-X03": {
+      "insert": "17B",
+      "files": [
+        {
+          "name": "17B (1).jpg",
+          "sha256": "00575ac5f74a8c2943629daf3e603f8b90fab92ecb3256544f8718b11417e23d"
+        },
+        {
+          "name": "17B (3).jpg",
+          "sha256": "40d8a512b1da4bc1e531e2984b0bde1c88d58f1cbc1a8070c52a992552954b0e"
+        },
+        {
+          "name": "17B (2).jpg",
+          "sha256": "d7c7c6c78ae254b288de63bb0d2557fd9d7d65d43c6f9281690eda6f2f87ca37"
+        }
+      ],
+      "max_width_001mm": 41,
+      "area_001mm2": 7,
+      "scale": 180
+    },
+    "T06-X04": {
+      "insert": "27A",
+      "files": [
+        {
+          "name": "27A (1).jpg",
+          "sha256": "785480fed61cfccd072bfb084f2f7556323b20bff24aa3094305ea9c2d958321"
+        },
+        {
+          "name": "27A (3).jpg",
+          "sha256": "401c9ba9c7c25cef8eac2ebb0586f2a5e11b80032540fc24d0aee710020d7203"
+        },
+        {
+          "name": "27A (2).jpg",
+          "sha256": "ea7f825e582835585480d62764d5d048f6af31db0a2c6a3f64403b41d2442e7e"
+        }
+      ],
+      "max_width_001mm": 94,
+      "area_001mm2": 35,
+      "scale": 180
+    },
+    "T06-X05": {
+      "insert": "18B",
+      "files": [
+        {
+          "name": "18B (1).jpg",
+          "sha256": "08aebce5bd0565f2e3b1b26882a90035e704a892047ac8c7c5e21ad508cc1234"
+        },
+        {
+          "name": "18B (3).jpg",
+          "sha256": "fc130e8d629cea0de61fc79a936712df5cd1faafa06c335a7144148163a87f4c"
+        },
+        {
+          "name": "18B (2).jpg",
+          "sha256": "fc16309c74f354dd4d5cc753da9e01caef3cee577be100963c3588ae564f9465"
+        }
+      ],
+      "max_width_001mm": 89,
+      "area_001mm2": 18,
+      "scale": 180
+    },
+    "T06-X06": {
+      "insert": "20D",
+      "files": [
+        {
+          "name": "20D (1).jpg",
+          "sha256": "50e24666ff1fbd07a6993d7fdd562bab5dd9faefea6b2743d70ac46fa29199d9"
+        },
+        {
+          "name": "20D (3).jpg",
+          "sha256": "ac0685b8c495af2333174ee8a28127d99a8a8df7849655ebe886bb22ae5a8f7b"
+        },
+        {
+          "name": "20D (2).jpg",
+          "sha256": "f3fb488e5c5126850b7198c33a287765fce62a4c619a84c1463cf1c21b27f061"
+        }
+      ],
+      "max_width_001mm": 133,
+      "area_001mm2": 84,
+      "scale": 180
+    },
+    "T06-X07": {
+      "insert": "23C",
+      "files": [
+        {
+          "name": "23C (1).jpg",
+          "sha256": "f9d3d9f5f7fd432faf4c2aabba0b93aeb4e76a674f16e07069f1f030173fbfb3"
+        },
+        {
+          "name": "23C (2).jpg",
+          "sha256": "d332051aff5dc0a1cb31447d2b16e0c440146fcb58bf48a6787c01979ac7beac"
+        },
+        {
+          "name": "23C (3).jpg",
+          "sha256": "e62f6acedf59fc88a067762d1dcfd869cdc195bd203f0ee8e3e4ceea1c6ff885"
+        }
+      ],
+      "max_width_001mm": 161,
+      "area_001mm2": 89,
+      "scale": 180
+    },
+    "T06-X08": {
+      "insert": "16A",
+      "files": [
+        {
+          "name": "16A (1).jpg",
+          "sha256": "6cacd46cf23f870a9118fd4fffad2289ece4ce898c516473ecc7150910dacd3c"
+        },
+        {
+          "name": "16A (3).jpg",
+          "sha256": "0224d25e885d84f00b65e565e3e95e2d88ca78b2b24db0d49e2932158e5e709d"
+        },
+        {
+          "name": "16A (2).jpg",
+          "sha256": "61e449072ff8e7b5eedd25444ab8b0ba6d11702cffe03e37514cfa2c401b449a"
+        }
+      ],
+      "max_width_001mm": 151,
+      "area_001mm2": 125,
+      "scale": 180
+    },
+    "T06-X09": {
+      "insert": "12B",
+      "files": [
+        {
+          "name": "12B (1).jpg",
+          "sha256": "a16b5a7aee145cdd338b8bdce486910bd099b35e70ad4f61c87ff7e4cc77bf78"
+        },
+        {
+          "name": "12B (3).jpg",
+          "sha256": "b3eee96680c277e05e4413ffabc7d6efd210961df08a3d0f6117fc528a5c84fd"
+        },
+        {
+          "name": "12B (2).jpg",
+          "sha256": "fa491d73a2ab4df9ae5be75a09cfc1a0c73b9a6e5da52b48d0cc8b1a4a342668"
+        }
+      ],
+      "max_width_001mm": 213,
+      "area_001mm2": 146,
+      "scale": 180
+    },
+    "T07-X01": {
+      "insert": "16D",
+      "files": [
+        {
+          "name": "16D (1).jpg",
+          "sha256": "4269a7d836eaf15a8c87a1877d4cc82a64a393b1628926d41040a338d60716a1"
+        },
+        {
+          "name": "16D (3).jpg",
+          "sha256": "585fa46a50d322a0b266a82499905867cf9ee8859bf1e05b4a7c5468385b7975"
+        },
+        {
+          "name": "16D (2).jpg",
+          "sha256": "32e53932f1ab0c2536267076b6cce551bf18d6eea4dae9c38d6f3db18c7f625c"
+        }
+      ],
+      "max_width_001mm": 104,
+      "area_001mm2": 30,
+      "scale": 180
+    },
+    "T07-X02": {
+      "insert": "29B",
+      "files": [
+        {
+          "name": "29B (1).jpg",
+          "sha256": "383920a095557ec030309716aeb3ee86435cd1f5a3f5e5abcb3bb7631d3b9ecc"
+        },
+        {
+          "name": "29B (3).jpg",
+          "sha256": "4ef3911160f030a9354a99843b553d391155b39b0aabc75a2f5602a092041c7e"
+        },
+        {
+          "name": "29B (2).jpg",
+          "sha256": "b0f87abe897d98d87b7a6551f1a15831f046c3f16938031e23e51feb4cb172e8"
+        }
+      ],
+      "max_width_001mm": 112,
+      "area_001mm2": 50,
+      "scale": 190
+    },
+    "T07-X03": {
+      "insert": "27B",
+      "files": [
+        {
+          "name": "27B (1).jpg",
+          "sha256": "64fc72cc8ef73d09f3226edc12d8e304778f41d10511ea9e857b5da2f1312a98"
+        },
+        {
+          "name": "27B (3).jpg",
+          "sha256": "b527b54ae5eeaed57d0c1c0b4587e557c94510f96115b5be442405182440ddcd"
+        },
+        {
+          "name": "27B (2).jpg",
+          "sha256": "b949cb4187febe2bf3781a48ae0519dbc3f9c3bd1ff66bf92489f10d772aed87"
+        }
+      ],
+      "max_width_001mm": 42,
+      "area_001mm2": 9,
+      "scale": 180
+    },
+    "T07-X04": {
+      "insert": "24B",
+      "files": [
+        {
+          "name": "24B (2).jpg",
+          "sha256": "0e320958ea87dd7009b86505f5c402deae5b7762c78ff0470d24cb23696aef2d"
+        },
+        {
+          "name": "24B (1).jpg",
+          "sha256": "7458fc184cda7b0110e811cbe4481fc546377af96a0081ca3966a4e7b7cb8aeb"
+        },
+        {
+          "name": "24B (3).jpg",
+          "sha256": "a789b62ce8c7cdd2dd3011c9c2d99b9c08f50384c9903179a5fb81ce1ff92289"
+        }
+      ],
+      "max_width_001mm": 175,
+      "area_001mm2": 147,
+      "scale": 180
+    },
+    "T07-X05": {
+      "insert": "32C",
+      "files": [
+        {
+          "name": "32C (1).jpg",
+          "sha256": "abf17e1f5de9ddca4c5e809785fcb90f0d3ee4158d4bf19e0fe740a751cffdcd"
+        },
+        {
+          "name": "32C (3).jpg",
+          "sha256": "07d7ad6f8c2d6e0233e63394f13854a396891515e493b2348581bbaad26cf997"
+        },
+        {
+          "name": "32C (2).jpg",
+          "sha256": "346b9bb8db9cbea09c9c664b968c1ca50463b2f12f64aba0b18664661b11890c"
+        }
+      ],
+      "max_width_001mm": 147,
+      "area_001mm2": 79,
+      "scale": 190
+    },
+    "T07-X06": {
+      "insert": "34B",
+      "files": [
+        {
+          "name": "34B (1).jpg",
+          "sha256": "044663e0df71c682f8a022c4fc647df15705a7880945e40419f0e173a6cfe866"
+        },
+        {
+          "name": "34B (3).jpg",
+          "sha256": "7d2e81cb849fe632fa723518ea86db8f1400b3420ed89d2ae257f2cb8807c180"
+        },
+        {
+          "name": "34B (2).jpg",
+          "sha256": "ff5dd1bab9c37d530f1c1ffb2a8e56cecef420ba591de1c90976ef983bc716f5"
+        }
+      ],
+      "max_width_001mm": 171,
+      "area_001mm2": 96,
+      "scale": 190
+    },
+    "T07-X07": {
+      "insert": "33D",
+      "files": [
+        {
+          "name": "33D (1).jpg",
+          "sha256": "c74325ea23e67f57f1dd7721a060787622816b75b02fed4b09b6a3edb2b4bf80"
+        },
+        {
+          "name": "33D (3).jpg",
+          "sha256": "82aceef97f36076169b20543b2b9bb00b600d3dcb669d41af96167ebd91bc9d7"
+        },
+        {
+          "name": "33D (2).jpg",
+          "sha256": "8f09f92dfa524794971421fabcaeae441a38aeb36f6f621a67fbd61f3d65d96d"
+        }
+      ],
+      "max_width_001mm": 68,
+      "area_001mm2": 17,
+      "scale": 190
+    },
+    "T07-X08": {
+      "insert": "16C",
+      "files": [
+        {
+          "name": "16C (1).jpg",
+          "sha256": "2c2bf787bf51797e5d6d68a1cf95e455fec0e19c1ba67dfdbc20043c998fda88"
+        },
+        {
+          "name": "16C (3).jpg",
+          "sha256": "1d91cee292f3d19b379037c1257f147c03a12a1486ca1bc8017b5f39d5d40a39"
+        },
+        {
+          "name": "16C (2).jpg",
+          "sha256": "d94f19caee9a468247ae49d4b2828b2daf308cd4e313da691a3c46109bb214ee"
+        }
+      ],
+      "max_width_001mm": 198,
+      "area_001mm2": 185,
+      "scale": 180
+    },
+    "T07-X09": {
+      "insert": "21D",
+      "files": [
+        {
+          "name": "21D (1).jpg",
+          "sha256": "87cdc00466edb6e6ec1d781cfdd28c6f21130317d4faaad7b21d8f057e658a1c"
+        },
+        {
+          "name": "21D (3).jpg",
+          "sha256": "c49a9dc68a205585b7874e973639be2941a20c9d9d0a01325311c8a315a8ed19"
+        },
+        {
+          "name": "21D (2).jpg",
+          "sha256": "b4832d70d05b2c3a07d43f6e3aa7eeb707cb08c7e01fee4800fdc1148ddeeee0"
+        }
+      ],
+      "max_width_001mm": 138,
+      "area_001mm2": 55,
+      "scale": 180
+    },
+    "T08-X01": {
+      "insert": "29A",
+      "files": [
+        {
+          "name": "29A (1).jpg",
+          "sha256": "cbf245e7705df92f1ccbed0d671873bf5657cfa8d9a7ee02ffed93e8c77e51af"
+        },
+        {
+          "name": "29A (3).jpg",
+          "sha256": "f4e8eeef7379763c46c433e9705296a4983ff76b36341c2edf0de5362a100150"
+        },
+        {
+          "name": "29A (2).jpg",
+          "sha256": "eb32e78dd3beb6267411c12a7192a6aa5d91627bd33fe065ccb1f4430db96129"
+        }
+      ],
+      "max_width_001mm": 45,
+      "area_001mm2": 9,
+      "scale": 190
+    },
+    "T08-X02": {
+      "insert": "34C",
+      "files": [
+        {
+          "name": "34C (1).jpg",
+          "sha256": "2fbc1f5cbe45541285d80774989a4afb55d89489747b9a7aa776f496a2e9434a"
+        },
+        {
+          "name": "34C (3).jpg",
+          "sha256": "50347ce0817f95940b38d364ae1885848717a8988199adcfd3f86cacf78631f4"
+        },
+        {
+          "name": "34C (2).jpg",
+          "sha256": "c75a6bf16e494bfe79e15d06e48b410dc8a89a1787d31a316f17de546dec53af"
+        }
+      ],
+      "max_width_001mm": 168,
+      "area_001mm2": 113,
+      "scale": 190
+    },
+    "T08-X03": {
+      "insert": "13B",
+      "files": [
+        {
+          "name": "13B (1).jpg",
+          "sha256": "c0d990b5bee1ece9e364afab04ebcda03886e32978db7920eeefb748c2218a00"
+        },
+        {
+          "name": "13B (3).jpg",
+          "sha256": "67455336b105e6c928dc29cb6ba1d09541ef33a3395f99cb695134f2fb484bdf"
+        },
+        {
+          "name": "13B (2).jpg",
+          "sha256": "a0ea0cee49adba5194ed715f0605251217ebc942ec46d49c67044ed435739fe5"
+        }
+      ],
+      "max_width_001mm": 111,
+      "area_001mm2": 43,
+      "scale": 180
+    },
+    "T08-X04": {
+      "insert": "17D",
+      "files": [
+        {
+          "name": "17D (1).jpg",
+          "sha256": "8fa64124338f7236b3e737fb9d6ffbcca2ab9a3ab7cbd976159382a232c98e37"
+        },
+        {
+          "name": "17D (3).jpg",
+          "sha256": "d2281175d20a62394c2e66c8c003e17128bdd524fed54ff029464cba17cff7fc"
+        },
+        {
+          "name": "17D (2).jpg",
+          "sha256": "c2ea00a7cddb1270aa8e011c593fee90f00ca7d1704a1bd5daabe407a8c701ee"
+        }
+      ],
+      "max_width_001mm": 127,
+      "area_001mm2": 64,
+      "scale": 180
+    },
+    "T08-X05": {
+      "insert": "27C",
+      "files": [
+        {
+          "name": "27C (1).jpg",
+          "sha256": "68d425a647c69e5be93b85fdfa806b39acdbcdc50f752ebb69e0acd4876a762c"
+        },
+        {
+          "name": "27C (3).jpg",
+          "sha256": "5f715a9aab985fc15364c3e60daac89d31b3ae0d77c5f318d7286d1b23ca3fb0"
+        },
+        {
+          "name": "27C (2).jpg",
+          "sha256": "32c7751a84d56408147f1c2ada95da66e301f303b5111dda46f8ae69ac342dbb"
+        }
+      ],
+      "max_width_001mm": 182,
+      "area_001mm2": 63,
+      "scale": 180
+    },
+    "T08-X06": {
+      "insert": "36A",
+      "files": [
+        {
+          "name": "36A (1).jpg",
+          "sha256": "46be2389d5b040e0ca77be6f0d15660f2870de4e751b7f8609b24014d9d96290"
+        },
+        {
+          "name": "36A (3).jpg",
+          "sha256": "b1ddbb47a1c384c5bd3b66c900fb3a1f962aadf57d3214924a7ba96cbfa78308"
+        },
+        {
+          "name": "36A (2).jpg",
+          "sha256": "1c72b0c64bffbe1c8c645f496ec9080002819f041ad9e09e37afaf7cae00f773"
+        }
+      ],
+      "max_width_001mm": 118,
+      "area_001mm2": 24,
+      "scale": 190
+    },
+    "T08-X07": {
+      "insert": "17C",
+      "files": [
+        {
+          "name": "17C (1).jpg",
+          "sha256": "a85f7855a5aecc24c87d22a16f43becbb2ffbb23bb073b39eb00d1b3d16bf784"
+        },
+        {
+          "name": "17C (3).jpg",
+          "sha256": "e5b981df436c4b5760ef0ff9afa3e8ff6669847e4025502587cdd92455162bf1"
+        },
+        {
+          "name": "17C (2).jpg",
+          "sha256": "4015321a1e936524e0f1aeb660fa359d36dccb5c3998b3c96d61eb5e8a0f6d62"
+        }
+      ],
+      "max_width_001mm": 89,
+      "area_001mm2": 27,
+      "scale": 180
+    },
+    "T08-X08": {
+      "insert": "22B",
+      "files": [
+        {
+          "name": "22B (2).jpg",
+          "sha256": "2d1467cfe2a85fbaee2c76253b26168abe0cbd03a5f3b4eb6159d264b13d34ec"
+        },
+        {
+          "name": "22B (1).jpg",
+          "sha256": "e76574b30298db0f904a6e8af6b2c71e4fdae5d9160c02941351079a9ac33dca"
+        },
+        {
+          "name": "22B (3).jpg",
+          "sha256": "3a534cd37105de82dd5369ade371b3fa614417908e2372f03c13e1a45c6cb4a6"
+        }
+      ],
+      "max_width_001mm": 203,
+      "area_001mm2": 150,
+      "scale": 180
+    },
+    "T09-X01": {
+      "insert": "25B",
+      "files": [
+        {
+          "name": "25B (1).jpg",
+          "sha256": "6ea9e722c769af80649a2f5d664eb051e63c4605eec4cdcf3d8210cb7abcf7c7"
+        },
+        {
+          "name": "25B (3).jpg",
+          "sha256": "a67bce110cbd8effacb4f6d6da170d8d2016f057bca2c20f739e4f81e5b9e589"
+        },
+        {
+          "name": "25B (2).jpg",
+          "sha256": "ec81845231f99a26b0033e23e036299d165e1ad3045f0dc84ffa682beec5844a"
+        }
+      ],
+      "max_width_001mm": 148,
+      "area_001mm2": 83,
+      "scale": 180
+    },
+    "T09-X02": {
+      "insert": "33B",
+      "files": [
+        {
+          "name": "33B (2).jpg",
+          "sha256": "8d0f5cbab8caf563ae7dfcec9b486cdc5cc89b3c273396ef38295b9bf544d25c"
+        },
+        {
+          "name": "33B (1).jpg",
+          "sha256": "503f355fdbdee5ee09872e2317a0fb055ec7e80563f33919759f98ef465365ea"
+        },
+        {
+          "name": "33B (3).jpg",
+          "sha256": "be29b6cdd60af00061aac7d246cfa20a5547db49bcde8e4b964e76c0c702a7a4"
+        }
+      ],
+      "max_width_001mm": 173,
+      "area_001mm2": 76,
+      "scale": 190
+    },
+    "T09-X03": {
+      "insert": "31D",
+      "files": [
+        {
+          "name": "31D (1).jpg",
+          "sha256": "d24c02c335fe7536fa8aaf410588a2f8636e086d02041160f68581c48af1cfd4"
+        },
+        {
+          "name": "31D (3).jpg",
+          "sha256": "e5bc6f38d197bc3ac0caef141781355dc13434cee2d746b592d262651b639921"
+        },
+        {
+          "name": "31D (2).jpg",
+          "sha256": "6b367ad32809287517f6034b7ff4e5a7ab579574cd8f50299a36188f09e201a5"
+        }
+      ],
+      "max_width_001mm": 109,
+      "area_001mm2": 29,
+      "scale": 190
+    },
+    "T09-X04": {
+      "insert": "31A",
+      "files": [
+        {
+          "name": "31A (1).jpg",
+          "sha256": "fa315d37068008445a8c453297ecbf5b3d92beb7e80804e07895d6347c4bff48"
+        },
+        {
+          "name": "31A (3).jpg",
+          "sha256": "98170816f289df9248e5e5681cb2a10e036813b3882e31775b802290a4a157d4"
+        },
+        {
+          "name": "31A (2).jpg",
+          "sha256": "289e5ab74e631aa6bbd590d1993083818d00d610afbfb7d0674c733b15a9f7d1"
+        }
+      ],
+      "max_width_001mm": 39,
+      "area_001mm2": 3,
+      "scale": 190
+    },
+    "T09-X05": {
+      "insert": "34D",
+      "files": [
+        {
+          "name": "34D (3).jpg",
+          "sha256": "10027e8fc1a0f69bf429a110dd177db205e6f50b9f02344b3e3deb328dab7c3f"
+        },
+        {
+          "name": "34D (2).jpg",
+          "sha256": "17e730bf7dd68f04c5fc76ad064795b7421c221d5733a5534c29c5a70408ae3a"
+        },
+        {
+          "name": "34D (1).jpg",
+          "sha256": "137e87c3e517465bd2b302c908e495a80dd6ba5aed94cc5c863fc90964687db6"
+        }
+      ],
+      "max_width_001mm": 111,
+      "area_001mm2": 51,
+      "scale": 190
+    },
+    "T09-X06": {
+      "insert": "35C",
+      "files": [
+        {
+          "name": "35C (1).jpg",
+          "sha256": "8ec7555ed0da1a74f14916f8d4dfa2171b9d8330855ab5e2ca08ec4fec392552"
+        },
+        {
+          "name": "35C (3).jpg",
+          "sha256": "3eaed19353e2fe6081f62fed678a63087939ef3783efcf37769c45de92eb2ea7"
+        },
+        {
+          "name": "35C (2).jpg",
+          "sha256": "55960a3cc5eda8a0896f43dcd0602ba2d76a65b3ccd1c915ab12b0ce44cab7a4"
+        }
+      ],
+      "max_width_001mm": 178,
+      "area_001mm2": 184,
+      "scale": 190
+    },
+    "T09-X07": {
+      "insert": "30A",
+      "files": [
+        {
+          "name": "30A (1).jpg",
+          "sha256": "c5885850621c3d0ef65be883c7bf757121252ebbb48708b0e3fc6db5284825f0"
+        },
+        {
+          "name": "30A (3).jpg",
+          "sha256": "d97a9a5c3550f6ba724e5cd6820b3797c75597d39567187fa2d36023771055ea"
+        },
+        {
+          "name": "30A (2).jpg",
+          "sha256": "9834cecd81650f16a92f2092eefb1603e77496f60abdeb5392117289dc3848a4"
+        }
+      ],
+      "max_width_001mm": 181,
+      "area_001mm2": 119,
+      "scale": 180
+    },
+    "T09-X08": {
+      "insert": "35B",
+      "files": [
+        {
+          "name": "35B (1).jpg",
+          "sha256": "799163587355a47913fc099de583fda35b5c53755532d86b353a95d95e4dc414"
+        },
+        {
+          "name": "35B (3).jpg",
+          "sha256": "511b03b227b704072cc46805bfa4acb6e4249fa8600965a95ad5b87342cb1fd9"
+        },
+        {
+          "name": "35B (2).jpg",
+          "sha256": "d34cc417e889a48e1effd80eed3d1c09c7e300a1623b2a1d435a525b0aafc410"
+        }
+      ],
+      "max_width_001mm": 64,
+      "area_001mm2": 21,
+      "scale": 190
+    }
+  },
+  "source_archive": "b0abb6b73e3ff89efb7220baaec6fc75830d0e163d8a81175734e777c4d4111c",
+  "measurements": "ce64ba83f91abbe05f19c6b4e027eca3dbf81ae5e8d81e291f42886af888a557"
+}
