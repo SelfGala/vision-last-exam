@@ -1,61 +1,35 @@
 {
-  "kind": "Deterministic non-image control using camera.json and the opening direction.",
-  "method": "sidecar.py",
-  "answer_file": "sidecar.json",
-  "answer_sha256": "b9d0d1e6f79bf6afa39b3530a88f16be97f24bdf10d4ee2f119e2264862565f0",
-  "reward": 0,
-  "detail": {
-    "correct": 12,
-    "total": 58,
-    "max_deg": 147.47175869839108,
-    "rmse_deg": 61.754923226903315,
-    "outside_limit": [
-      "A018",
-      "A024",
-      "A030",
-      "A036",
-      "A042",
-      "A048",
-      "A054",
-      "A060",
-      "A066",
-      "A072",
-      "A078",
-      "A084",
-      "A090",
-      "A096",
-      "A102",
-      "A108",
-      "A114",
-      "A120",
-      "A126",
-      "A132",
-      "A138",
-      "B036",
-      "B042",
-      "B048",
-      "B054",
-      "B060",
-      "B072",
-      "B078",
-      "B084",
-      "B090",
-      "B096",
-      "B102",
-      "B120",
-      "C018",
-      "C024",
-      "C030",
-      "C036",
-      "C042",
-      "C048",
-      "C054",
-      "C060",
-      "C066",
-      "C072",
-      "C078",
-      "C084",
-      "C090"
+  "prompt_only": "text.json",
+  "metadata_only": "sidecar.json",
+  "metadata_fields": {
+    "camera": [
+      "K",
+      "distortion"
+    ],
+    "each_start": [
+      "lower_pole",
+      "table_up"
     ]
+  },
+  "query_fields": [],
+  "upper_bound_for_one_direction_per_take": {
+    "A": {
+      "total": 23,
+      "zero_motion": 2,
+      "max_neighbours_within_10_deg_including_self": 5,
+      "diameter_deg": 148.24
+    },
+    "B": {
+      "total": 20,
+      "zero_motion": 8,
+      "max_neighbours_within_10_deg_including_self": 10,
+      "diameter_deg": 116.26
+    },
+    "C": {
+      "total": 15,
+      "zero_motion": 2,
+      "max_neighbours_within_10_deg_including_self": 4,
+      "diameter_deg": 140.117
+    }
   }
 }

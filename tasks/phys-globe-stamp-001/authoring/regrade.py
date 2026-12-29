@@ -1,6 +1,7 @@
 """Regrade the submitted evidence without editing any task input."""
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 import subprocess
@@ -19,7 +20,27 @@ def load(p):
     return json.loads(p.read_text(encoding="utf-8"))
 
 
+def check_bound():
+    # Targets inside one five-degree cap are pairwise at most ten degrees apart.
+    gold = load(TASK / "tests/gt.json")
+    checks = load(HERE / "nonvisual.json")["upper_bound_for_one_direction_per_take"]
+
+    def error(a, b):
+        c = sum(x*y for x, y in zip(a, b))/(math.hypot(*a)*math.hypot(*b))
+        return math.degrees(math.acos(min(1., max(-1., c))))
+
+    for take in "ABC":
+        group = [v for k, v in gold.items() if k.startswith(take)]
+        matrix = [[error(a, b) for b in group] for a in group]
+        limit = max(sum(v <= 10 for v in row) for row in matrix)
+        assert checks[take] == dict(total=len(group),
+                                    zero_motion=sum(error(a, [0, 0, 1]) <= 5. for a in group),
+                                    max_neighbours_within_10_deg_including_self=limit,
+                                    diameter_deg=round(max(map(max, matrix)), 3))
+
+
 def run():
+    check_bound()
     assets = TASK / "environment" / "assets"
     files = {"instruction.md": digest(TASK / "instruction.md")}
     files.update({p.relative_to(assets).as_posix(): digest(p)

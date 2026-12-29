@@ -1,58 +1,73 @@
-"""Show three camera-frame components over time and a photograph from each take."""
-from pathlib import Path
+"""Make a review plate from native-resolution crops and the three saved comparisons."""
 import json
+from pathlib import Path
 import sys
 
 import cv2 as cv
 import numpy as np
 
-ROOT = Path(__file__).resolve().parents[1]
-ASSETS = ROOT / "environment" / "assets"
+HERE = Path(__file__).resolve().parent
+ASSETS = HERE.parent / "environment" / "assets"
+INK, ACCENT, MUTED = (43, 37, 23), (105, 101, 0), (97, 88, 74)
 
 
-def label(image, message, x, y, size=.52, colour=(68, 62, 33), width=1):
-    cv.putText(image, message, (x, y), cv.FONT_HERSHEY_SIMPLEX, size, colour, width, cv.LINE_AA)
+def label(canvas, text, pos, size=.6, color=INK, width=1):
+    cv.putText(canvas, text, pos, cv.FONT_HERSHEY_SIMPLEX, size, color, width, cv.LINE_AA)
 
 
-def plot():
-    gold = json.loads((ROOT / "tests" / "gt.json").read_text())
-    raw = json.loads((ROOT / "authoring" / "recovered.json").read_text())
-    target = (136, 116, 8)
-    other = (54, 74, 208)
-    blocks = []
-    for take, frame in zip("ABC", [72, 90, 42]):
-        ids = sorted(k for k in gold if k.startswith(take))
-        left = cv.imread(str(ASSETS / take / f"{frame:03}.jpg"))
-        if take == "C":
-            left = cv.convertScaleAbs(left, alpha=3.)
-        left = cv.resize(left, (480, 279), interpolation=cv.INTER_AREA)
-        row = np.full((348, 1170, 3), 249, np.uint8)
-        row[47:326, 18:498] = left
-        label(row, f"{take}{frame:03}" + ("   (3x gain)" if take == "C" else ""), 19, 31, .66,
-              width=2)
-        expected, recovered = (np.array([m[k] for k in ids]) for m in (gold, raw))
-        errors = np.degrees(np.arccos(np.clip((expected*recovered).sum(axis=1), -1, 1)))
-        label(row, f"Max {max(errors):.2f} deg    RMS {np.mean(errors**2)**.5:.2f} deg",
-              822, 31, .50)
-        label(row, "Sensor", 542, 31, .53, target, 2)
-        label(row, "Image", 654, 31, .53, other, 2)
-        xs = np.linspace(570, 1125, len(ids)).round().astype(int)
-        for k, component in enumerate("xyz"):
-            centre = 89 + 86*k
-            label(row, component, 532, centre+5, .65, width=2)
-            for line in [-1, 0, 1]:
-                y = centre-line*34
-                cv.line(row, (565, y), (1130, y), (215, 215, 215), 1)
-                label(row, str(line), 1134, y+4, .38)
-            curve = np.c_[xs, np.rint(centre-34*expected[:, k]).astype(int)]
-            cv.polylines(row, [curve], False, target, 2, cv.LINE_AA)
-            for x, v in zip(xs, recovered[:, k]):
-                cv.circle(row, (x, round(centre-34*v)), 4, other, 2, cv.LINE_AA)
-        for n in range(0, len(ids), 4):
-            label(row, ids[n], xs[n]-14, 326, .4)
-        blocks.append(row)
-    return np.vstack(blocks)
+def load(name):
+    return json.loads((HERE / name).read_text())
+
+
+def photo(key):
+    x = {"A_start": 285, "A11": 285, "A17": 285, "B_start": 316, "B02": 328, "B01": 422,
+         "C_start": 332, "C03": 332, "A06": 285}[key]
+    source = cv.imread(str(ASSETS / key[0] / (key + ".jpg")))
+    if key[0] == "C":
+        source = cv.convertScaleAbs(source, alpha=3.)
+    y = 84 if key[0] == "B" else 18
+    return source[y:y+280, x-140:x+140]
+
+
+def figure():
+    replay = load("initialization.json")
+    motion = load("timing.json")["B02"]
+    blind = replay["visual_blend"]["errors_deg"]
+    chart = load("diagnostic.json")["errors_deg"]["C03"]
+    rows = [
+        ("A", "Choosing a longitude over the Pacific", ("A_start", "A11", "A17"),
+         "A11   /   solver replay", [
+             ("All angles start at zero", replay["flat_blend"]["errors_deg"]["A11"]),
+             ("Read the map first", replay["visual_blend"]["errors_deg"]["A11"])]),
+        ("B", "Separating spin from stand rotation", ("B_start", "B02", "B01"),
+         "B02   /   stand motion", [
+             ("Stand held fixed", motion["fixed_base_error_deg"]),
+             ("High, sticker and map", blind["B02"])]),
+        ("C", "Registering a dim view against a bright map", ("C_start", "C03", "A06"),
+         "C03   /   photo reconstruction", [
+             ("Fit C on its own", chart["graph"]),
+             ("Use A as the map", chart["joint"])])]
+    canvas = np.full((3*410+15, 1248, 3), (249, 250, 250), np.uint8)
+    for row, (take, title, keys, header, values) in enumerate(rows):
+        y = 410*row
+        cv.rectangle(canvas, (24, y+21), (61, y+56), ACCENT, -1)
+        label(canvas, take, (35, y+46), .68, (255, 255, 255), 2)
+        label(canvas, title, (78, y+47), .85, INK, 2)
+        for j, k in enumerate(keys):
+            left = 24 + 292*j
+            canvas[y+74:y+354, left:left+280] = photo(k)
+            label(canvas, k + ("   (3x gain)" if k[0] == "C" else ""), (left+2, y+382), .63, MUTED)
+        x = 922
+        label(canvas, header, (x, y+103), .58, INK, 2)
+        label(canvas, "Direction error", (x, y+132), .53, MUTED)
+        for j, (title, value) in enumerate(values):
+            top = y + 174 + j*103
+            label(canvas, title, (x, top), .61, MUTED)
+            label(canvas, f"{value:.2f} deg", (x, top+42), 1., ACCENT if j else INK, 2)
+        if row < 2:
+            cv.line(canvas, (24, y+404), (1220, y+404), (223, 219, 209), 1)
+    return canvas
 
 
 if __name__ == "__main__":
-    assert cv.imwrite(sys.argv[1], plot())
+    assert cv.imwrite(sys.argv[1], figure(), [cv.IMWRITE_JPEG_QUALITY, 95])
