@@ -16,18 +16,35 @@ With the outward unit vector n and its perpendicular t, retain a point p if its 
 
 The candidate grid covers 12 azimuths at 30° intervals and offsets −22, −11, 0, 11 and 22 mm. For each candidate, vary the median window between 3 × 3 and 5 × 5 and the strip half-width between 3, 4 and 5 mm. Keep a mount if its contact shifts by at most 1.5° and 2.5 mm and every rival more than 7 mm away trails by at least 1.8° across these settings. The scan alone retains 38 of 60.
 
-The largest observed shifts are 1.3622° and 2.2991 mm. Fourteen angles shift by more than half a degree. The per-mount limits of 4° and 5 mm also allow for photographic rim placement. The RMS limits of 2° and 2.5 mm constrain systematic errors.
+The largest shifts are 1.3622° and 2.2991 mm. They measure sensitivity to filtering and strip width. Photographic rim placement and gaps in the laser returns contribute additional uncertainty.
+
+## Checking the angular limit
+
+[The second reconstruction](edge_fit.py) starts from the same rim annotations. It fits each cylinder outline to intensity gradients in both views and casts vertical rays through the centres of a 0.5 mm grid. A 3 × 3 median filter acts on the upper surface before the contact calculation. The fit uses no laser measurements.
+
+| Reconstruction | Within 2° and 5 mm | Within 4° and 5 mm | Max angle | RMS angle | Max distance | RMS distance |
+|---|---:|---:|---:|---:|---:|---:|
+| Marked rims | 36/38 | 38/38 | 2.71° | 1.08° | 3.39 mm | 1.20 mm |
+| [Refitted outlines](fitted.json) | 34/38 | 38/38 | 3.03° | 1.27° | 3.78 mm | 1.57 mm |
+
+G01 illustrates the difference. The refit places first contact at (26.25, 6.75) mm in the table plane and predicts 53.65°. The unfiltered laser grid has no nonzero returns in the 3 × 3 neighbourhood of that location. The filtered scan gives 50.99° at (23.75, 5.25) mm. The 4° and 5 mm limits cover both reconstructions. The tighter RMS limits of 2° and 2.5 mm constrain systematic error across the pile.
 
 ## Controls and replay
 
-Run `python authoring/replay.py PATH_TO/ground_truth.ply` from the task root to reconstruct the contact list and check the laser labels. Run `python authoring/controls.py` to reproduce [the comparisons](diagnostic.json). The three silhouette hulls pass 11, 13 and 12 mounts. Even with the reconstructed bodies, ignoring the slots passes 18. Given the rim correspondences, all four edge radii from 0 to 1.2 mm pass. Those correspondences are the visual work that the geometric calculation depends on.
+From the task root, run these checks with NumPy, SciPy and OpenCV.
+
+- `python authoring/edge_fit.py fitted.json` reconstructs the grid and reports the predicted G01 location.
+- `python authoring/replay.py PATH_TO/ground_truth.ply` rebuilds all 38 labels and checks local laser coverage at that location.
+- `python authoring/controls.py` reproduces [the comparisons](diagnostic.json). The three two-view silhouette hulls pass 11, 13 and 12 mounts. Granting the reconstructed bodies but ignoring the slots passes 18. With explicit rim correspondences, all four tested edge radii pass.
+- `python authoring/regrade.py` checks the [input hashes](manifest.json) and scores the [saved answers](runs.json).
 
 ## Blind evaluation
 
-One independent GPT-6.3 Astra xhigh trial received the [prompt](../instruction.md) and released assets in a fresh context. Local computation and image inspection were available. Network use was excluded by instruction, with zero web searches.
+Two fresh GPT-6.3 Astra runs used the same images and instructions, local Python and image inspection. Network use was prohibited by instruction and both reported zero web searches.
 
-**38/38 contacts, maximum errors 2.55° and 3.24 mm, RMS 1.12° and 1.26 mm, reward 1.** Calibrated both views with fiducials, reconstructed eight bodies, simulated 3x3 filtered contacts and checked camera and rim perturbations.
+| Attempt | Contacts | Max angle | RMS angle | Max distance | RMS distance | Reward |
+|---|---:|---:|---:|---:|---:|---:|
+| [High](high.json) | 38/38 | 2.32° | 0.98° | 3.29 mm | 1.24 mm | 1 |
+| [xhigh](visual.json) | 38/38 | 2.55° | 1.12° | 3.24 mm | 1.26 mm | 1 |
 
-A separate prompt-only run scored 0. The [non-image control](sidecar.py) scored 0 (3/38 scored groups). [Run records](runs.json) include the answer hashes and component scores. [Input hashes](manifest.json) identify the exact trial version. The [visual answer](visual.json), [prompt-only answer](text.json) and [non-image answer](sidecar.json) can be regraded with the submitted verifier.
-
-From the task root run `python authoring/regrade.py`. This uses the task's verifier on copies of the saved answers in a temporary workspace.
+Both runs reconstructed eight cylinders and simulated first contact. [Prompt-only](text.json) and [metadata-only](sidecar.json) controls passed 2/38 and 3/38 respectively, both with reward 0.

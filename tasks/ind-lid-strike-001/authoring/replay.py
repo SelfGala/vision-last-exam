@@ -87,9 +87,16 @@ if __name__ == "__main__":
     folder = Path(__file__).resolve().parent
     source = json.loads((folder / "source.json").read_text())
     assert hashlib.sha256(args.ply.read_bytes()).hexdigest() == source["laser"]["sha256"]
-    mounts, gt, detail = plan(surface(args.ply))
+    grid = surface(args.ply)
+    mounts, gt, detail = plan(grid)
     expected = json.loads((folder.parent / "tests/gt.json").read_text())
     rig = json.loads((folder.parent / "environment/assets/rig.json").read_text())
     assert len(mounts)==38 and mounts == rig["mounts"] and gt.keys() == expected.keys()
     assert np.allclose(list(gt.values()), list(expected.values()), atol=0.001, rtol=0)
     print(f"{len(gt)} reconstructed laser contacts agree")
+    # Check coverage near the extra reconstruction reported in the README.
+    # A zero here denotes an empty measurement cell in the unfiltered grid.
+    x, y = 26.25, 6.75
+    i, j = round(2*x+119.5), round(2*y+119.5)
+    coverage = np.count_nonzero(grid[j-1:j+2, i-1:i+2])
+    print(f"Nonzero cells near ({x}, {y}) mm before filtering: {coverage}/9")

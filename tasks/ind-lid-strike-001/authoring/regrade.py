@@ -40,8 +40,10 @@ def run():
             env = dict(os.environ, VLE_WORKSPACE_DIR=raw, VLE_LOG_DIR=raw)
             subprocess.run([sys.executable, str(evaluator)], check=True, env=env)
             result = float((temp / "reward.txt").read_text().strip())
+            report = load(temp / "report.json")
             assert result == trial["reward"]
-            print(kind, load(temp / "report.json"))
+            assert report == {"reward": trial["reward"], **trial["detail"]}
+            print(kind, report)
 
 
 if __name__ == "__main__":
