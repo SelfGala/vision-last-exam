@@ -1,0 +1,78 @@
+{
+  "anchors-NCC-6deg": {
+    "complete_lists": 234,
+    "total": 363,
+    "first_errors": [
+      "M003",
+      "M010",
+      "M012",
+      "M013",
+      "M016"
+    ]
+  },
+  "true-centre-family-NCC-6deg": {
+    "complete_lists": 351,
+    "total": 363,
+    "first_errors": [
+      "M018",
+      "M044",
+      "M166",
+      "M170",
+      "M204"
+    ]
+  },
+  "also-true-polarity-NCC-6deg": {
+    "complete_lists": 363,
+    "total": 363,
+    "first_errors": []
+  },
+  "true-centre-family-NCC-1deg": {
+    "complete_lists": 355,
+    "total": 363,
+    "first_errors": [
+      "M018",
+      "M044",
+      "M166",
+      "M204",
+      "M206"
+    ]
+  },
+  "also-true-polarity-NCC-1deg": {
+    "complete_lists": 363,
+    "total": 363,
+    "first_errors": []
+  },
+  "true-centre-family-polarity-PCA-80": {
+    "complete_lists": 273,
+    "total": 363,
+    "first_errors": [
+      "M003",
+      "M005",
+      "M006",
+      "M013",
+      "M014"
+    ]
+  },
+  "true-centre-family-polarity-PCA-115": {
+    "complete_lists": 262,
+    "total": 363,
+    "first_errors": [
+      "M003",
+      "M005",
+      "M006",
+      "M013",
+      "M014"
+    ]
+  },
+  "true-centre-family-polarity-PCA-150": {
+    "complete_lists": 244,
+    "total": 363,
+    "first_errors": [
+      "M003",
+      "M005",
+      "M006",
+      "M013",
+      "M014"
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+MVTec Screws V1.0
+MVTec Software GmbH, July 2020
+https://www.mvtec.com/research-teaching/datasets/mvtec-screws
+Public course archive https://osf.io/ruca6/
+
+Markus Ulrich, Patrick Follmann and Jan-Hendrik Neudeck. A comparison of shape-based matching with deep-learning-based object detection. Technisches Messen, 2019.
+https://doi.org/10.1515/teme-2019-0076
+
+Photographs, annotations and their adaptations are licensed under Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International.
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+Adapted by SelfGala. Test images were resized and recompressed. Training crops were rotated for the parts catalog. Oriented boxes were converted into the nominal planar clearance tests defined in the prompt.

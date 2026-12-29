@@ -1,0 +1,57 @@
+{
+  "text": {
+    "model": "GPT-6.3 Astra",
+    "effort": "xhigh",
+    "attempts": 1,
+    "web_search": 0,
+    "mode": "One fresh context for eight independent prompts with output key ranges. No images or sidecar data. No network use by instruction.",
+    "answer_file": "text.json",
+    "answer_sha256": "61670d3eae62776a820615b57f1ff6ea9af6735c3a200d385a028dc044c04f61",
+    "reward": 0,
+    "detail": {
+      "correct": 226,
+      "total": 363
+    },
+    "method": "Predicted clear for every pull."
+  },
+  "visual": {
+    "model": "GPT-6.3 Astra",
+    "effort": "xhigh",
+    "attempts": 1,
+    "web_search": 0,
+    "mode": "Fresh context. Only the prompt and released assets. Local Python and image inspection available. No network use by instruction.",
+    "frozen_utc": "2026-12-29T12:35:55.604969+00:00",
+    "manifest_sha256": "855c813a09863914586d1d727477d247f504cf59dc2cd071d29762c7116766b0",
+    "answer_file": "visual.json",
+    "answer_sha256": "92bc63aef09a6ee4944efb5b28980b048d24eaef1de96294416451568091a935",
+    "reward": 1,
+    "detail": {
+      "correct": 363,
+      "total": 363
+    },
+    "method": "Estimated shape and pose for 591 parts and checked the swept clearances with two distance calculations. The predictions contain 226 clear pulls and 201 contacts across the remaining 137.",
+    "tools": [
+      "PowerShell",
+      "Python",
+      "OpenCV",
+      "NumPy",
+      "SciPy",
+      "image viewer"
+    ],
+    "item_summary": "363/363 complete lists, including 137/137 obstructed pulls",
+    "mismatched_keys": [],
+    "gt_sha256": "87fd466d094eb8c8fda23191e4f399b51ab38939ea3bbe3756fb04d6e1d0621d",
+    "evaluator_sha256": "6fa63204e98bf37dc0ad4351ca6ccf5ed33fcf5b480cb52b389213689b5ed0f2"
+  },
+  "sidecar": {
+    "kind": "Deterministic non-image control. Executed on a copy containing JSON sidecars only.",
+    "method": "sidecar.py",
+    "answer_file": "sidecar.json",
+    "answer_sha256": "d56fd9c2fa92427420bdb9362b0a20b2c24c52a7db09e882e7b27ee686e42cd8",
+    "reward": 0,
+    "detail": {
+      "correct": 139,
+      "total": 363
+    }
+  }
+}
