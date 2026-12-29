@@ -28,6 +28,32 @@
     "gt_sha256": "10c71f87ef7988356ef4058e28caa77353292c05045414d9a4c43faa52badee6",
     "evaluator_sha256": "6fa63204e98bf37dc0ad4351ca6ccf5ed33fcf5b480cb52b389213689b5ed0f2"
   },
+  "high": {
+    "effort": "high",
+    "attempts": 1,
+    "tools": [
+      "Python",
+      "NumPy",
+      "OpenCV"
+    ],
+    "frozen_utc": "2026-12-29T13:33:51.901832+00:00",
+    "graded_utc": "2026-12-29T13:48:20.094240+00:00",
+    "answer_sha256": "b9afd490e370a279690dc6e555b24df5eb42776f54e545fd0f5ed7f323b955a3",
+    "reward": 1,
+    "detail": {
+      "correct": 15,
+      "total": 15
+    },
+    "manifest_sha256": "24f1a1d3462ece4472d09f0735c79f228129679793bd546e9f904b153cc44284",
+    "evaluator_sha256": "6fa63204e98bf37dc0ad4351ca6ccf5ed33fcf5b480cb52b389213689b5ed0f2",
+    "gt_sha256": "10c71f87ef7988356ef4058e28caa77353292c05045414d9a4c43faa52badee6",
+    "model": "GPT-6.3 Astra",
+    "mode": "Fresh context with the prompt and released assets. Local tools enabled. Network restricted by the environment and prohibited by instruction.",
+    "answer_file": "high.json",
+    "method": "Reconstructed approximate intermediate frames from the seven exposures and tracked each piece through the central collision.",
+    "item_summary": "15/15 release ranks",
+    "mismatched_keys": []
+  },
   "text": {
     "model": "GPT-6.3 Astra",
     "effort": "xhigh",
