@@ -1,0 +1,56 @@
+{
+  "visual": {
+    "model": "GPT-6.3 Astra",
+    "effort": "xhigh",
+    "attempts": 1,
+    "web_search": 0,
+    "mode": "Fresh context. Only the prompt and released assets. Local Python and image inspection available. No network use by instruction.",
+    "frozen_utc": "2026-12-29T10:13:25.335671+00:00",
+    "manifest_sha256": "29bac6a32900376551be58b2116f439a720a50b489e57d4dcd9b5140dc33d95e",
+    "answer_file": "visual.json",
+    "answer_sha256": "b5fd63183f16325be8028dc9683dd60e3e753ea2142eab2861787ddd37882b38",
+    "reward": 1,
+    "detail": {
+      "correct": 29,
+      "total": 29
+    },
+    "method": "Stacked the visible strips, compared the packets to the catalog and rechecked each tally across the three arrangements. A second count by marked centers resolved overlapping spray bottles.",
+    "tools": [
+      "PowerShell",
+      "Python",
+      "OpenCV",
+      "NumPy",
+      "image viewing"
+    ],
+    "item_summary": "29/29 baskets and 841/841 SKU counts",
+    "mismatched_keys": [],
+    "gt_sha256": "b6d8c7f12ad22cc37ac09d399896c99ed237e65573dd7551fd2ace33db7f9b85",
+    "evaluator_sha256": "6fa63204e98bf37dc0ad4351ca6ccf5ed33fcf5b480cb52b389213689b5ed0f2"
+  },
+  "text": {
+    "model": "GPT-6.3 Astra",
+    "effort": "xhigh",
+    "attempts": 1,
+    "web_search": 0,
+    "mode": "One fresh context for eight independent prompts with output key ranges. No images or sidecar data. No network use by instruction.",
+    "answer_file": "text.json",
+    "answer_sha256": "efc69fd2e2b92953c761706c90979517dc59f0683cef3faf3606eedb46c55242",
+    "reward": 0,
+    "detail": {
+      "correct": 0,
+      "total": 29
+    },
+    "method": "Sampled four to nine distinct products per basket, mostly single units."
+  },
+  "sidecar": {
+    "kind": "Deterministic non-image control. Executed on a copy containing JSON sidecars only.",
+    "method": "sidecar.py",
+    "answer_file": "sidecar.json",
+    "answer_sha256": "45baba617ae4aeac2f3cb4c8a5d632d204fd79dd2bd09a9bd6a9b075603d7964",
+    "reward": 0,
+    "detail": {
+      "correct": 0,
+      "total": 29
+    }
+  }
+}

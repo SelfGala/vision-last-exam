@@ -1,0 +1,44 @@
+{
+  "SIFT@0.65": {
+    "baskets": 0,
+    "count_L1": 422,
+    "positive_SKUs_correct": 33,
+    "positive_SKUs": 268
+  },
+  "SIFT@0.75": {
+    "baskets": 0,
+    "count_L1": 404,
+    "positive_SKUs_correct": 51,
+    "positive_SKUs": 268
+  },
+  "SIFT@0.85": {
+    "baskets": 0,
+    "count_L1": 462,
+    "positive_SKUs_correct": 61,
+    "positive_SKUs": 268
+  },
+  "SIFT@0.95": {
+    "baskets": 0,
+    "count_L1": 435,
+    "positive_SKUs_correct": 75,
+    "positive_SKUs": 268
+  },
+  "HSV@8": {
+    "baskets": 0,
+    "count_L1": 471,
+    "positive_SKUs_correct": 85,
+    "positive_SKUs": 268
+  },
+  "HSV@16": {
+    "baskets": 0,
+    "count_L1": 411,
+    "positive_SKUs_correct": 100,
+    "positive_SKUs": 268
+  },
+  "HSV@32": {
+    "baskets": 0,
+    "count_L1": 403,
+    "positive_SKUs_correct": 99,
+    "positive_SKUs": 268
+  }
+}

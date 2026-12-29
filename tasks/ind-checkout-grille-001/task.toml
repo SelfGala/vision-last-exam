@@ -1,0 +1,41 @@
+schema_version = "1.4"
+
+artifacts = [
+    { source = "/workspace/answer.json", destination = "answer.json" },
+]
+
+[task]
+name = "vle/ind-checkout-grille-001"
+version = "0.1.0"
+description = "Recover complete retail inventories from three rearrangements through a slatted viewing window."
+keywords = ["vle", "checkout", "occlusion", "inventory", "counting"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D04 Industrial Engineering"
+capability = "II. Hyper-Capacity"
+modality = "multi_image"
+source_platform = "Hugging Face"
+source_id = "benjamintli/retail-product-checkout"
+source_license = "CC-BY-NC-SA-4.0"
+face_policy = "strict_zero_face"
+audio_removed = true
+image_count = 116
+image_resolution = "896x896 basket views, 888x296 catalog sheets"
+reward_rule = "Exact counts for every product in every basket."
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+build_timeout_sec = 900
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 180
+environment_mode = "shared"
+user = "root"

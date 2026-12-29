@@ -1,0 +1,10 @@
+RPC: A Large-Scale and Fine-Grained Retail Product Checkout Dataset
+Xiu-Shen Wei, Quan Cui, Lei Yang, Peng Wang, Lingqiao Liu and Jian Yang
+https://rpc-dataset.github.io/
+Parquet distribution by benjamintli
+https://huggingface.co/datasets/benjamintli/retail-product-checkout/tree/c86266a8f08920fea0341994863fe747ac783bc6
+
+The RPC project specifies Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International in section 3.1. The adapted media and annotations retain these terms.
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+Changes by SelfGala: catalog crops, rescaling, a digital grille, JPEG encoding, randomized codes, count tables and review overlays. See authoring/source.json for the original rows and boxes.
