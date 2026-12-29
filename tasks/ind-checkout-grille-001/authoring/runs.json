@@ -27,6 +27,33 @@
     "gt_sha256": "b6d8c7f12ad22cc37ac09d399896c99ed237e65573dd7551fd2ace33db7f9b85",
     "evaluator_sha256": "6fa63204e98bf37dc0ad4351ca6ccf5ed33fcf5b480cb52b389213689b5ed0f2"
   },
+  "high": {
+    "effort": "high",
+    "attempts": 1,
+    "tools": [
+      "Python",
+      "NumPy",
+      "OpenCV",
+      "image viewing"
+    ],
+    "frozen_utc": "2026-12-29T13:33:52.865792+00:00",
+    "graded_utc": "2026-12-29T13:44:36.160229+00:00",
+    "answer_sha256": "b1146c3fca56f83269679dc0b48c410eb226a0dadaa17f5a4519fa23960911f4",
+    "reward": 1,
+    "detail": {
+      "correct": 29,
+      "total": 29
+    },
+    "manifest_sha256": "29bac6a32900376551be58b2116f439a720a50b489e57d4dcd9b5140dc33d95e",
+    "evaluator_sha256": "6fa63204e98bf37dc0ad4351ca6ccf5ed33fcf5b480cb52b389213689b5ed0f2",
+    "gt_sha256": "b6d8c7f12ad22cc37ac09d399896c99ed237e65573dd7551fd2ace33db7f9b85",
+    "model": "GPT-6.3 Astra",
+    "mode": "Fresh context with the prompt and released assets. Local tools enabled. Network restricted by the environment and prohibited by instruction.",
+    "answer_file": "high.json",
+    "method": "Compared the three arrangements of each basket with the catalog and checked occluded packages visually. The counts sum to 541 units.",
+    "item_summary": "29/29 baskets and 841/841 SKU counts",
+    "mismatched_keys": []
+  },
   "text": {
     "model": "GPT-6.3 Astra",
     "effort": "xhigh",
