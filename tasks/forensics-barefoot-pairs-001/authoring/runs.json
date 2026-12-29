@@ -1,0 +1,57 @@
+{
+  "manifest_sha256": "3ff30729ae3d744dfc990cfa0167a165b7e3d4d008a5e045455e12ef8a8c4910",
+  "inputs_frozen_utc": "2026-12-29T05:29:47.767415+00:00",
+  "visual": {
+    "correct": 53,
+    "total": 55,
+    "reward": 0,
+    "answer_sha256": "17de9698f07c1addb9088666ab5ad8245243684309d1c3a12e197e90ab958e3e",
+    "model": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "web_search": 0,
+    "network": "Offline by instruction, no network use reported.",
+    "context": "Fresh context, released prompt and assets, local Python tools.",
+    "method": "Compared mirrored and registered pressure fields, stance timing, load and centre-of-pressure trajectories. A final one-to-one assignment exchanged L22 and L55."
+  },
+  "text_only": {
+    "correct": 0,
+    "total": 55,
+    "reward": 0,
+    "answer_sha256": "0878f15401a2f232c9932f144434136c0204030f9a56f0249c984be4f23fe3f7",
+    "model": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "web_search": 0,
+    "network": "Offline by instruction, no network use reported.",
+    "context": "Separate fresh context with the three prompts only.",
+    "method": "Matched numeric suffixes or distributed the guessed angular labels over a revolution."
+  },
+  "metadata_only": {
+    "correct": 5,
+    "total": 55,
+    "reward": 0,
+    "answer_sha256": "5075b44128e4f7d8c12cd374ae7a0a139468f864d3c3f23b556eda28bebee9a0",
+    "method": "File-size ranks and any nonvisual sidecars, implemented in metadata.py."
+  },
+  "history": [
+    {
+      "revision": "40f72f70159fe72de8ee13f916a61330c64d3b93",
+      "correct": 15,
+      "total": 18,
+      "reward": 0,
+      "source": "Previous submission, see that commit for the trial records."
+    },
+    {
+      "revision": "Unreleased development input",
+      "model": "gpt-6.3-astra",
+      "effort": "xhigh",
+      "web_search": 0,
+      "correct": 55,
+      "total": 55,
+      "reward": 1,
+      "manifest_sha256": "d0f6bffd2b4fb37550c1ecd76496dfc6020840182d8d1843317826204cda307e",
+      "answer_sha256": "30112fb1ebf4f339666e2a858c84d65b7ea7347072c0af44b748dd35d1b432e0",
+      "method": "Two trials per foot sampled at 4 ms intervals on individually scaled 16-bit sheets. The blind solver inferred relative gains from quantization spacing. The release integrates the raw readings over 20 ms before 8-bit display.",
+      "inputs_frozen_utc": "2026-12-29T05:17:38.377786+00:00"
+    }
+  ]
+}

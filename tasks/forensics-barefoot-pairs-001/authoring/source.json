@@ -1,146 +1,882 @@
 {
-  "L01": {
-    "path": "HealthyControls/C09/left_foot_trial_01.nii",
-    "sha256": "e01b3926f8cdd7e06fd4703acf57ab6f43c279e3f2025f63e4015aa31e8cd9f5"
+  "L01_A.png": {
+    "path": "HealthyControls/C49/left_foot_trial_01.nii",
+    "sha256": "18712db5bfdc61b7b2a3f6678d887dbe4c8f65ef322110d74df18beaef4e6bee"
   },
-  "L02": {
-    "path": "HealthyControls/C13/left_foot_trial_01.nii",
-    "sha256": "00f68bfbe8b970ec0cbe30126cd3a62d9a0f512208b007e754464f86f6a2e748"
+  "L01_B.png": {
+    "path": "HealthyControls/C49/left_foot_trial_24.nii",
+    "sha256": "bf44a887b36e310bda9adc7feb2ae8f0d315b96ad51b243e18a9dda2eb99e156"
   },
-  "L03": {
-    "path": "HealthyControls/C12/left_foot_trial_01.nii",
-    "sha256": "583e8f5d0f31c909d7c54224ca682dda511cd229f8279e0edc11f729aa0d87db"
-  },
-  "L04": {
+  "L02_A.png": {
     "path": "HealthyControls/C03/left_foot_trial_01.nii",
     "sha256": "15a5d3f77806b0c0d876e1a7c2e86da753f80627134359051138db6405659a8d"
   },
-  "L05": {
-    "path": "HealthyControls/C17/left_foot_trial_01.nii",
-    "sha256": "7d34166cb8506fcc2bacbfb39c2339904fb47155e47d711617f8898f2c35e013"
+  "L02_B.png": {
+    "path": "HealthyControls/C03/left_foot_trial_24.nii",
+    "sha256": "14a2c7b6de136784883a29ff1b863d537ec0ac6484231b0f58a635583b08edd6"
   },
-  "L06": {
-    "path": "HealthyControls/C11/left_foot_trial_01.nii",
-    "sha256": "e7f673fe1d118e235cb6988e149938db894ca9307c3fe2b917701749674b085a"
+  "L03_A.png": {
+    "path": "HealthyControls/C54/left_foot_trial_01.nii",
+    "sha256": "a96529a01b3e16e6b96f477ce737d01717a09d0cd075be0cd2ab4521a440c2dc"
   },
-  "L07": {
-    "path": "HealthyControls/C04/left_foot_trial_01.nii",
-    "sha256": "3ecc5271627fecf7707b593bc1d33032c6235de6c82e543766daa232ee24f4b5"
+  "L03_B.png": {
+    "path": "HealthyControls/C54/left_foot_trial_24.nii",
+    "sha256": "79e3b9e805e7736e30f1eb33b9a7352630102d01b35d6b64195ed33ad913d92d"
   },
-  "L08": {
+  "L04_A.png": {
+    "path": "HealthyControls/C19/left_foot_trial_01.nii",
+    "sha256": "5467cfbfd77153d63bc44d29f3706a95b9cc2f31faad49c4491884998f0a699d"
+  },
+  "L04_B.png": {
+    "path": "HealthyControls/C19/left_foot_trial_24.nii",
+    "sha256": "6016283bd98f464c1c1e15e4ed05411c5ed781c61b24a235df9b9ed46281a9b6"
+  },
+  "L05_A.png": {
+    "path": "HealthyControls/C37/left_foot_trial_01.nii",
+    "sha256": "05f75579a4cba27da198d2e371475381b30de8fd3e3118e42f6facb543f9c278"
+  },
+  "L05_B.png": {
+    "path": "HealthyControls/C37/left_foot_trial_24.nii",
+    "sha256": "5da95027d1840196ba912c64400ec1a65c66fa663423ec1b74336de193b12d71"
+  },
+  "L06_A.png": {
+    "path": "HealthyControls/C40/left_foot_trial_01.nii",
+    "sha256": "fc0aeac7397d4644fc99e0d993fa16f134d839fdb6549ce68d75bf06eee2a141"
+  },
+  "L06_B.png": {
+    "path": "HealthyControls/C40/left_foot_trial_24.nii",
+    "sha256": "794befc6f1452e087cb67f861307665afa84d1c288e3a14cd55972faacd53fc6"
+  },
+  "L07_A.png": {
+    "path": "HealthyControls/C28/left_foot_trial_01.nii",
+    "sha256": "8833f08bae2fbcd9488f1f3873a7bad6a9cf18ee07b43447c1aedb71dd1ade77"
+  },
+  "L07_B.png": {
+    "path": "HealthyControls/C28/left_foot_trial_24.nii",
+    "sha256": "532dae71e8674ef1d0ff20048788fd6c87fc0de151558dda83c527a3e944c815"
+  },
+  "L08_A.png": {
     "path": "HealthyControls/C18/left_foot_trial_01.nii",
     "sha256": "636ac14be521014626710b48de5b99234c3449a5e167439abc0691f2788c1151"
   },
-  "L09": {
-    "path": "HealthyControls/C14/left_foot_trial_01.nii",
-    "sha256": "50cf7f2534c7dd2e023af517a1b8d517146e181a4ea3c542e360d0fc2cececcb"
+  "L08_B.png": {
+    "path": "HealthyControls/C18/left_foot_trial_24.nii",
+    "sha256": "21fff7aa62a5fd9151f0aa6e1fc9afb60af218f1835cec173369ba9b51b64ec4"
   },
-  "L10": {
-    "path": "HealthyControls/C16/left_foot_trial_01.nii",
-    "sha256": "4193d4601c4449e8a787600c68409572cf944ce82b65372ced35c2536831b88b"
-  },
-  "L11": {
+  "L09_A.png": {
     "path": "HealthyControls/C01/left_foot_trial_01.nii",
     "sha256": "ec022a344b78e048ee5bdfd2b52294352102f7ef53296394f868ea97f4e29fac"
   },
-  "L12": {
-    "path": "HealthyControls/C06/left_foot_trial_01.nii",
-    "sha256": "b8d4958889698a2aca6dec449ab104d3f8cd8b2f925986db7ff703f920b1ffa0"
+  "L09_B.png": {
+    "path": "HealthyControls/C01/left_foot_trial_24.nii",
+    "sha256": "91b71f58e556fbd48901b098ff848174e0528729738a00fbbe320ff280564381"
   },
-  "L13": {
-    "path": "HealthyControls/C02/left_foot_trial_01.nii",
-    "sha256": "6dfa4d40d45610b09fbd523844c518e7b833402f508fd46d9c9fd130de6a705c"
+  "L10_A.png": {
+    "path": "HealthyControls/C16/left_foot_trial_01.nii",
+    "sha256": "4193d4601c4449e8a787600c68409572cf944ce82b65372ced35c2536831b88b"
   },
-  "L14": {
-    "path": "HealthyControls/C10/left_foot_trial_01.nii",
-    "sha256": "a3784c433ca6c3637f50de61e5270b43770f2a02405ed3faa92349ca316ffdc1"
+  "L10_B.png": {
+    "path": "HealthyControls/C16/left_foot_trial_24.nii",
+    "sha256": "2374fcb76ced51655d4364ccbd65f973b34d69014b7dd3f1fcbf6cb99ea6500f"
   },
-  "L15": {
-    "path": "HealthyControls/C08/left_foot_trial_01.nii",
-    "sha256": "e810ff469f4763948302a52e53a526adad3f1e1c691beca31366859cc2e455a9"
+  "L11_A.png": {
+    "path": "HealthyControls/C32/left_foot_trial_01.nii",
+    "sha256": "1518d3405e7dc2be92aa56daeb6f5dde4cfdc424ab977744dc7b2fb98617b92f"
   },
-  "L16": {
-    "path": "HealthyControls/C07/left_foot_trial_01.nii",
-    "sha256": "f8100304c95a808bc380bc81c2800a6a539283170b7938da54abc2989ee69e88"
+  "L11_B.png": {
+    "path": "HealthyControls/C32/left_foot_trial_24.nii",
+    "sha256": "55ae8f328b4b194888d3f3aac58dfc7d6f60b9c090c855a83efb71dbc8ad3bab"
   },
-  "L17": {
-    "path": "HealthyControls/C15/left_foot_trial_01.nii",
-    "sha256": "406f8ec65b6b54af0dd7fa42d53d013cfeff03c638da0232f39e92c029ddcc0b"
+  "L12_A.png": {
+    "path": "HealthyControls/C46/left_foot_trial_01.nii",
+    "sha256": "a7baa377c8a054f5835fc0ab8090de57bd6c645ac24419d8d3fc875f50146e26"
   },
-  "L18": {
+  "L12_B.png": {
+    "path": "HealthyControls/C46/left_foot_trial_24.nii",
+    "sha256": "1ee8c32461009336d8fafd971ad17bfcdc3db16ddc35dd890db6f96995df41b0"
+  },
+  "L13_A.png": {
+    "path": "HealthyControls/C12/left_foot_trial_01.nii",
+    "sha256": "583e8f5d0f31c909d7c54224ca682dda511cd229f8279e0edc11f729aa0d87db"
+  },
+  "L13_B.png": {
+    "path": "HealthyControls/C12/left_foot_trial_24.nii",
+    "sha256": "234c6f42ed71d6c78cfc06e45c547e794226f363360ec6513ec652b8d548bb53"
+  },
+  "L14_A.png": {
+    "path": "HealthyControls/C44/left_foot_trial_01.nii",
+    "sha256": "b6dabb614b3095e205b90f7bb12fb1da74d22f37ce2b074ed4e7b78c14835fc6"
+  },
+  "L14_B.png": {
+    "path": "HealthyControls/C44/left_foot_trial_24.nii",
+    "sha256": "2b3fa13e5b3498f7bef66fb6ec33e125f999dd9439a18fb6482e20c4cbb6b65f"
+  },
+  "L15_A.png": {
+    "path": "HealthyControls/C52/left_foot_trial_01.nii",
+    "sha256": "d9005208d3f0f81702633858b54e548f9d89dbd929402d9d54dbb9df134ee767"
+  },
+  "L15_B.png": {
+    "path": "HealthyControls/C52/left_foot_trial_24.nii",
+    "sha256": "655b489db9cb32d4f21070d12a2ce74166cf5a22166ae280e86f4a9bf57f5266"
+  },
+  "L16_A.png": {
+    "path": "HealthyControls/C11/left_foot_trial_01.nii",
+    "sha256": "e7f673fe1d118e235cb6988e149938db894ca9307c3fe2b917701749674b085a"
+  },
+  "L16_B.png": {
+    "path": "HealthyControls/C11/left_foot_trial_24.nii",
+    "sha256": "979bc1ed20b3767e1647648058fcaf3fce3623d22fbc5b984d6e323961fc345e"
+  },
+  "L17_A.png": {
+    "path": "HealthyControls/C53/left_foot_trial_01.nii",
+    "sha256": "b379025063fd407a6af352d26284618bf11a9cc0028751c38a5f4d45552e3ebf"
+  },
+  "L17_B.png": {
+    "path": "HealthyControls/C53/left_foot_trial_24.nii",
+    "sha256": "fa7509c4e675859a091ff480805e7aa8dd946053f1d16740c557be555aa87e62"
+  },
+  "L18_A.png": {
+    "path": "HealthyControls/C20/left_foot_trial_01.nii",
+    "sha256": "dc972da4a85f546be53ec23fb264620c1e9d8ca401f492670b477db3bd7227b9"
+  },
+  "L18_B.png": {
+    "path": "HealthyControls/C20/left_foot_trial_24.nii",
+    "sha256": "c56465034f3ba91b17f45e06fc2179343ccae3884943811a34cd48e67461340c"
+  },
+  "L19_A.png": {
+    "path": "HealthyControls/C55/left_foot_trial_01.nii",
+    "sha256": "d77ed1ffc5bde5162b983797a54f2da9c58d4cb2d7f2fc270570615545eb92c9"
+  },
+  "L19_B.png": {
+    "path": "HealthyControls/C55/left_foot_trial_24.nii",
+    "sha256": "0d3f43808838299e51def93845ed9eae02cb15cee1fcb2e9b1f506cf0abce856"
+  },
+  "L20_A.png": {
     "path": "HealthyControls/C05/left_foot_trial_01.nii",
     "sha256": "bc8cc525865efe97611a7049e3864b4071ad264ba1cb282cf5daf0e3130d737d"
   },
-  "R01": {
-    "path": "HealthyControls/C13/right_foot_trial_01.nii",
-    "sha256": "5289b7ad72e2d40eacc29369e2261bd6934b1a6a59698af94ccc4f3912742007"
+  "L20_B.png": {
+    "path": "HealthyControls/C05/left_foot_trial_24.nii",
+    "sha256": "677194dcbaf97be3f6011d1cf52d11ea957dd296b6ce81de64af727a69d3e229"
   },
-  "R02": {
-    "path": "HealthyControls/C06/right_foot_trial_01.nii",
-    "sha256": "5b746921970189189791c71e34b93ecabad911a971481d4808dd8c7a434cd883"
+  "L21_A.png": {
+    "path": "HealthyControls/C13/left_foot_trial_01.nii",
+    "sha256": "00f68bfbe8b970ec0cbe30126cd3a62d9a0f512208b007e754464f86f6a2e748"
   },
-  "R03": {
-    "path": "HealthyControls/C15/right_foot_trial_01.nii",
-    "sha256": "67eeed104208aa9247d52c934db0f9e450bb9ce4279aa0dcaf1c796650088de5"
+  "L21_B.png": {
+    "path": "HealthyControls/C13/left_foot_trial_24.nii",
+    "sha256": "9b8fb44eb7ba515ad15e3d16fed17e270f4754d37f60c56eb76fa44d9f494faf"
   },
-  "R04": {
+  "L22_A.png": {
+    "path": "HealthyControls/C51/left_foot_trial_01.nii",
+    "sha256": "3a445c5638ad6bedc369213589539740a4152af85ab77acdf7e1b984ef6c12d5"
+  },
+  "L22_B.png": {
+    "path": "HealthyControls/C51/left_foot_trial_24.nii",
+    "sha256": "f4bd47d04fc06ae93fb8d6bf5a2f7ced15efdec4bc8a5e5a24d64c0e8ad241ec"
+  },
+  "L23_A.png": {
+    "path": "HealthyControls/C09/left_foot_trial_01.nii",
+    "sha256": "e01b3926f8cdd7e06fd4703acf57ab6f43c279e3f2025f63e4015aa31e8cd9f5"
+  },
+  "L23_B.png": {
+    "path": "HealthyControls/C09/left_foot_trial_24.nii",
+    "sha256": "aa06e5acd74cc0dbfe0739d7959a5df5189806ce2fbdba8c2ffb12ffc59d541f"
+  },
+  "L24_A.png": {
+    "path": "HealthyControls/C43/left_foot_trial_01.nii",
+    "sha256": "7399a90cb5a3834b1234bfbea753f92b72a24580dad2c69f9b935ea4d68634ba"
+  },
+  "L24_B.png": {
+    "path": "HealthyControls/C43/left_foot_trial_24.nii",
+    "sha256": "45771324a61b23bf40fed4d4af9b1955d909a17f2b3f1c7c8d7f961c66a19bd1"
+  },
+  "L25_A.png": {
+    "path": "HealthyControls/C45/left_foot_trial_01.nii",
+    "sha256": "cc957431e524d51ab22e7122bf52642d918678a719f4e7cfa87172618ee553b0"
+  },
+  "L25_B.png": {
+    "path": "HealthyControls/C45/left_foot_trial_24.nii",
+    "sha256": "f8f54c7dccc5f6317607572178356f8b0a614acda2de92645f809d76afd932b9"
+  },
+  "L26_A.png": {
+    "path": "HealthyControls/C34/left_foot_trial_01.nii",
+    "sha256": "8f94fed7279f45607e478587745d0b71261ea36fee8cfda8ce453baf4895b0f0"
+  },
+  "L26_B.png": {
+    "path": "HealthyControls/C34/left_foot_trial_24.nii",
+    "sha256": "fb6942ad82ceba06b6bf3984d042557c5a9349113dc20efd2fa2a65f0120ce9d"
+  },
+  "L27_A.png": {
+    "path": "HealthyControls/C06/left_foot_trial_01.nii",
+    "sha256": "b8d4958889698a2aca6dec449ab104d3f8cd8b2f925986db7ff703f920b1ffa0"
+  },
+  "L27_B.png": {
+    "path": "HealthyControls/C06/left_foot_trial_24.nii",
+    "sha256": "05eff20ce0bab497f1fe372940b48c05425ef1e67c1641f39eebfa408a24b1a1"
+  },
+  "L28_A.png": {
+    "path": "HealthyControls/C25/left_foot_trial_01.nii",
+    "sha256": "12f9e0e016f7b8c8dbf0f435ca6076e6c27f6f99b915c2d9170eb983f7c86ca8"
+  },
+  "L28_B.png": {
+    "path": "HealthyControls/C25/left_foot_trial_24.nii",
+    "sha256": "3925d58ed86e3b042fd98cfabc43c6c4b0554cee62b01649e27679493a42249a"
+  },
+  "L29_A.png": {
+    "path": "HealthyControls/C27/left_foot_trial_01.nii",
+    "sha256": "f77d468ba8dd6388e5d87158343d48f338c086d36b520f5afa2a5a8cf57e4e4a"
+  },
+  "L29_B.png": {
+    "path": "HealthyControls/C27/left_foot_trial_24.nii",
+    "sha256": "767dcbf2b0ea134eeca1143b9597be705743a312164ac455bbf870765a036dc0"
+  },
+  "L30_A.png": {
+    "path": "HealthyControls/C38/left_foot_trial_01.nii",
+    "sha256": "58b6fce1e9f1b57639dcd617666934bc502fc661b4a8af93f460952509ae2565"
+  },
+  "L30_B.png": {
+    "path": "HealthyControls/C38/left_foot_trial_24.nii",
+    "sha256": "effe0d3314ac84705c5002c8f2f9ee5f5269c1877b37831c863b112b1f22afce"
+  },
+  "L31_A.png": {
+    "path": "HealthyControls/C48/left_foot_trial_01.nii",
+    "sha256": "ccf76eadde74e5d5fa94e3546f928d58dbbfcda2fa69aa38d7b90c9a5d5926f6"
+  },
+  "L31_B.png": {
+    "path": "HealthyControls/C48/left_foot_trial_24.nii",
+    "sha256": "862eea115473fb25b66ea8bcf4d7bc33ce8381846ce1a26a8ddac57b777ffe1a"
+  },
+  "L32_A.png": {
+    "path": "HealthyControls/C10/left_foot_trial_01.nii",
+    "sha256": "a3784c433ca6c3637f50de61e5270b43770f2a02405ed3faa92349ca316ffdc1"
+  },
+  "L32_B.png": {
+    "path": "HealthyControls/C10/left_foot_trial_24.nii",
+    "sha256": "4a1b8f5c5774afa71330febbdfd4939d7e62d7bb70c47d720a50c9f7946e5e43"
+  },
+  "L33_A.png": {
+    "path": "HealthyControls/C31/left_foot_trial_01.nii",
+    "sha256": "7fa25f4ce904d28522e118bce739319374a3e705585a3ad804d343ba75cf2652"
+  },
+  "L33_B.png": {
+    "path": "HealthyControls/C31/left_foot_trial_24.nii",
+    "sha256": "7761ba4794c742936920bc66821a93fb35dd19b2e0a22ec66d7fdf0b16507e84"
+  },
+  "L34_A.png": {
+    "path": "HealthyControls/C30/left_foot_trial_01.nii",
+    "sha256": "c52f17fd2b7ab2239957819f86e2bc80a32fde6fe0ba7f813a4634fac855bd25"
+  },
+  "L34_B.png": {
+    "path": "HealthyControls/C30/left_foot_trial_24.nii",
+    "sha256": "9c7009e7186ce2f2e5ce74fdb68fca247cd75597fd6acb66fa84f3f926e7461b"
+  },
+  "L35_A.png": {
+    "path": "HealthyControls/C08/left_foot_trial_01.nii",
+    "sha256": "e810ff469f4763948302a52e53a526adad3f1e1c691beca31366859cc2e455a9"
+  },
+  "L35_B.png": {
+    "path": "HealthyControls/C08/left_foot_trial_24.nii",
+    "sha256": "f1f163b0f65b6d242e2f7d4c778551bf2e630fb0f3ee14aa2da6118fc92f7cff"
+  },
+  "L36_A.png": {
+    "path": "HealthyControls/C23/left_foot_trial_01.nii",
+    "sha256": "82d73d92aaed942aa471a7d447444e0a47e0e8c6943a67a7ebac2d1a704b3bac"
+  },
+  "L36_B.png": {
+    "path": "HealthyControls/C23/left_foot_trial_24.nii",
+    "sha256": "5318d140aa6acdddf14485b2fd842c8c5a9db996659a22aa661b311119ae0351"
+  },
+  "L37_A.png": {
+    "path": "HealthyControls/C07/left_foot_trial_01.nii",
+    "sha256": "f8100304c95a808bc380bc81c2800a6a539283170b7938da54abc2989ee69e88"
+  },
+  "L37_B.png": {
+    "path": "HealthyControls/C07/left_foot_trial_24.nii",
+    "sha256": "1bc49a9b32d16f4b96e03decf5092a8e1c357aec2a656c47989c29c307593fff"
+  },
+  "L38_A.png": {
+    "path": "HealthyControls/C21/left_foot_trial_01.nii",
+    "sha256": "ee9e219206b9c3690a2fd9cd6ce24bc3897699ffc3192d223eb718e614c9bc56"
+  },
+  "L38_B.png": {
+    "path": "HealthyControls/C21/left_foot_trial_24.nii",
+    "sha256": "34e0cbeeea9449e0977999b30db2b4b2f8a0a34128a5a0fae3557daa7eef9d0d"
+  },
+  "L39_A.png": {
+    "path": "HealthyControls/C29/left_foot_trial_01.nii",
+    "sha256": "87830f77bb35c7ad4411d41514e4fdcfc83b83d519228cf82a70753089f250e2"
+  },
+  "L39_B.png": {
+    "path": "HealthyControls/C29/left_foot_trial_24.nii",
+    "sha256": "d57eb66f73a3dea82696fe5ce53f0d029cb9b47b87f1ce40b5122e497548c858"
+  },
+  "L40_A.png": {
+    "path": "HealthyControls/C33/left_foot_trial_01.nii",
+    "sha256": "b3a7057561b66f0b97c2bf1f04fe65d298577f128a95ab3eedd12bf9aaebdbf6"
+  },
+  "L40_B.png": {
+    "path": "HealthyControls/C33/left_foot_trial_24.nii",
+    "sha256": "f5743b05364ae7c15146e2e7152be381bb30d712a5d0b6787af27e7d47b3c612"
+  },
+  "L41_A.png": {
+    "path": "HealthyControls/C47/left_foot_trial_01.nii",
+    "sha256": "75925b9b046916570504021359ef1d183dc56c85cde4e47b432dbc1fbd84a809"
+  },
+  "L41_B.png": {
+    "path": "HealthyControls/C47/left_foot_trial_24.nii",
+    "sha256": "f51339ae239f22374723b8cbc26c94d985367e2896e0e34b038bcf0864212818"
+  },
+  "L42_A.png": {
+    "path": "HealthyControls/C36/left_foot_trial_01.nii",
+    "sha256": "cda68e7e70f54da87d3bc8bddf657cde94cdd75ca1b15e2b99cde099b7e4c65c"
+  },
+  "L42_B.png": {
+    "path": "HealthyControls/C36/left_foot_trial_24.nii",
+    "sha256": "69145b82e17a9fffc2dac60a57aaea98bf74f94c3aad37c2ff1fa01956a0d27b"
+  },
+  "L43_A.png": {
+    "path": "HealthyControls/C22/left_foot_trial_01.nii",
+    "sha256": "7f9636f0e35ea67d22250b1a2ccb49a436e78e6f5e40b91dfb18800af4dc692f"
+  },
+  "L43_B.png": {
+    "path": "HealthyControls/C22/left_foot_trial_24.nii",
+    "sha256": "d1b64bc91c1696b4d60ad8dbaeb2a489714929cc779d2e3455aaf978ad7c45ed"
+  },
+  "L44_A.png": {
+    "path": "HealthyControls/C50/left_foot_trial_01.nii",
+    "sha256": "1af31071c5e75f0503e33fe3c2e107647589e52fd94f5d743a1c478c56df5373"
+  },
+  "L44_B.png": {
+    "path": "HealthyControls/C50/left_foot_trial_24.nii",
+    "sha256": "227d29d124a64fd18a9afa873c1bfe70faaa07a8e55fa8219631308f57e5fef1"
+  },
+  "L45_A.png": {
+    "path": "HealthyControls/C02/left_foot_trial_01.nii",
+    "sha256": "6dfa4d40d45610b09fbd523844c518e7b833402f508fd46d9c9fd130de6a705c"
+  },
+  "L45_B.png": {
+    "path": "HealthyControls/C02/left_foot_trial_24.nii",
+    "sha256": "487375cc32b3065cc9ff8cfe2f46efbffddd672ce35f6e7d7983042834460dc8"
+  },
+  "L46_A.png": {
+    "path": "HealthyControls/C15/left_foot_trial_01.nii",
+    "sha256": "406f8ec65b6b54af0dd7fa42d53d013cfeff03c638da0232f39e92c029ddcc0b"
+  },
+  "L46_B.png": {
+    "path": "HealthyControls/C15/left_foot_trial_24.nii",
+    "sha256": "316b52134310e784371015c10827a2d9c70ab8b8dc46de09c71f34649b2e7e47"
+  },
+  "L47_A.png": {
+    "path": "HealthyControls/C35/left_foot_trial_01.nii",
+    "sha256": "b334e15c1b4b9c81b0ca10fc85d22df1ef7078b7c998334f19ae1a6ca5226562"
+  },
+  "L47_B.png": {
+    "path": "HealthyControls/C35/left_foot_trial_24.nii",
+    "sha256": "f65a46268f7daf35b78a6188ae21251013f5b9a107a0864ae82ce4f019f92ce0"
+  },
+  "L48_A.png": {
+    "path": "HealthyControls/C24/left_foot_trial_01.nii",
+    "sha256": "d982d2f4fe52ab55a668d7fab768b38c87613a31cb00401119dc36f9f8529ef9"
+  },
+  "L48_B.png": {
+    "path": "HealthyControls/C24/left_foot_trial_24.nii",
+    "sha256": "657286633105a0415cd0b59bf0a25ae7201d8875ebd6ec173dfa48513a2c6f02"
+  },
+  "L49_A.png": {
+    "path": "HealthyControls/C04/left_foot_trial_01.nii",
+    "sha256": "3ecc5271627fecf7707b593bc1d33032c6235de6c82e543766daa232ee24f4b5"
+  },
+  "L49_B.png": {
+    "path": "HealthyControls/C04/left_foot_trial_24.nii",
+    "sha256": "41ffdc1120acb09d47b4824b870ba3d1f9416505c31daec74038c511b3c57b66"
+  },
+  "L50_A.png": {
+    "path": "HealthyControls/C14/left_foot_trial_01.nii",
+    "sha256": "50cf7f2534c7dd2e023af517a1b8d517146e181a4ea3c542e360d0fc2cececcb"
+  },
+  "L50_B.png": {
+    "path": "HealthyControls/C14/left_foot_trial_24.nii",
+    "sha256": "199bfeaad40a84d57f9ed99d4437087740f796e3124a7f43527de76b9edffdbc"
+  },
+  "L51_A.png": {
+    "path": "HealthyControls/C26/left_foot_trial_01.nii",
+    "sha256": "36c4d995e2edde30ea4165aa27ee607fec23349b6c5787a5c5524dd0e2c654c4"
+  },
+  "L51_B.png": {
+    "path": "HealthyControls/C26/left_foot_trial_24.nii",
+    "sha256": "927634dbfb692931e4f3c05586a91476a4d981a3d5f8a87f1662b50d65fb5305"
+  },
+  "L52_A.png": {
+    "path": "HealthyControls/C17/left_foot_trial_01.nii",
+    "sha256": "7d34166cb8506fcc2bacbfb39c2339904fb47155e47d711617f8898f2c35e013"
+  },
+  "L52_B.png": {
+    "path": "HealthyControls/C17/left_foot_trial_24.nii",
+    "sha256": "c4f903800a2d0d5857a1df83fd4ce0da47f87e545e87e903d72886c497a56643"
+  },
+  "L53_A.png": {
+    "path": "HealthyControls/C39/left_foot_trial_01.nii",
+    "sha256": "67dd33e81f4353715fd94bcf80cb58eaf8f9eea76858c81c602ddf6a4c99cef9"
+  },
+  "L53_B.png": {
+    "path": "HealthyControls/C39/left_foot_trial_24.nii",
+    "sha256": "5d0823316224388087dbf2df70922217f280b7fa7427f3b44eb794a2facb8dbc"
+  },
+  "L54_A.png": {
+    "path": "HealthyControls/C41/left_foot_trial_01.nii",
+    "sha256": "b66a3a55b0213e2a1fa3906fbe35c9ed1ce16d22e1231a99820154edc3881c74"
+  },
+  "L54_B.png": {
+    "path": "HealthyControls/C41/left_foot_trial_24.nii",
+    "sha256": "a7970330e761292571f525a4c5105bfc5b426f370c45a0fa4dddb21e763aaf82"
+  },
+  "L55_A.png": {
+    "path": "HealthyControls/C42/left_foot_trial_01.nii",
+    "sha256": "035342deee566c466db714febd13c0af87231f63e32928c2e5c26bd1be9f09d4"
+  },
+  "L55_B.png": {
+    "path": "HealthyControls/C42/left_foot_trial_24.nii",
+    "sha256": "a09fa9dd1d41d6272d53ba64cb2e76c09329de983160c99447d1e57973b02db5"
+  },
+  "R01_A.png": {
+    "path": "HealthyControls/C42/right_foot_trial_01.nii",
+    "sha256": "da8a97da14daed0b91a60739645585ad8656dd3f5ba8785123005a6e21fbdb62"
+  },
+  "R01_B.png": {
+    "path": "HealthyControls/C42/right_foot_trial_24.nii",
+    "sha256": "ba7657d41d60d10b63fedfd6d8b4b2c1f1a871b5fda7babdb3ca8e68b2cfe7b5"
+  },
+  "R02_A.png": {
+    "path": "HealthyControls/C33/right_foot_trial_01.nii",
+    "sha256": "b1adc552dcd4d6ebbfece6a6fe1e1b313c04603100648340be86b140188d6c2a"
+  },
+  "R02_B.png": {
+    "path": "HealthyControls/C33/right_foot_trial_24.nii",
+    "sha256": "95bc0f2e41bdb5fc12356cde6cb7538ed10b16e1cc7d6a3bd779cb4668960c30"
+  },
+  "R03_A.png": {
+    "path": "HealthyControls/C20/right_foot_trial_01.nii",
+    "sha256": "0a81ce252df4c58fcc0add67ba3be6e41d48de20f69d55aeae48abe4d6cc3800"
+  },
+  "R03_B.png": {
+    "path": "HealthyControls/C20/right_foot_trial_24.nii",
+    "sha256": "47d2f8cfa9d3ed67157e795a6c5b54fd73da5a42dcf9ffaa6a4a85601d370e54"
+  },
+  "R04_A.png": {
+    "path": "HealthyControls/C36/right_foot_trial_01.nii",
+    "sha256": "d6263a12d7728c48ef94b664fa6e4819da5944729a0736c4b6e8172eb8b50a6a"
+  },
+  "R04_B.png": {
+    "path": "HealthyControls/C36/right_foot_trial_24.nii",
+    "sha256": "1c1ab8ca04d0db634bf837db6ec298120ab6d54b21ed36d1df03eec702be57d8"
+  },
+  "R05_A.png": {
+    "path": "HealthyControls/C28/right_foot_trial_01.nii",
+    "sha256": "b97aa26a1b9a8a9afe896d07e1201ceb6b2190e9ca03739bf8efaa959c394807"
+  },
+  "R05_B.png": {
+    "path": "HealthyControls/C28/right_foot_trial_24.nii",
+    "sha256": "bcd785e09d11167d3088aeaaadb4e31d3e2089420e324e5f72582fec8340c720"
+  },
+  "R06_A.png": {
+    "path": "HealthyControls/C31/right_foot_trial_01.nii",
+    "sha256": "71a50f120d6647bf8533de3022018db232d1803b75a0736dfec1d19e929529b5"
+  },
+  "R06_B.png": {
+    "path": "HealthyControls/C31/right_foot_trial_24.nii",
+    "sha256": "2c264e2876f6fb8b1791cee65df88def5b3721cdc21cc6bbb3d2487b83113666"
+  },
+  "R07_A.png": {
     "path": "HealthyControls/C12/right_foot_trial_01.nii",
     "sha256": "a8224dd873f3df90f7eb4afac87f219006aa84a91d3a5a20ff43e627cf1a8c19"
   },
-  "R05": {
-    "path": "HealthyControls/C09/right_foot_trial_01.nii",
-    "sha256": "e5e6beb836b3f895c5a66e20ae4310686cee7fb2f4119d565cda038dd0897674"
+  "R07_B.png": {
+    "path": "HealthyControls/C12/right_foot_trial_24.nii",
+    "sha256": "1c2380d601565e967263586be00e47c45f7735871ff23f00fc70d8febbaa4390"
   },
-  "R06": {
-    "path": "HealthyControls/C01/right_foot_trial_01.nii",
-    "sha256": "d4d47db15c887089235351d82bb1a2c00a33380081f90c21bd8c422fe7cafa39"
-  },
-  "R07": {
-    "path": "HealthyControls/C14/right_foot_trial_01.nii",
-    "sha256": "eef75f65021ff42a27339f99565dccbc68dd4c0eb829a5403383c9e09fe0202e"
-  },
-  "R08": {
-    "path": "HealthyControls/C11/right_foot_trial_01.nii",
-    "sha256": "8adb7ba4f8f5a897fb8e9db7a82824ee7561872d85507174665463556e495a12"
-  },
-  "R09": {
-    "path": "HealthyControls/C10/right_foot_trial_01.nii",
-    "sha256": "69d9f0b5700effe0759fc41d68ffb3ca5ed71ebea2ec8dcf1b30370f38e8772a"
-  },
-  "R10": {
-    "path": "HealthyControls/C05/right_foot_trial_01.nii",
-    "sha256": "f3b03dfba7d81c9e67324e6da98ed67499287fe90e18113d92f147b22fa902ef"
-  },
-  "R11": {
-    "path": "HealthyControls/C04/right_foot_trial_01.nii",
-    "sha256": "21d591b20d61d583fed43b7f6af0920e935f4fdc816477022f84a4e994aa890e"
-  },
-  "R12": {
+  "R08_A.png": {
     "path": "HealthyControls/C16/right_foot_trial_01.nii",
     "sha256": "7f2b5c7dab2c65fb79edb8143f3a993782a7f5618e98e848952b4ad75185ac10"
   },
-  "R13": {
-    "path": "HealthyControls/C03/right_foot_trial_01.nii",
-    "sha256": "785b0fbd83d9b0f4cd92d7307dba3ada73e97f50023521a0562bb605a21698bf"
+  "R08_B.png": {
+    "path": "HealthyControls/C16/right_foot_trial_24.nii",
+    "sha256": "5cfc710684b58acbdb295628dfc078ee38827fb25adcad829b45b65ad820a2ad"
   },
-  "R14": {
-    "path": "HealthyControls/C08/right_foot_trial_01.nii",
-    "sha256": "454b1b16839676aa7e30a55444153b57174036a4dd45cbcbc1520bf38b6b11ea"
+  "R09_A.png": {
+    "path": "HealthyControls/C49/right_foot_trial_01.nii",
+    "sha256": "27b6a142cc3897011076db9c2b37400c0a5ba185d2278f497a3441b30402967e"
   },
-  "R15": {
-    "path": "HealthyControls/C18/right_foot_trial_01.nii",
-    "sha256": "68936871e0e69f68b2020dc6f348edd7ef55c503c7af93c7373a789028819907"
+  "R09_B.png": {
+    "path": "HealthyControls/C49/right_foot_trial_24.nii",
+    "sha256": "7a141a8be310fac4fb887c4de091b7733995ec84bcae5746ddd51ae3b7bc37a9"
   },
-  "R16": {
-    "path": "HealthyControls/C02/right_foot_trial_01.nii",
-    "sha256": "f5bcc1ee94a2b57d190eeb15b37a34065003088101565e758b5558cd486f8da6"
+  "R10_A.png": {
+    "path": "HealthyControls/C21/right_foot_trial_01.nii",
+    "sha256": "797ea59953b08d8bd63ce6f06447facb964d73b3ca15c9da07f406aa8fd3b501"
   },
-  "R17": {
+  "R10_B.png": {
+    "path": "HealthyControls/C21/right_foot_trial_24.nii",
+    "sha256": "bd847250402276e1b21d85049e8aa81fb6b9810f8f114207033d87eacdc17e4d"
+  },
+  "R11_A.png": {
+    "path": "HealthyControls/C43/right_foot_trial_01.nii",
+    "sha256": "b20f37ad7f1e8ca192e7e6ad0239d456dfe0d9b61fc501632a29b5203591a688"
+  },
+  "R11_B.png": {
+    "path": "HealthyControls/C43/right_foot_trial_24.nii",
+    "sha256": "55ad9e211e9426f6218c5d6ec1028ed15a5fa018cb663351eea1a87ae240710d"
+  },
+  "R12_A.png": {
+    "path": "HealthyControls/C13/right_foot_trial_01.nii",
+    "sha256": "5289b7ad72e2d40eacc29369e2261bd6934b1a6a59698af94ccc4f3912742007"
+  },
+  "R12_B.png": {
+    "path": "HealthyControls/C13/right_foot_trial_24.nii",
+    "sha256": "4a704cd91a088d317fd252fd5e9d5e86cf7b1d5a501ad0353f08853ffb8a9960"
+  },
+  "R13_A.png": {
+    "path": "HealthyControls/C15/right_foot_trial_01.nii",
+    "sha256": "67eeed104208aa9247d52c934db0f9e450bb9ce4279aa0dcaf1c796650088de5"
+  },
+  "R13_B.png": {
+    "path": "HealthyControls/C15/right_foot_trial_24.nii",
+    "sha256": "9aece071e3ace004931923a03a2f179116eee931f17452f3d8f3767f892e9c02"
+  },
+  "R14_A.png": {
+    "path": "HealthyControls/C51/right_foot_trial_01.nii",
+    "sha256": "c79902875f895de7a10f383f452619544607665f7353f20fae1855ef125cd921"
+  },
+  "R14_B.png": {
+    "path": "HealthyControls/C51/right_foot_trial_24.nii",
+    "sha256": "514c65749b7d2cf9280128e5f1497a2c8486f4e20a3d22fa6b8657fceacc11a9"
+  },
+  "R15_A.png": {
     "path": "HealthyControls/C07/right_foot_trial_01.nii",
     "sha256": "9a15ed2e55636c82f2f7864d95115be16f701f479893274f1195fb8f26237062"
   },
-  "R18": {
+  "R15_B.png": {
+    "path": "HealthyControls/C07/right_foot_trial_24.nii",
+    "sha256": "7494e87572e7268ef8414491c607ba4d73416114b614ccd5959d1d93d99749c0"
+  },
+  "R16_A.png": {
+    "path": "HealthyControls/C04/right_foot_trial_01.nii",
+    "sha256": "21d591b20d61d583fed43b7f6af0920e935f4fdc816477022f84a4e994aa890e"
+  },
+  "R16_B.png": {
+    "path": "HealthyControls/C04/right_foot_trial_24.nii",
+    "sha256": "e1886344acc1eb8af14ccb5e781f269644cd632928da5ec87963424bc6f20dd3"
+  },
+  "R17_A.png": {
+    "path": "HealthyControls/C29/right_foot_trial_01.nii",
+    "sha256": "1dc1a3503531cc5dc2461ae74ac8b1c13fc21ffb59810890eb5394ae0b66d6ff"
+  },
+  "R17_B.png": {
+    "path": "HealthyControls/C29/right_foot_trial_24.nii",
+    "sha256": "8742a5bb90e3d5e579f3572f733d5ce221a4c96ae54db51e1eaadb73caae9a29"
+  },
+  "R18_A.png": {
+    "path": "HealthyControls/C32/right_foot_trial_01.nii",
+    "sha256": "ca374dcf755e93228d17a7ccb383882a939ebb6847d0bef7c88f3de006120c86"
+  },
+  "R18_B.png": {
+    "path": "HealthyControls/C32/right_foot_trial_24.nii",
+    "sha256": "3a7cb1800aede05ade24e596529a4d45a40ac7390ead0cc091e926de6ad4163a"
+  },
+  "R19_A.png": {
+    "path": "HealthyControls/C35/right_foot_trial_01.nii",
+    "sha256": "8a9c3a031da48463778d86e4ffeebf00dc35a1b6f5ef1d5138b0c179ddc01558"
+  },
+  "R19_B.png": {
+    "path": "HealthyControls/C35/right_foot_trial_24.nii",
+    "sha256": "6c5fb2e2cfb04ee60284ef7c2b45d2076a04f9c87e6cdaf2baf0fea9298c5641"
+  },
+  "R20_A.png": {
+    "path": "HealthyControls/C26/right_foot_trial_01.nii",
+    "sha256": "9f62d68783f7677428995c9631aebbe150253cd15f3e1d4768510e5d00f7b258"
+  },
+  "R20_B.png": {
+    "path": "HealthyControls/C26/right_foot_trial_24.nii",
+    "sha256": "1b697a24b62525eb748914fda6d9372ce24c6469f32ef4d0b9bf18f2fb9ec43b"
+  },
+  "R21_A.png": {
+    "path": "HealthyControls/C53/right_foot_trial_01.nii",
+    "sha256": "ca16fd8bdaee9f99e2d028e372efd8096085226f78f444578ae05cca5282807d"
+  },
+  "R21_B.png": {
+    "path": "HealthyControls/C53/right_foot_trial_24.nii",
+    "sha256": "51c940e271aa54b14d9aba05d244e359cf7f85883de64b8c3faa4f95b6ed77c9"
+  },
+  "R22_A.png": {
+    "path": "HealthyControls/C44/right_foot_trial_01.nii",
+    "sha256": "146de83c02bd088cfe87510e85f658e1a7a359cc4425af8ddf8858ee1f23b678"
+  },
+  "R22_B.png": {
+    "path": "HealthyControls/C44/right_foot_trial_24.nii",
+    "sha256": "3f256e2eb8c74f19cdcf5e3bf862204ff3c1869eecee0fca4c72ce5278d38853"
+  },
+  "R23_A.png": {
+    "path": "HealthyControls/C50/right_foot_trial_01.nii",
+    "sha256": "b44bea6431012f5131c80fbf1bf21ebac47ce6f02997ad76272b95ef04834ed4"
+  },
+  "R23_B.png": {
+    "path": "HealthyControls/C50/right_foot_trial_24.nii",
+    "sha256": "3aebcb697c2edc8a4e72535bae393f6ad72af237d89c9d61b10f8d84faefb46a"
+  },
+  "R24_A.png": {
+    "path": "HealthyControls/C46/right_foot_trial_01.nii",
+    "sha256": "04f385d3634f74ef8a1cb68b42cdb846b8cd196635323700eab6d81c7982c5f1"
+  },
+  "R24_B.png": {
+    "path": "HealthyControls/C46/right_foot_trial_24.nii",
+    "sha256": "82d7a57c2faad101a6a4bd48c0d58d5237e858a2dc10aa384a66a1b75dfaaec4"
+  },
+  "R25_A.png": {
+    "path": "HealthyControls/C10/right_foot_trial_01.nii",
+    "sha256": "69d9f0b5700effe0759fc41d68ffb3ca5ed71ebea2ec8dcf1b30370f38e8772a"
+  },
+  "R25_B.png": {
+    "path": "HealthyControls/C10/right_foot_trial_24.nii",
+    "sha256": "48f9b3ddc00e04fe663bbdaa9e29e74dde7b49a6ace981897d1be1585b717a20"
+  },
+  "R26_A.png": {
+    "path": "HealthyControls/C41/right_foot_trial_01.nii",
+    "sha256": "8f13ba74fb4b0ec5e048e9eda8a436eb56747e3396bbf8ff379f0e034547bd46"
+  },
+  "R26_B.png": {
+    "path": "HealthyControls/C41/right_foot_trial_24.nii",
+    "sha256": "dfd05d5c6c43ec8776147614fbd98b1f082586a9449beca08c3a17fec7111bc1"
+  },
+  "R27_A.png": {
+    "path": "HealthyControls/C27/right_foot_trial_01.nii",
+    "sha256": "aa864539ede09c1fbdf3d3e631e8ae2c12bc4a06bbe50dc57143bcbbf3d0ced8"
+  },
+  "R27_B.png": {
+    "path": "HealthyControls/C27/right_foot_trial_24.nii",
+    "sha256": "b941045cd639f77d4f17e3719e479883d43d008b59caa66db26fbdbfab3b3433"
+  },
+  "R28_A.png": {
+    "path": "HealthyControls/C01/right_foot_trial_01.nii",
+    "sha256": "d4d47db15c887089235351d82bb1a2c00a33380081f90c21bd8c422fe7cafa39"
+  },
+  "R28_B.png": {
+    "path": "HealthyControls/C01/right_foot_trial_24.nii",
+    "sha256": "6110eba9a700babdf7f29216500c864ae1c176b4428e2b3cf35140dff61bd07a"
+  },
+  "R29_A.png": {
+    "path": "HealthyControls/C11/right_foot_trial_01.nii",
+    "sha256": "8adb7ba4f8f5a897fb8e9db7a82824ee7561872d85507174665463556e495a12"
+  },
+  "R29_B.png": {
+    "path": "HealthyControls/C11/right_foot_trial_24.nii",
+    "sha256": "4abdec6fd12b36e0eb325fd6c9dc0f9ea80f63cb4d9ba8f692b70da2ceea1ebe"
+  },
+  "R30_A.png": {
+    "path": "HealthyControls/C39/right_foot_trial_01.nii",
+    "sha256": "6a76a84c8a46538612867308e3bf3a9b71c12360a16b63dd253a2a023985bdf2"
+  },
+  "R30_B.png": {
+    "path": "HealthyControls/C39/right_foot_trial_24.nii",
+    "sha256": "0df0dd97cf64b3976dd52d51426a6ac8865540dba29f5e3b8c7fe14e840f6ce9"
+  },
+  "R31_A.png": {
+    "path": "HealthyControls/C37/right_foot_trial_01.nii",
+    "sha256": "3c999ddfbd0163ae604cf81ba1dec97e9866d848bff612216e31d395f5313fd2"
+  },
+  "R31_B.png": {
+    "path": "HealthyControls/C37/right_foot_trial_24.nii",
+    "sha256": "d8be9b5e2a276c1f8a7100b603f13a4208bc37f5f6add7cb3c836aacfdca167f"
+  },
+  "R32_A.png": {
     "path": "HealthyControls/C17/right_foot_trial_01.nii",
     "sha256": "a500b3b66186d5117c6c55e90dffeca3b618e8ae06965d970c8853fbe84e1db1"
+  },
+  "R32_B.png": {
+    "path": "HealthyControls/C17/right_foot_trial_24.nii",
+    "sha256": "d3571e53f9ca2cc542a1c3bc4218fa22b86e46ba04ca6315f2a8ec74d327031f"
+  },
+  "R33_A.png": {
+    "path": "HealthyControls/C30/right_foot_trial_01.nii",
+    "sha256": "bea95389a4b7511c6ff20ea926ffb015dbdedbed3349583f1b7e9a93b74643d5"
+  },
+  "R33_B.png": {
+    "path": "HealthyControls/C30/right_foot_trial_24.nii",
+    "sha256": "2e1da154f314f4f10b6e9caf000344b3efe0d44715d5c74eab772d401cf8572b"
+  },
+  "R34_A.png": {
+    "path": "HealthyControls/C19/right_foot_trial_01.nii",
+    "sha256": "9bb254768c6d98a1b77701c762a0619e1eaadc1906b89ae84ed38650302d245f"
+  },
+  "R34_B.png": {
+    "path": "HealthyControls/C19/right_foot_trial_24.nii",
+    "sha256": "f518a078ec3e1c35254b0cdb2d8072a3724a7f656b52822642a8047f018c64be"
+  },
+  "R35_A.png": {
+    "path": "HealthyControls/C02/right_foot_trial_01.nii",
+    "sha256": "f5bcc1ee94a2b57d190eeb15b37a34065003088101565e758b5558cd486f8da6"
+  },
+  "R35_B.png": {
+    "path": "HealthyControls/C02/right_foot_trial_24.nii",
+    "sha256": "96344315e88fb6bc7f6abc4d93e9fe0ee9392bfa480aaf7b7f10ff28d8c04b32"
+  },
+  "R36_A.png": {
+    "path": "HealthyControls/C48/right_foot_trial_01.nii",
+    "sha256": "03dec4898e85e474dd81e1fcbcbccd0cbec85462a63b760b27176221271b447c"
+  },
+  "R36_B.png": {
+    "path": "HealthyControls/C48/right_foot_trial_24.nii",
+    "sha256": "01cd410162c23137447242796d8e58e03f11369d592e40a346e6c13ae8bd5da3"
+  },
+  "R37_A.png": {
+    "path": "HealthyControls/C08/right_foot_trial_01.nii",
+    "sha256": "454b1b16839676aa7e30a55444153b57174036a4dd45cbcbc1520bf38b6b11ea"
+  },
+  "R37_B.png": {
+    "path": "HealthyControls/C08/right_foot_trial_24.nii",
+    "sha256": "c393b5e8152318886b978c0d140c62fe8ce2036daacbc2bd608181af943a30e8"
+  },
+  "R38_A.png": {
+    "path": "HealthyControls/C40/right_foot_trial_01.nii",
+    "sha256": "96f24cf4111a6565ee18651cea2f144f463c4daa267dd5d35dfd0f98864b3b2e"
+  },
+  "R38_B.png": {
+    "path": "HealthyControls/C40/right_foot_trial_24.nii",
+    "sha256": "73a8264b6bcdba91699ef2c02dde34f89efb081cd2cdbec9da1aeb49e1fd501a"
+  },
+  "R39_A.png": {
+    "path": "HealthyControls/C09/right_foot_trial_01.nii",
+    "sha256": "e5e6beb836b3f895c5a66e20ae4310686cee7fb2f4119d565cda038dd0897674"
+  },
+  "R39_B.png": {
+    "path": "HealthyControls/C09/right_foot_trial_24.nii",
+    "sha256": "a34d36baf9b20e838b2155e66c878fb503f736d83f99e83d861e8941dccea7dc"
+  },
+  "R40_A.png": {
+    "path": "HealthyControls/C38/right_foot_trial_01.nii",
+    "sha256": "bbee49f419a364c34a461559b5f44429f3605ebab9397a46e9b28a7858bc08ae"
+  },
+  "R40_B.png": {
+    "path": "HealthyControls/C38/right_foot_trial_24.nii",
+    "sha256": "b921ef51185fc7d5d4c80a9c0be74872e0df00ce7dfe44ed5bfcab440d27beb9"
+  },
+  "R41_A.png": {
+    "path": "HealthyControls/C55/right_foot_trial_01.nii",
+    "sha256": "1e115f44b29e189af78d835c59ba45a32dcac0370207198e415316e956c3146e"
+  },
+  "R41_B.png": {
+    "path": "HealthyControls/C55/right_foot_trial_24.nii",
+    "sha256": "3cffde2686684a0ef0b31bfbc2d6f1d7fa877a46a4b047da6b8a7d3a11eb17c1"
+  },
+  "R42_A.png": {
+    "path": "HealthyControls/C45/right_foot_trial_01.nii",
+    "sha256": "0f59e1c08ef94d68c1ade4e9154637b6f87851c733d68a6130879f260a0488d3"
+  },
+  "R42_B.png": {
+    "path": "HealthyControls/C45/right_foot_trial_24.nii",
+    "sha256": "a7a3acd70e28da0113fb15e95f93e16d7b472282781d620262c1569f758c7452"
+  },
+  "R43_A.png": {
+    "path": "HealthyControls/C14/right_foot_trial_01.nii",
+    "sha256": "eef75f65021ff42a27339f99565dccbc68dd4c0eb829a5403383c9e09fe0202e"
+  },
+  "R43_B.png": {
+    "path": "HealthyControls/C14/right_foot_trial_24.nii",
+    "sha256": "6128cdd6ea3f8a6b6034a8a7b87e679f8f30e27bb8875118e58be59b2d13b3bd"
+  },
+  "R44_A.png": {
+    "path": "HealthyControls/C34/right_foot_trial_01.nii",
+    "sha256": "456d2b3abd31239077a9355ff90e29a1f9fef931f38f4b8255a9a22420fa09ce"
+  },
+  "R44_B.png": {
+    "path": "HealthyControls/C34/right_foot_trial_24.nii",
+    "sha256": "7ace42aa902bae49932f001a4f1d2955ea87b3555b3a52b8119eebe38ca2284a"
+  },
+  "R45_A.png": {
+    "path": "HealthyControls/C25/right_foot_trial_01.nii",
+    "sha256": "1f304f50a188eb41d73628fa4d7bc7836a9e5eef06564e2f5fac75975caa9b2c"
+  },
+  "R45_B.png": {
+    "path": "HealthyControls/C25/right_foot_trial_24.nii",
+    "sha256": "d883c94514630453a8f82a834cc15181f3978c54b9a9f6c25e516fdba5f49e52"
+  },
+  "R46_A.png": {
+    "path": "HealthyControls/C05/right_foot_trial_01.nii",
+    "sha256": "f3b03dfba7d81c9e67324e6da98ed67499287fe90e18113d92f147b22fa902ef"
+  },
+  "R46_B.png": {
+    "path": "HealthyControls/C05/right_foot_trial_24.nii",
+    "sha256": "90ee13eedf9a3bfc5f5d07258927f01a4981220bb6feb4957b9c4a641b26fc87"
+  },
+  "R47_A.png": {
+    "path": "HealthyControls/C47/right_foot_trial_01.nii",
+    "sha256": "09980febd7da00410fd3eac7bf490a6827f542efa2344496044c702d5ed1eedd"
+  },
+  "R47_B.png": {
+    "path": "HealthyControls/C47/right_foot_trial_24.nii",
+    "sha256": "a1cb91994990524992f9ee987ee95c3fba246bb6ff7683956427dd434dbcb34c"
+  },
+  "R48_A.png": {
+    "path": "HealthyControls/C22/right_foot_trial_01.nii",
+    "sha256": "6d34422992ee62f583b8231ac84971a25070c4cc122a57f70051dfbc6b98a721"
+  },
+  "R48_B.png": {
+    "path": "HealthyControls/C22/right_foot_trial_24.nii",
+    "sha256": "8fca633a766f981ca8b1e53c510eadb503f10731fac8e9891183d2314d4c9129"
+  },
+  "R49_A.png": {
+    "path": "HealthyControls/C18/right_foot_trial_01.nii",
+    "sha256": "68936871e0e69f68b2020dc6f348edd7ef55c503c7af93c7373a789028819907"
+  },
+  "R49_B.png": {
+    "path": "HealthyControls/C18/right_foot_trial_24.nii",
+    "sha256": "186e9426756088a4089e9b2e1475cbfb46e686c8febd1cdbc0a4eaadd1719e41"
+  },
+  "R50_A.png": {
+    "path": "HealthyControls/C06/right_foot_trial_01.nii",
+    "sha256": "5b746921970189189791c71e34b93ecabad911a971481d4808dd8c7a434cd883"
+  },
+  "R50_B.png": {
+    "path": "HealthyControls/C06/right_foot_trial_24.nii",
+    "sha256": "7a2d82ad3c2a404e7b2369d77b5649036299ea0c2438368735da09ab74a97284"
+  },
+  "R51_A.png": {
+    "path": "HealthyControls/C23/right_foot_trial_01.nii",
+    "sha256": "8846d93927d2f85e4e74c32b6074e1f38e8f517c9057ffb2fe564b3ba7f8de90"
+  },
+  "R51_B.png": {
+    "path": "HealthyControls/C23/right_foot_trial_24.nii",
+    "sha256": "3f9b7b9b5c73ba6176c44be911027d21d7f46ef40c98d477737fb9b8e809473c"
+  },
+  "R52_A.png": {
+    "path": "HealthyControls/C24/right_foot_trial_01.nii",
+    "sha256": "cdabb9f33963ec081fe890ad42ad53c70bf198b9d99b097adcece917f5445f6a"
+  },
+  "R52_B.png": {
+    "path": "HealthyControls/C24/right_foot_trial_24.nii",
+    "sha256": "b9dcb165c04934bf3d7d4c30517b993072e4f4b724ba5fdb5777be16645b0470"
+  },
+  "R53_A.png": {
+    "path": "HealthyControls/C03/right_foot_trial_01.nii",
+    "sha256": "785b0fbd83d9b0f4cd92d7307dba3ada73e97f50023521a0562bb605a21698bf"
+  },
+  "R53_B.png": {
+    "path": "HealthyControls/C03/right_foot_trial_24.nii",
+    "sha256": "3fda36c23f94e5961511372c6493abbd90e33fb3c6664390aa7f1286871a4ec5"
+  },
+  "R54_A.png": {
+    "path": "HealthyControls/C52/right_foot_trial_01.nii",
+    "sha256": "8d818cdbe8ac8acaff3eeec4f1c08429b23a8cb482a37d416a04c097d15db49c"
+  },
+  "R54_B.png": {
+    "path": "HealthyControls/C52/right_foot_trial_24.nii",
+    "sha256": "77aecd7667b5255eee1d1cbdf2950dc10cd76512b899f551ab31ab35a6b37771"
+  },
+  "R55_A.png": {
+    "path": "HealthyControls/C54/right_foot_trial_01.nii",
+    "sha256": "90afb768219adaca47358353d070d51c9a96207a8e607e08b24fa69a82845583"
+  },
+  "R55_B.png": {
+    "path": "HealthyControls/C54/right_foot_trial_24.nii",
+    "sha256": "74615940bfa1588592516465aeed3a7214ed3a2f9d146c6f7ba262a522965812"
   }
 }

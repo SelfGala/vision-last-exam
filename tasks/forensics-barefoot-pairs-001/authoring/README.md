@@ -1,50 +1,50 @@
-# Reuniting opposite feet across 18 walkers
+# When a good footprint match picks the wrong walker
 
-## Three prints that look interchangeable
+![The same four left feet beside the spatial and recorded partners](cycle.png)
 
-The blind answer assigns R07, R10 and R04 to L03, L09 and L18. Keeping the other 15 pairs fixed leaves six arrangements of these three prints. The table gives the top two and the blind choice. `controls.py` prints all six.
+The spatial control pairs L45 with R01. At 610 ms the mean normalized load is 0.11 for L45 and 0.98 for R01. The recorded partner, R35, is already down to 0.15. Each time refers to the centre of a bin in its own recording.
 
-| Right prints in L03, L09, L18 order | Subtotal |
-|---|---:|
-| R04, R07, R10 | 2.871045 |
-| R10, R07, R04 | 2.845554 |
-| R07, R10, R04 | 2.824942 |
+The same assignment also mispairs L19, L29 and L55. For these four records the wrong cycle costs 2.008 in spatial mismatch, less than the recorded pairing at 2.190. Comparing how each walker loads and unloads the plate reverses that preference. The mismatch in the load traces falls from 6.537 for the cycle to 0.604 for the recorded pairing.
 
-Mirror each right print and align both feet's principal axes while preserving physical scale. Take fourth roots to include lightly loaded toes, smooth and maximize normalized spatial correlation over shifts and rotations of up to 8°. A local best match for each left print yields only 15 distinct right feet. Optimize the total with each right foot used once.
+## Two separate observations per foot
 
-Across the full 18 × 18 matrix the winning sum is 17.497614. Re-solve with each winning edge forbidden in turn. Every other solution omits at least one of these edges, so 17.474907 is the best possible alternative. The margin stays positive for three pressure and smoothing settings (0.022707, 0.024447 and 0.018571).
+The [CAD WALK Healthy Controls data](https://zenodo.org/records/1265420) contain separate left and right trials. The study folder identifies the participant. We use the first and last trials (01 and 24) on each side for all 55 participants. The 220 original paths and hashes are in [source.json](source.json). The two sides have independent permutations. The labels come from joining the study codes.
 
-Pairing by total contact area gives 4/18. Registered linear pressure gives 15/18. Both registered binary shapes and fourth-root pressure recover 18/18. This localizes the useful information to the spatial contact pattern, even with the load magnitudes removed.
+Each PNG shows the measured pressure field over time. Average ten consecutive 500 Hz samples for each 20 ms frame, zero-pad after the recording and display the sensor grid at its physical aspect ratio. Normalize each trial by its own maximum before rounding to eight bits. In a 16-bit pilot, a solver recovered relative pressure scales from the quantization intervals. Averaging before display removes the regular spacing of the raw readings.
 
-## Independent pairs and image scale
+## Replaying the template baseline
 
-The [CAD WALK Healthy Controls Dataset](https://zenodo.org/records/1265420) groups measurements by pseudonymous study record. Take trial 01 on each side of C01 through C18. Match the parent directories in `source.json`. Each record contributes exactly one left and one right capture.
+[previous.py](previous.py) restores the earlier canvas and applies the PCA alignment, rotation search, `cv.matchTemplate` and one-to-one assignment from [40f72f7](https://github.com/SelfGala/vision-last-exam/blob/40f72f70159fe72de8ee13f916a61330c64d3b93/tasks/forensics-barefoot-pairs-001/solution/solver.py) to each trial's maximum-pressure image. Each cell gives correct pairs out of 55 at smoothing widths of 1, 1.5 and 2 pixels.
 
-For each 64-bit NIfTI array take the maximum pressure over time at every cell. Orient the toes up and center the result on a 48 × 36 pad. Scale by the foot's maximum to 16-bit grayscale. Each sensor measures 7.62 × 5.08 mm and occupies 9 rows by 6 columns.
+| Input | First trial | Last trial |
+| --- | --- | --- |
+| Binary contact | 40, 42, 37 | 45, 40, 40 |
+| Pressure | 45, 45, 41 | 48, 45, 41 |
 
-The Zenodo license field lists CC BY 4.0. The enclosed `Readme.pdf` links to CC BY-NC-SA 4.0. `NOTICE` and `task.toml` follow the archive notice for these derived pressure maps.
+Pooling both trials gives the spatial method more evidence. Across the four trial combinations, their mean, their minimum cost and a median-normalized minimum, the best binary result is 48/55. The best pressure result is 52/55. Timing alone recovers 17/55.
 
-## Blind checks
+## How the two signals combine
 
-- **With media.** A fresh GPT-6.3 Astra xhigh agent received only the released question, media and local analysis tools. The model used pose, toe and heel geometry, pressure and a global assignment. It got 15/18 right and cycled the matches for L03, L09 and L18. The valid answer in `blind.json` scores **0**.
-- **Question only.** A separate GPT-6.3 Astra xhigh agent received the text of seven questions together, without media, keys or feedback. For this question it chose a guessed permutation (0/18 correct). Its valid answer in `text_only.json` scores **0**.
-- **Ordering controls.** All 36 predictions using both directions and every cyclic shift of the listed order score **0**. Uniform odds are 1/18!.
+Mirror the right foot and align the long axes at physical scale. Keep the best of the four trial comparisons after normalizing each cost matrix by its median. For the time signal, sum the pressure across the plate at each instant, divide by the trial's peak load and average the two curves for each foot. Compare these curves by squared distance, retaining the timing of lift-off. Divide both final matrices by their respective medians and minimize spatial cost plus 0.35 times timing cost over complete assignments.
 
-Both agents worked offline by instruction (`web_search = 0`, zero reported network calls). `inputs.json` fixes the prompt and media hashes.
+The [reference solver](../solution/solver.py) recovers 55/55. The same assignment wins at all nine combinations of three smoothing widths and timing weights 0.25, 0.35 and 0.50 with pressure retained. Forbidding each winning pair in turn and solving again gives a best alternative of 20.235482 versus 20.106131. That alternative exchanges the right feet of L12 and L32.
 
-## Reproduce
+## The blind run
 
-From the task directory with Python 3.11, NumPy, SciPy and OpenCV, the first command uses only the released assets. The others check the source mapping, controls and verifier.
+![Recorded pairs and load curves for the two right feet exchanged by the model](evidence.png)
+
+In a fresh offline run GPT-6.3 Astra xhigh got 53/55. It exchanged the partners of L22 and L55. For those two rows its assignment costs 1.647209 and the recorded one costs 1.482095. The prompt-only and metadata-only controls got 0/55 and 5/55.
+
+## Reproduction
+
+Run from the task root with Python 3.11, NumPy, SciPy and OpenCV.
 
 ```sh
-python solution/solver.py environment/assets
 python authoring/check.py
-python authoring/controls.py
-python authoring/test_predictions.py
+python authoring/previous.py
+python authoring/diagnostic.py
+python authoring/evidence.py
+python authoring/reconcile.py "SOURCE"
 ```
 
-This optional check verifies source digests, reconstructs all 36 maps and compares them pixel for pixel.
-
-```sh
-python authoring/check.py /path/to/HealthyControls
-```
+The first command checks hashes and replays the saved predictions through the verifier. The next three reproduce [the original template results](previous.json), the comparison across both walks and the two figures. The last command rebuilds the visual inputs and labels from the original `CAD_WALK_Healthy_Controls_Dataset.zip` (SOURCE). See [runs.json](runs.json) for the blind trials and [diagnostic.json](diagnostic.json) for the measured comparisons.

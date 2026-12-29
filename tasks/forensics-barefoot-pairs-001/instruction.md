@@ -1,11 +1,9 @@
-# Which bare footprints belong together?
+# Can the way a foot rolls off the ground reunite opposite feet?
 
-Eighteen people each took a barefoot walk across a pressure plate. The left and right records have been separated and independently shuffled. Reunite each left print with the right print from the same walker. No names or outside references are needed.
+A pressure plate recorded 55 barefoot walkers. Left and right records were filed separately. Find the right foot belonging to each left foot. Each walker appears exactly once in each set.
 
-- `L01.png` through `L18.png` are left prints and `R01.png` through `R18.png` are right prints. Each person appears exactly once in each set.
-- Each image is a 16-bit grayscale peak-pressure map from a real step. At every sensor, the intensity is proportional to the highest measured pressure during that step, normalized so the peak of each foot is white. Black means zero pressure or outside the recording.
-- Each cell is 6 pixels wide and 9 pixels high to preserve its physical aspect ratio. All files use the same physical scale. The toes point roughly up, with each foot retaining its actual angle on the plate. The two feet can have different angles, contact patterns and toe loads. These are separate measurements.
+In `/workspace/`, L01–L55 are left feet and R01–R55 are right feet. Each foot has two PNG sheets, A and B, from its first and last recorded trials. Each trial is a separate walk across the plate. The opposite foot was recorded on another pass. There is no shared clock between trials.
 
-Write `/workspace/answer.json` as one JSON object with exactly the keys `L01` through `L18`. Each value must be the corresponding right image ID without its extension, using each of `R01` through `R18` exactly once. For example, an unrelated pair would contribute `"L99": "R76"`.
+Read a sheet as 44 frames in row order, 11 per row. Each frame averages a consecutive 20 ms interval and shows 44 sensor rows by 32 sensor columns. The toes point approximately up. Sensor rows are 7.62 mm apart and columns are 5.08 mm apart. A cell occupies three image rows and two image columns. Each 8-bit intensity is proportional to local pressure on a fixed scale within the sheet. Each walk was normalized separately so its highest pressure is white. Black includes unloaded sensors, spatial padding and frames after the recording. Contacts can be partial, and foot placement and stance duration can change between walks.
 
-All eighteen pairs must be correct for reward 1. Otherwise the reward is 0. Use only the provided files.
+Write `/workspace/answer.json` as one JSON object with exactly the keys `L01` through `L55`. Each value must be the corresponding right foot ID, using each of `R01` through `R55` exactly once. Use no extensions or trial suffixes. A fictitious entry is `"L97": "R98"`. All 55 pairs must be correct.
