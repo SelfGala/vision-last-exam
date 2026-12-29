@@ -2,9 +2,9 @@
 
 ## What the counter recorded
 
-[StackCounting](https://doi.org/10.5281/zenodo.15609540) supplies the original photographs and manual clicks in `visible_count_2d.json`. The task asks for a discrete permutation of recorded coordinates. A solution never needs to predict the exact pixel a new observer would click.
+[StackCounting](https://doi.org/10.5281/zenodo.15609540) supplies the photographs and manual clicks in `visible_count_2d.json`. Each batch preserves the three x values and three y values. Match each x entry to its original y entry.
 
-The reviewer sheets start at [T001](batches_001.jpg), [T041](batches_041.jpg), [T081](batches_081.jpg) and [T121](batches_121.jpg). Each tile has three rows in supplied x order and three columns in supplied y order. The dot at the centre of a crop marks the proposed click. Green shows the source pairing and red an alternative. On the cereal rings, follow the rim around the empty centre. On beans, look for a change from continuous skin to the seam between two objects.
+The comparison sheets start at [T001](batches_001.jpg), [T041](batches_041.jpg), [T081](batches_081.jpg) and [T121](batches_121.jpg). Each tile has three rows in supplied x order and three columns in supplied y order. The dot at the centre of a crop marks the proposed click. Green shows the source pairing and red an alternative. On the cereal rings, follow the rim around the empty centre. On beans, look for a change from continuous skin to the seam between two objects.
 
 ## How a batch qualifies
 
@@ -12,13 +12,13 @@ Use the rounded visible centres in 16 food and craft scenes. Let d be the median
 
 Five other centres per photo illustrate placement. The [oracle](../solution/compute.py) tests all nine intersections against the original click set. Exactly one in each row and column is present. Run `python authoring/replay.py PATH_TO/Stacks-2D-Real` from the task root with NumPy and OpenCV to verify [source hashes](source.json), crops, centring examples, disjoint membership and all 792 false crossings. The smallest separation is 0.60096 of the published pitch.
 
-## Could the coordinates alone identify the answer?
+## Spacing and local appearance controls
 
 [sidecar.py](sidecar.py) enforces the stated separation from examples and candidate taps across the whole photo. Its search finds a feasible set of permutations agreeing on 24/132 batches. Run `python authoring/controls.py` with SciPy, NumPy and OpenCV to score all six permutations by simple appearance rules. The [21 controls](diagnostic.json) include local intensity, chroma, texture and distance to intact examples. The best reaches 56/132.
 
-## Where the two answers differ
+## T083 on P01
 
-Open [T083 on the cereal-ring sheet](batches_081.jpg) and [the original crop](../environment/assets/P01.png). Both runs keep the middle tap at (439, 426). The first and third rows are decisive.
+In [T083](batches_081.jpg), compare the rings around each candidate centre with the [P01 photograph](../environment/assets/P01.png). High returned `[3, 2, 1]`. The original log and xhigh both give `[1, 2, 3]`.
 
 | x in the log | Recorded y | High y | High distance to the nearest recorded centre |
 |---:|---:|---:|---:|
@@ -26,11 +26,40 @@ Open [T083 on the cereal-ring sheet](batches_081.jpg) and [the original crop](..
 | 439 | 426 | 426 | 0 px |
 | 257 | 394 | 42 | 14.14 px |
 
-The recorded centres are the first, second and third y entries in order. High exchanged y = 42 and y = 394 for x = 380 and x = 257. Each misplaced tap is 0.70 of P01's 20.16 px pitch from its nearest recorded centre. Only the identity permutation places all three taps at original clicks. The rest of the 132 batches agree.
+Each swapped tap lands 0.70 of P01’s 20.16 px pitch from the nearest original click. High and xhigh agreed on the other 131 batches.
+
+### Four pairings survive the spacing check
+
+Fix the other 23 P01 batches at their recorded assignments. For each candidate in T083, measure the minimum distance from an unselected crossing to a selected tap or an intact example across P01. The cutoff is 0.60 × 20.16 = 12.096 pixels. The recorded permutation and High’s swap both have a minimum of 12.73 pixels. Four permutations survive this partial-log check, and only one matches the original annotations.
+
+From the task root, the following check prints `123`, `213`, `312` and `321`.
+
+```python
+import json
+from itertools import permutations
+from math import dist
+from pathlib import Path
+
+log = json.loads(Path("environment/assets/log.json").read_text())
+gt = json.loads(Path("tests/gt.json").read_text())
+view = log["views"]["P01"]
+for perm in permutations([1, 2, 3]):
+    yes, no = list(view["examples"]), []
+    for key, row in log["batches"].items():
+        if row["photo"] != "P01":
+            continue
+        chosen = perm if key == "T083" else gt[key]
+        for x, j in zip(row["x"], chosen):
+            for i, y in enumerate(row["y"], 1):
+                (yes if i == j else no).append([x, y])
+    separation = min(dist(a, b) for a in yes for b in no)
+    if len({tuple(p) for p in yes}) == len(yes) and separation >= .60 * view["pitch"]:
+        print("".join(map(str, perm)), round(separation, 2))
+```
 
 ## Blind evaluation
 
-Each GPT-6.3 Astra run started in a fresh context with the same prompt and images. Both could inspect images and execute local Python. Network use was prohibited by instruction and both reported zero web searches.
+GPT-6.3 Astra High and xhigh each ran once in a fresh context with local Python and image inspection, offline by instruction (`web_search = 0`).
 
 | Attempt | Complete batches | Correct taps | Reward |
 |---|---:|---:|---:|
