@@ -7,7 +7,7 @@ artifacts = [
 [task]
 name = "vle/phys-cup-slosh-001"
 version = "0.1.0"
-description = "Match 15 water-surface sequences to measured trial IDs using the commanded motion of the cup."
+description = "Reassemble two cropped water recordings and a robot command for each of 15 trips."
 keywords = ["vle", "fluid-dynamics", "robotics", "sloshing"]
 
 [metadata]
@@ -20,9 +20,9 @@ source_id = "10.5281/zenodo.18800898"
 source_license = "CC-BY-4.0"
 face_policy = "strict_zero_face"
 audio_removed = true
-image_count = 15
-image_resolution = "1548x1024"
-reward_rule = "1 for all 15 exact clip-to-command pairs. Otherwise 0."
+image_count = 30
+image_resolution = "240x372"
+reward_rule = "1 for all 30 strip assignments with each command used once per side. Otherwise 0."
 
 [agent]
 timeout_sec = 7200

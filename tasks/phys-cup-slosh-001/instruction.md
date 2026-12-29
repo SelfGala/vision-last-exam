@@ -1,9 +1,11 @@
-A robot carried an open cup of water along 15 paths. Can you tell which trip you are looking at from one second of the water surface?
+# Which two glimpses of water belong to the same robot trip?
 
-The camera rode with the cup. Each file in `/workspace/cup/` shows one trip. The 24 panels in a PNG are consecutive frames in reading order, six per row, at 24000/1001 fps. White is the observed liquid silhouette. Only the segmented liquid region is shown. These are side views, so the front and back of a wave can overlap.
+A robot carried an upright, open cylinder of water along 15 paths. A camera moved with the cylinder. Only two narrow vertical strips of each recording are available, one to the left and one to the right of the centre. The strips and motion logs have been shuffled independently. Reunite each trip's two strips with its motion log.
 
-The cylindrical cup stayed upright with a fixed orientation. Its inner radius is 50 mm and the water depth at rest is 70 mm. Each panel is 258 columns by 256 rows. The resting level is halfway down the panel. The vertical scale is about 2.8 pixels/mm. The central 89% of the width of the cup is shown. The robot's positive y direction points right in the image and positive z is up. The cup starts each trip at rest.
+In `/workspace/strips/`, L01–L15 and R01–R15 are PNG sheets. Each sheet shows 24 consecutive colour frames in reading order, eight per row, at 24000/1001 frames per second. Each frame is 30 pixels wide and 124 high. The two strips from the same trip cover exactly the same frames. Their start time in the trip is unknown.
 
-Each CSV in `/workspace/motion/` is a different commanded motion, with time from the start of the trip in seconds and x, y, z accelerations in m/s². Some trips follow exactly the same horizontal motion. The start of each excerpt is unknown. Match the excerpts to the motion files, using each file once.
+The cup has a 50 mm inner radius and a resting depth of 70 mm. The resting surface is near row 96 in a frame, with about 2.8 pixels per mm vertically. Each view ends about 10 mm below the resting level. The surface can move outside the view. The strips are centred about 25 mm to either side of the axis, each spanning about 10 mm. The view is from the side. Water at different depths along the line of sight can overlap. The cup's orientation is fixed, with positive y to the right and positive z up.
 
-Write one JSON object to `/workspace/answer.json` with all 15 cup IDs as keys and the matching motion IDs as values, omitting file extensions. A fictitious entry is `{"C99":"M98"}`. All matches must be correct.
+In `/workspace/motion/`, M01–M15 are CSV files giving time from the start in seconds and commanded x, y and z accelerations in m/s². Each trip starts from rest. Some commands have identical horizontal motion.
+
+Write one JSON object to `/workspace/answer.json`. Use all 30 strip IDs as keys and the corresponding motion IDs as string values, without file extensions. Each motion must occur once among the L keys and once among the R keys. For example, a fictitious pair would contribute `"L97": "M99"` and `"R98": "M99"`. All 30 assignments must be correct.

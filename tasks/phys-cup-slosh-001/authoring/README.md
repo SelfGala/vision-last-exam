@@ -1,43 +1,49 @@
-# Can one second of ripples tell which way a robot carried a cup?
+# Two windows into a moving cup
 
-## Where the decision changes
+![Simultaneous frames and the cost of exchanging two commands](evidence.png)
 
-C01, C13 and C15 come from M09, M11 and M13. These commands have identical time, x and y columns. C01 and C13 begin with similar tilts but end at about +15.5 and +24.6 mm-equivalent. Their closest exchange raises the model cost by 0.086. In all, ignoring vertical drive leaves two triplets and one pair interchangeable, at least 72 permutations. The forced model gets 13 independent minima right. The one-use constraint resolves the other two.
+M01, M08 and M14 share identical time, x and y acceleration samples. Their vertical drives differ. Even with the correct left and right strips in hand, both pairs in the figure prefer M08 over M01. The recorded choice costs 4.95597 versus 4.96534 for the exchange.
 
-The outer 22 columns on each side of each panel give signed surface tilt, and the highest part of the silhouette gives a second trace. In a first-mode slosh model, horizontal acceleration forces the wave while vertical acceleration changes the restoring term through g + a_z. Searching excerpt starts and matching all 15 responses gives one optimum, separated from the next permutation by 0.086 in summed loss. The same pairing wins at all 36 tested combinations of damping, natural frequency and crest weight.
+## From colour to motion
 
-## Source and labels
+Each strip samples the column of water seen through a chord of the cylinder. For each frame, locate the bright-to-dark transition in each column with a bounded cumulative contrast score on blue and green, then take the median height. At a half-radius station the transverse tilt contributes with opposite signs at the two windows. The higher of the front and back intersections contributes to both.
 
-The original MP4 and command CSV share a trial name in the authors’ archive. These names fix all 15 labels before the surface model is applied.
+Integrate a damped first lateral mode along both horizontal axes. The vertical drive changes the restoring force through `g + a_z`. For normalized radius 0.5, the projected terms in the two windows are approximately `sqrt(0.75) |x| ± 0.5 y`. Compare the sum and difference at a shared start for each candidate triple. Minimize the total loss using each left strip, right strip and command exactly once.
 
-Use all 15 video and command stems. The camera is fixed to the moving cup. Resize the source to 480 × 270, average the blue and green channels and take columns 144–401. Trigger on the first absolute edge tilt above 4 relative to the first ten frames. Begin 36 frames later. A continuous dark-edge path, referenced to the first eight frames, gives the 24 delivered silhouettes. The CSV values are the commanded accelerations.
+The reference objective is 34.061153. Excluding each of its 15 triples in turn and solving again gives a best alternative of 34.070525, exchanging M01 and M08. The independent video and command stems determine which assignment is correct.
 
-[Zenodo](https://zenodo.org/records/18800898) · `10.5281/zenodo.18800898` · CC-BY-4.0. See `../NOTICE` for credits and `source.json` for the source records.
+## What the controls recover
 
-## Measurement checks
+| Control | Correct |
+| --- | ---: |
+| Thresholded area correlation, best sign and threshold | 8/15 strip pairs |
+| Best triple for each left strip independently | 8/15 triples |
+| Instantaneous acceleration in place of a driven wave | 5/30 strips |
+| Independent height losses, separate start times | 18/30 strips |
+| Independent height losses, shared start time | 17/30 strips |
+| No vertical drive | 19/30 strips |
+| Tilt alone | 24/30 strips |
+| Joint reconstruction | 30/30 strips |
 
-The 32-frame development offset allowed an RMS ranking to separate all repeated families once their memberships were supplied. I changed the global offset to 36 and reshuffled both banks. Every trial stayed in the task. At this offset the nominal segmentation passes all 12 damping and frequency pairs including each one-frame shift. Across three segmentation thresholds, three frame offsets and twelve model settings, 93 of 108 runs pass. Failures concentrate at a different edge threshold. The silhouette is fixed for scoring.
+The two height-loss controls keep the full dynamics and one-use constraints. They penalize each strip’s height error separately. Comparing the sum and difference instead lets the fit weight tilt and the common rise differently.
 
-The offset sweep lists the segmentation and timing variants. See `offsets.json`.
+The previous 36 settings used tilt and the highest visible crest. Giving that model the true strip pairs and substituting the higher of the two windows for the missing full crest yields 15/15 in 2 settings and 13/15 in 34. A first-dark-pixel measurement also gives 30/30 at two of five thresholds when coupled to the full dynamics and three-way assignment. The main difficulty lies in reconstructing the motion after measurement.
 
-## Independent evaluation
+## Capture and evaluation
 
-GPT-6.3 Astra xhigh received the prompt and assets in a fresh context with offline instructions (`web_search = 0`). 15/15. The model fitted a driven slosh response and searched the unknown start times. Even given the three repeated horizontal families, the best of 16 single-statistic rankings places only 6 of their 8 trials.
+[Di Leva et al.](https://zenodo.org/records/18800898) recorded each trial with a camera on the robot. The MP4 and trajectory CSV share a stem. All 15 original trials and the 24-frame intervals from [7e38866](https://github.com/SelfGala/vision-last-exam/blob/7e388664d45389c0eae86b8c759021c09a84d0e9/tasks/phys-cup-slosh-001/authoring/source.json) are retained. Resize to 480 × 270 and take rows 32–155 and columns 186–215 or 330–359 inclusive. The three banks were independently shuffled. The input sheets preserve the camera colours, including reflections.
 
-A separate context received only the ten task prompts. This answer scored 0. The text was identical at both offsets, so the same prompt-only answer was also graded on the second shuffle.
+GPT-6.3 Astra xhigh matched all 30 strips in a fresh offline run. It fitted five cylindrical modes and checked the timing of reflections and background motion. A wider development crop also passed. The lower part of that crop contained moving shadows, so all windows now end 10 mm below the resting level. The prompt-only and metadata-only controls recovered 0/30 and 3/30.
 
-`runs.json` records the evaluations. `visual.json` and `text.json` are the answers scored by the verifier. `iterations.json` records all 2 tested versions of this idea, each with one successful visual run.
+## Reproduction
 
-## Reproduce
-
-From the task root use Python 3.11 with NumPy, SciPy and OpenCV.
+Run from the task root with Python 3.11, NumPy, SciPy and OpenCV.
 
 ```sh
 python authoring/check.py
 python authoring/diagnostic.py
-python authoring/reconcile.py "PATH_TO_SOURCE"
+python authoring/evidence.py
+python authoring/reconcile.py "SOURCE"
 ```
 
-The first command checks the frozen inputs and verifier, including both saved predictions. The second reproduces the comparison in `diagnostic.json`. For the last command, set `PATH_TO_SOURCE` to the extracted Dataset_MUBO_Paper directory containing Videos and Trajectories. The source check reads the public records independently of the visual solver.
-
-To run the solver, copy `environment/assets` to an empty work directory, set `VLE_WORKSPACE_DIR` to that copy and run `python solution/compute.py`. The solver writes `answer.json` there. The verifier compares it with `tests/gt.json`. 1 for all 15 exact clip-to-command pairs. Otherwise 0.
+The first command checks hashes and replays the saved predictions through the verifier. The next two reproduce the controls and figure. The last command rebuilds the visual inputs and labels from the extracted `Dataset_MUBO_Paper` directory (SOURCE). See [runs.json](runs.json) for the blind trials and [diagnostic.json](diagnostic.json) for the measured comparisons.

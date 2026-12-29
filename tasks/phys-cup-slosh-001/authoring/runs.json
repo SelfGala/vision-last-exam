@@ -1,30 +1,64 @@
 {
+  "manifest_sha256": "9b4e7a2baa5171671b9e7b349da718892bded8754fa2797700ae726edffe11bd",
+  "inputs_frozen_utc": "2026-12-29T05:18:45.554904+00:00",
   "visual": {
-    "model": "gpt-6.3-astra",
-    "effort": "xhigh",
-    "time": "2026-12-28T16:32:43.485306+00:00",
-    "web_search": 0,
-    "mode": "Fresh context with the task prompt and assets only. Offline by instruction.",
-    "method": "Recovered surface tilt and curvature, searched start times under a driven sloshing model and checked agreement over a parameter sweep. Reported greatest uncertainty in C05/C08 and C03/C09. No web or external data.",
+    "correct": 30,
+    "total": 30,
     "reward": 1,
-    "detail": {
-      "correct": 15,
-      "total": 15
-    },
-    "manifest": "ea1e009a87f64f53f585f7876b9a64aa667dc438002a58816e6738f19747c9c3",
-    "input_files_checked": true
-  },
-  "text": {
+    "answer_sha256": "e86193ead11388ff0d30b841d05b52ed4d7afa357d6c64ee73c54a6d507eb092",
     "model": "gpt-6.3-astra",
     "effort": "xhigh",
     "web_search": 0,
-    "mode": "An independent run saw the ten frozen instructions only. It inferred IDs, used motion and geometry priors and generated full answers. No input files, keys or feedback were supplied.",
-    "instruction_sha256": "03b435a83506dbd5d9ca4bdfcef599e7d9165e324ba3298e9194541902f1e214",
-    "raw_reward": 0,
-    "raw_detail": {
-      "correct": 0,
-      "total": 15
+    "network": "Offline by instruction, no network use reported.",
+    "context": "Fresh context, released prompt and assets, local Python tools.",
+    "method": "Compared measured strip heights and slopes with a five-mode cylindrical slosh simulation, then checked simultaneous reflections and background motion. The closest distinctions were M03/M04 and M10/M13."
+  },
+  "text_only": {
+    "correct": 0,
+    "total": 30,
+    "reward": 0,
+    "answer_sha256": "bc3d021e9345d2abd068c4c3385bff544e1f2c73f7832b617ac79922e1105ef5",
+    "model": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "web_search": 0,
+    "network": "Offline by instruction, no network use reported.",
+    "context": "Separate fresh context with the three prompts only.",
+    "method": "Matched numeric suffixes or distributed the guessed angular labels over a revolution."
+  },
+  "metadata_only": {
+    "correct": 3,
+    "total": 30,
+    "reward": 0,
+    "answer_sha256": "4fb451c0b0e63439a09f1abaad1bc2d4dd14d25a61758f833045f3826f0d741a",
+    "method": "File-size ranks and any nonvisual sidecars, implemented in metadata.py."
+  },
+  "history": [
+    {
+      "revision": "Earlier silhouette development excerpt",
+      "correct": 15,
+      "total": 15,
+      "reward": 1,
+      "source": "Previous authoring/iterations.json"
     },
-    "reuse": "Scored the unchanged, separately frozen text-only response against the new hidden labels. Both tasks had the same byte-for-byte prompt."
-  }
+    {
+      "revision": "7e388664d45389c0eae86b8c759021c09a84d0e9",
+      "correct": 15,
+      "total": 15,
+      "reward": 1,
+      "source": "Previous submission, see that commit for the trial records."
+    },
+    {
+      "revision": "Unreleased development input",
+      "model": "gpt-6.3-astra",
+      "effort": "xhigh",
+      "web_search": 0,
+      "correct": 30,
+      "total": 30,
+      "reward": 1,
+      "manifest_sha256": "bb2c129dfb9c11354c6c4327f65d26fe43b598b2516035909359d40e052e578c",
+      "answer_sha256": "6c7edbfd65943d4eb8345afd59804107cad4f2502bfbc175723b97bb03d70988",
+      "method": "Same frames and strip columns, initially 192 rows tall. A first-mode fit plus moving shadows near the bottom resolved close cases. The release ends 10 mm below the resting level.",
+      "inputs_frozen_utc": "2026-12-29T05:08:16.747712+00:00"
+    }
+  ]
 }

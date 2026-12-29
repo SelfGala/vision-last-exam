@@ -1,19 +1,34 @@
-"""Read cup silhouettes and compare their transients to a forced free-surface mode."""
+"""Reassemble two simultaneously recorded water strips and the XYZ command for each ride."""
+import json
+import os
 from pathlib import Path
-import os,json
-import numpy as np
-import cv2 as cv
-from scipy.ndimage import median_filter
-from scipy.optimize import linear_sum_assignment
 
-def curve(scan):
-    panels = scan.reshape(4,256,6,258).transpose(0,2,1,3).reshape(24,256,258)
-    y = ((panels > 127).sum(1) - 128) / 2.8
-    right = np.median(y[:,-22:],axis=1)
-    left = np.median(y[:,:22],axis=1)
-    tilt = (right-left) / (2*.82)
-    crest = np.max(median_filter(y, (1,9)),axis=1)
-    return tilt, crest
+import cv2 as cv
+import numpy as np
+from scipy.optimize import Bounds, LinearConstraint, milp
+from scipy.sparse import coo_matrix
+
+
+def load(folder):
+    def read_side(side):
+        paths = sorted((folder / "strips").glob(side + "*.png"))
+        sheets = np.array([cv.imread(str(f)) for f in paths])
+        clips = sheets.reshape(len(paths), 3, 124, 8, 30, 3).transpose(0, 1, 3, 2, 4, 5)
+        return [p.stem for p in paths], clips.reshape(len(paths), 24, 124, 30, 3)
+
+    left, l = read_side("L")
+    right, r = read_side("R")
+    paths = sorted((folder / "motion").glob("*.csv"))
+    tracks = [np.loadtxt(p, delimiter=",", skiprows=1) for p in paths]
+    return left, right, [p.stem for p in paths], np.stack([l, r]), tracks
+
+
+def measure(strips, level=110):
+    # Find a bright-to-dark transition per column, with bounded influence for specular highlights.
+    photo = strips[..., :2].mean(-1)
+    edge = np.clip((photo - level) / 36, -1, 1).cumsum(-2).argmax(-2) + 1
+    return np.median((96 - edge) / 2.8, axis=-1)
+
 
 def mode(track, damping=.012, omega=18.9, vertical=True):
     # Integrate the two horizontal components. Vertical drive changes the restoring force.
@@ -30,28 +45,59 @@ def mode(track, damping=.012, omega=18.9, vertical=True):
         pos[j+1]=pos[j]+dt*vel
     return np.stack([np.interp(ts,t,z) for z in pos.T],-1)
 
-def estimate(clips, tracks, damping=.012, omega=18.9, weight=.35, vertical=True, start=0, end=132):
-    Y=np.array([mode(t,damping,omega,vertical) for t in tracks])
-    p=np.lib.stride_tricks.sliding_window_view(Y[:,start:end+24],24,axis=1).transpose(0,1,3,2)
-    tilt,peak=np.array([curve(c) for c in clips]).transpose(1,0,2)
-    err_y=p[None,:,:,:,1]-tilt[:,None,None,:]
-    err_h=np.linalg.norm(p,axis=3)[None]-peak[:,None,None,:]
-    loss=(np.log1p((err_y/3)**2)+weight*np.log1p((err_h/3)**2)).mean(3)
-    return loss.min(2),loss.argmin(2)+start
+def predict(tracks, damping=.012, omega=18.9, vertical=True):
+    signals = np.array([mode(t, damping, omega, vertical) for t in tracks])
+    return np.lib.stride_tricks.sliding_window_view(signals, 24, axis=1)
 
-def load(folder):
-    pf=sorted((folder/'cup').glob('*.png'))
-    tf=sorted((folder/'motion').glob('*.csv'))
-    images=[cv.imread(str(f),cv.IMREAD_GRAYSCALE) for f in pf]
-    paths=[np.loadtxt(f,delimiter=',',skiprows=1) for f in tf]
-    return [p.stem for p in pf],[t.stem for t in tf],images,paths
 
-def main():
-    root=Path(os.environ.get('VLE_WORKSPACE_DIR','/workspace'))
-    cups,logs,images,tracks=load(root)
-    costs,_=estimate(images,tracks)
-    answer={cups[i]:logs[j] for i,j in zip(*linear_sum_assignment(costs))}
-    (root/'answer.json').write_text(json.dumps(answer,sort_keys=True),encoding='utf-8')
+def residuals(y, wave, radius=.5, clip=True):
+    # Surface at each half-radius station: signed transverse tilt plus
+    # the higher of the front and back rims along its viewing chord.
+    depth = abs(wave[:, :, 0]) * np.sqrt(1 - radius**2)
+    tilt = radius * wave[:, :, 1]
+    left, right = depth - tilt, depth + tilt
+    if clip:
+        left = np.clip(left, -10, 34)
+        right = np.clip(right, -10, 34)
+    return y[0][:, None, None, :] - left, y[1][:, None, None, :] - right
 
-if __name__=='__main__':
-    main()
+
+def costs(y, wave, radius=.5, clip=True, both=True):
+    a, b = residuals(y, wave, radius, clip)
+    # Both observations must agree at the SAME unknown starting frame.
+    slope = np.log1p(((b[None] - a[:, None]) / 3)**2)
+    if both:
+        slope += np.log1p(((b[None] + a[:, None]) / 6)**2)
+    return slope.mean(-1).min(-1)
+
+
+def match(cost, forbidden=None):
+    # Each triplet consumes exactly one left strip, right strip and command.
+    n = len(cost)
+    cells = np.indices(cost.shape).reshape(3, -1) + n * np.arange(3)[:, None]
+    col = np.tile(np.arange(cost.size), 3)
+    a = coo_matrix((np.ones(len(col)), (cells.ravel(), col)), shape=(3*n, cost.size)).tocsc()
+    upper = np.ones_like(cost)
+    if forbidden is not None:
+        upper[forbidden] = 0
+    fit = milp(cost.ravel(), integrality=1, bounds=Bounds(0, upper.ravel()),
+               constraints=LinearConstraint(a, 1, 1), options={"mip_rel_gap": 0.})
+    if not fit.success:
+        raise RuntimeError(fit.message)
+    return list(zip(*np.where(fit.x.reshape(cost.shape) > .5))), fit.fun
+
+
+def answer(ids, selected):
+    left, right, commands = ids
+    return {strip: commands[k] for i, j, k in selected for strip in (left[i], right[j])}
+
+
+def solve(folder):
+    *ids, images, tracks = load(folder)
+    selected, _ = match(costs(measure(images), predict(tracks)))
+    return answer(ids, selected)
+
+
+if __name__ == "__main__":
+    workspace = Path(os.environ.get("VLE_WORKSPACE_DIR", "/workspace"))
+    (workspace / "answer.json").write_text(json.dumps(solve(workspace)), encoding="utf-8")
