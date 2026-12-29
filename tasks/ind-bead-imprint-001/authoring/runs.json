@@ -29,5 +29,17 @@
       "max": 55.094147983669345,
       "rms": 18.699360533059114
     }
+  },
+  "metadata": {
+    "method": "Hold the initial pose using only frame IDs and filenames. There are no other sidecars.",
+    "reward": 0,
+    "detail": {
+      "total": 446,
+      "within_max": 92,
+      "max": 53.76137769342786,
+      "rms": 17.831137167426334
+    },
+    "answer_file": "metadata.json",
+    "answer_sha256": "cce26fa85a76c96741a6d7a5ec369271f6b82de787f4b8e7d5457f5e6744032a"
   }
 }
