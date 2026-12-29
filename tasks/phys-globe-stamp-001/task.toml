@@ -22,7 +22,7 @@ face_policy = "strict_zero_face"
 audio_removed = true
 image_count = 358
 image_resolution = "640x372"
-reward_rule = "Unit directions at every sixth supplied frame after the first. Every angular error at most 8 degrees and RMS at most 4 degrees."
+reward_rule = "Unit directions at every sixth supplied frame after the first. Every angular error at most 5 degrees and RMS at most 4 degrees."
 
 [agent]
 timeout_sec = 7200

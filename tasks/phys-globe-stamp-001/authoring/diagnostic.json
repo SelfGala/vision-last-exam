@@ -1,41 +1,41 @@
 {
   "median-flow-13": {
-    "correct": 32,
+    "correct": 23,
     "total": 58,
     "max_deg": 24.981,
     "rms_deg": 9.837,
     "reward": 0
   },
   "sphere-phase-13": {
-    "correct": 36,
+    "correct": 24,
     "total": 58,
     "max_deg": 15.988,
     "rms_deg": 7.857,
     "reward": 0
   },
   "median-flow-21": {
-    "correct": 30,
+    "correct": 23,
     "total": 58,
     "max_deg": 25.201,
     "rms_deg": 9.977,
     "reward": 0
   },
   "sphere-phase-21": {
-    "correct": 28,
+    "correct": 20,
     "total": 58,
     "max_deg": 16.619,
     "rms_deg": 9.412,
     "reward": 0
   },
   "median-flow-31": {
-    "correct": 27,
+    "correct": 24,
     "total": 58,
     "max_deg": 26.391,
     "rms_deg": 11.598,
     "reward": 0
   },
   "sphere-phase-31": {
-    "correct": 24,
+    "correct": 18,
     "total": 58,
     "max_deg": 25.288,
     "rms_deg": 13.107,

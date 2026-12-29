@@ -100,7 +100,7 @@ def score(predictions):
         assert values.keys() == truth.keys()
         err = np.array([np.degrees(np.arccos(np.clip(np.dot(values[k], v), -1., 1.)))
                         for k, v in truth.items()])
-        hit = int(np.count_nonzero(err <= 8.))
+        hit = int(np.count_nonzero(err <= 5.))
         rms = np.sqrt(np.mean(err**2))
         numbers[tag] = dict(correct=hit, total=len(err), max_deg=round(float(err.max()), 3),
                             rms_deg=round(float(rms), 3), reward=int(hit == len(err) and rms <= 4.))

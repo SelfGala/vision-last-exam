@@ -48,10 +48,10 @@ def compare(pred, gold):
         cos = float(dot / (norm * sum(v*v for v in ref)).sqrt())
         errors.append(math.degrees(math.acos(min(1., max(-1., cos)))))
     rms = math.sqrt(sum(x*x for x in errors) / len(errors))
-    correct = sum(x <= 8. for x in errors)
+    correct = sum(x <= 5. for x in errors)
     return int(correct == len(errors) and rms <= 4.), {
         "correct": correct, "total": len(errors), "max_deg": max(errors), "rmse_deg": rms,
-        "outside_limit": [k for k, e in zip(gold, errors) if e > 8.]}
+        "outside_limit": [k for k, e in zip(gold, errors) if e > 5.]}
 
 
 def grade(path):

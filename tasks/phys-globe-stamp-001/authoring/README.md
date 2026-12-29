@@ -12,7 +12,7 @@ Run `python authoring/witness.py result.json` from the task root with NumPy, Sci
 2. Correlate local map features at multiple time separations. Solve the graph of phase differences with a robust loss. Using the initial axle throughout is an approximation for the turning stand in B.
 3. In C, separate registration within the take loses nine directions. Add `--separate` after the output path to run that ablation. Combine the bright observations from A into one longitude map, match each dim chart to that map and find a continuous sequence of longitudes. Subtract the recovered opening longitude for C before rotating the point.
 
-Run `python authoring/controls.py` for the [six adjacent-frame comparisons](diagnostic.json). Median image flow with the estimated centre motion removed reaches 32/58 at best. Lifting the matches to the visible surface and accumulating axial phase reaches 36/58. Both accumulate errors when a hand crosses the rim.
+Run `python authoring/controls.py` for the [six adjacent-frame comparisons](diagnostic.json). Both median flow and the sphere-based phase estimate reach at most 24/58 at the 5° limit. Occlusion by the hand introduces drift. Separate within-take registration reaches 49/58. Adding the shared map resolves the nine remaining directions in C.
 
 ## Sensor reference and alignment
 
@@ -24,18 +24,16 @@ Use the RGB header timestamps in `camera_rgb_camera_info.csv`. Each matches its 
 
 The [source excerpts](../solution/records.json) supply these poses for the reference computation. The point is fixed to the sphere and the direction is relative to the moving centre. No translation is added.
 
-## Why these angular limits?
+## Why 5° per direction?
 
-[Timing checks](timing.json) compare the joint-and-stand reconstruction with the relative rotation of the tracked ball marker. The maximum discrepancy is 4.79° and the RMS is 2.22°. These reconstructions share the motion-capture system. Moving the image times by half an original frame in either direction changes a reference by at most 2.21°. The per-point cap of 8° leaves room for this variation. The 4° RMS requirement also limits accumulated drift.
+The [timing check](timing.json) compares the stand-and-joint reconstruction with the tracked ball marker. The two reconstructions share a motion-capture system. Across all 58 directions they differ by at most 4.79° with 2.22° RMS. Shifting all timestamps by ±16.7 ms changes any one direction by at most 2.21°. The 5° cap accommodates the observed reconstruction discrepancy and the 4.36° maximum error of the image-only solution. The 4° RMS limit also constrains sustained drift.
 
-Put `globe.tar.gz` and the three take archives from [the source index](source.json) in one directory. Run `python authoring/replay.py ARCHIVE_DIR` to verify the archive hashes, image mapping, camera data, sampled poses and all 58 directions.
+Put `globe.tar.gz` and the three take archives from the [source index](source.json) in one directory. Run `python authoring/replay.py ARCHIVE_DIR` to verify archive hashes, frames, poses, the timing comparison and all 58 directions.
 
 ## Blind evaluation
 
-One independent GPT-6.3 Astra xhigh trial received the [prompt](../instruction.md) and released assets in a fresh context. Local computation and image inspection were available. Network use was excluded by instruction, with zero web searches.
+One fresh **GPT-6.3 Astra High** trial received the 5° prompt and the released inputs. It used local Python and image inspection, with network use prohibited by instruction and zero web searches. The solver matched surface features and estimated rotation of the stand in B. [Its answer](visual.json) passed 58/58 with 2.46° maximum error, 1.07° RMS and reward 1. The largest deviation was C084 in the dim sequence.
 
-**58/58 directions within 8°, maximum 2.72° and RMS 1.23°, reward 1.** Fit a perspective sphere with the cropped intrinsics and lens distortion, aligned map texture across views and jointly refined centres and rotations. The largest change under a separate per-take fit was 0.92°.
+The [earlier High](earlier_high.json) and [earlier xhigh](earlier_xhigh.json) answers came from the 8° prompt. Both still pass 58/58 when rescored at 5°. The earlier prompt-only answer and the metadata-only control each pass 12/58 under the current rule, reward 0. All images, query times and reference directions stayed fixed.
 
-A separate prompt-only run scored 0. The [non-image control](sidecar.py) scored 0 (15/58 scored groups). [Run records](runs.json) include the answer hashes and component scores. [Input hashes](manifest.json) identify the exact trial version. The [visual answer](visual.json), [prompt-only answer](text.json) and [non-image answer](sidecar.json) can be regraded with the submitted verifier.
-
-From the task root run `python authoring/regrade.py`. This uses the task's verifier on copies of the saved answers in a temporary workspace.
+Run `python authoring/regrade.py` from the task root to check [input hashes](manifest.json) and score each [saved answer](runs.json), including the image-only reconstruction.

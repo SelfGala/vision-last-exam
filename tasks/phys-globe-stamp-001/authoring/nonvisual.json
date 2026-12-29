@@ -1,15 +1,16 @@
 {
-  "kind": "Deterministic non-image control. Executed on a copy containing JSON sidecars only.",
+  "kind": "Deterministic non-image control using camera.json and the opening direction.",
   "method": "sidecar.py",
   "answer_file": "sidecar.json",
   "answer_sha256": "b9d0d1e6f79bf6afa39b3530a88f16be97f24bdf10d4ee2f119e2264862565f0",
   "reward": 0,
   "detail": {
-    "correct": 15,
+    "correct": 12,
     "total": 58,
     "max_deg": 147.47175869839108,
     "rmse_deg": 61.754923226903315,
     "outside_limit": [
+      "A018",
       "A024",
       "A030",
       "A036",
@@ -41,6 +42,8 @@
       "B090",
       "B096",
       "B102",
+      "B120",
+      "C018",
       "C024",
       "C030",
       "C036",

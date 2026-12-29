@@ -110,6 +110,10 @@ def main(folder):
                 actual = cv.imread(str(TASK/"environment"/"assets"/out))
                 diff = np.abs(actual.astype(float)-cv.imdecode(encoded, 1))
                 assert diff.mean() < .02 and diff.max() <= 3
+    reported = load(HERE / "timing.json")
+    for label, stats in metrics.items():
+        for field, values in stats.items():
+            assert np.allclose(values, reported[label][field], atol=1e-5, rtol=0)
     assert set(rebuilt) == set(gt)
     for key in gt:
         assert np.allclose(rebuilt[key], gt[key], atol=1e-8)
