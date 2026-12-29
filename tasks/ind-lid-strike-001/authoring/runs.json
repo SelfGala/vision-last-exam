@@ -1,0 +1,69 @@
+{
+  "visual": {
+    "model": "GPT-6.3 Astra",
+    "effort": "xhigh",
+    "attempts": 1,
+    "web_search": 0,
+    "mode": "Fresh context. Only the prompt and released assets. Local Python and image inspection available. No network use by instruction.",
+    "frozen_utc": "2026-12-29T09:48:04.674659+00:00",
+    "manifest_sha256": "0aa556ff67f496eb3e71b2dc4faf7f1eff2db5a8d1415983a6df84b7b16d2cfd",
+    "answer_file": "visual.json",
+    "answer_sha256": "c7fc24a54f3fb1961615b9e3bd29b14835350b5433ed923db5d580a642196585",
+    "reward": 1,
+    "detail": {
+      "correct": 38,
+      "total": 38,
+      "max_deg": 2.548911,
+      "max_mm": 3.242922,
+      "rmse_deg": 1.1167810957261923,
+      "rmse_mm": 1.2588953539404153
+    },
+    "method": "Calibrated both views with fiducials, reconstructed eight bodies, simulated 3x3 filtered contacts and checked camera and rim perturbations.",
+    "tools": [
+      "PowerShell",
+      "Python",
+      "OpenCV",
+      "NumPy",
+      "SciPy",
+      "image viewing"
+    ],
+    "item_summary": "38/38 contacts, maximum errors 2.55° and 3.24 mm, RMS 1.12° and 1.26 mm",
+    "gt_sha256": "d371ba86d56b05a4473e29bcd038d2d08edfb78792dd422a8b6adc96e362b01d",
+    "evaluator_sha256": "19a2737df42afbb896bf0ece6d78523df7b674d42fe9402d0033e8c55481e786"
+  },
+  "text": {
+    "model": "GPT-6.3 Astra",
+    "effort": "xhigh",
+    "attempts": 1,
+    "web_search": 0,
+    "mode": "One fresh context for eight independent prompts with output key ranges. No images or sidecar data. No network use by instruction.",
+    "answer_file": "text.json",
+    "answer_sha256": "e257f18ba5ad964aff377adafb98c1cece12b604d51f10e5f44b17e766030a08",
+    "reward": 0,
+    "detail": {
+      "correct": 2,
+      "total": 38,
+      "max_deg": 30.647931,
+      "max_mm": 33.547278,
+      "rmse_deg": 9.207415062042047,
+      "rmse_mm": 15.160345448659772
+    },
+    "method": "Predicted 49 degrees and 21 mm for every mount.",
+    "key_format": "Mount identifiers are G01 through G38."
+  },
+  "sidecar": {
+    "kind": "Deterministic non-image control. Executed on a copy containing JSON sidecars only.",
+    "method": "sidecar.py",
+    "answer_file": "sidecar.json",
+    "answer_sha256": "980db803ef5628f3f6695fb63aedeae814544b8fb767a6785ebcb9bf3399dc51",
+    "reward": 0,
+    "detail": {
+      "correct": 3,
+      "total": 38,
+      "max_deg": 27.70368467209258,
+      "max_mm": 23.826809620810597,
+      "rmse_deg": 8.610053758587298,
+      "rmse_mm": 12.702360848363751
+    }
+  }
+}

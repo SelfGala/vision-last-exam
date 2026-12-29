@@ -1,0 +1,8 @@
+TIP3D: An In-the-Wild Benchmark Dataset For 3D-Reconstruction Of Tiny Industrial Parts
+Mikhail Polikarpov, Siddhesh Kakade and Oskar Müller
+https://zenodo.org/records/22771386
+
+Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+
+The two V2 stacked photographs were losslessly repacked with neutral names. The laser scan was leveled, registered and median-filtered to derive slotted-lid contact measurements. The review overlay shows reconstructed cylinders.

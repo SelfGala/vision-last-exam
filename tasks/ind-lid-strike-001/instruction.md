@@ -1,0 +1,11 @@
+# Where does each strip of the lid catch?
+
+A box of loose cylindrical capacitors has a slotted inspection lid. Each strip of the lid swings independently. Some strips can pass beside the highest capacitor and catch a lower one. For every strip specified below, find the angle at which it stops and the horizontal distance from its hinge to the first point of contact.
+
+The photographs /workspace/view_A.png and /workspace/view_B.png show opposite sides of the same undisturbed pile. The cans are nominally 18 mm in diameter and 25 mm long. Ignore the fine wire leads. The reference surface was measured separately by laser on a 0.5 mm grid with a 3 by 3 median filter. Treat contact as a geometric test on the rigid bodies. Nothing rolls, bends or slides.
+
+In /workspace/rig.json each camera has an intrinsic matrix K, OpenCV distortion coefficients and the four world corners of each 25 mm ArUco tag in OpenCV detector order (DICT_5X5_1000). All lengths are in millimetres. The tabletop is z = 0 with +z up. The origin is at the center of the four tags on the table. The +x direction runs from tag 5 to 6 and +y from 5 to 8.
+
+Each entry in mounts describes an independent trial as [azimuth_degrees, lateral_offset_mm]. For azimuth a let n = (cos a, sin a) and t = (-sin a, cos a) in table coordinates. The hinge axis runs parallel to t through 51 n at table height. The center of the strip at its hinge is 51 n + (lateral_offset_mm) t. The strip is 8 mm wide along t, including its edges, with negligible thickness. It extends far enough to cover the pile. Lower it from vertical (90 degrees) toward horizontal, where it points along -n (0 degrees). At first contact measure the remaining opening angle above the table and the horizontal distance perpendicular to the hinge axis, not the distance along the sloping strip.
+
+Write /workspace/answer.json as a UTF-8 JSON object with exactly the 38 mount keys, once each, without padding. Each value is [opening_angle_degrees, horizontal_distance_mm], two finite numbers in [0,90] and [0,110] respectively. Reward is 1 if the absolute errors at every mount are at most 4 degrees and 5 mm and the respective root mean square errors across all mounts are at most 2 degrees and 2.5 mm. Otherwise it is 0.
