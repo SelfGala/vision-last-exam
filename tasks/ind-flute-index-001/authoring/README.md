@@ -1,43 +1,42 @@
-# A quarter turn later, is that still the same cutting edge?
+# Recovering the spindle register from a moving inspection window
 
-## Where the decision changes
+![Three windows at their original camera heights](evidence.png)
 
-F14 shows the ambiguity. Its starting angle is 290.53°. Cubic interpolation of the center and width traces favors 200.30°, almost one flute away. Keeping the weak side harmonics resolves F14 and all other groups. Unweighted harmonic fitting gives 120/128. Two neighboring pairs of masks for cutter B are duplicates. Dropping all four affected views leaves 128/128.
+Q093 and Q205 occupy successive angular slots but share no camera rows. Q105, one slot farther on, overlaps Q093 by 132 raw rows and Q205 by 316. The two disjoint views have a directed score of 0.111. Their respective links to Q105 score 0.739 and 0.809. There are 40 adjacent pairs with disjoint row ranges around the revolution.
 
-Measure the midpoint and width of the silhouette down the helix. Fit a regularized angular model on the supplied calibration masks, retaining weak harmonics that differ from flute to flute. Search all starting slots against all five views of each group. The closest out-of-tolerance competitor costs 1.100 times the best fit, and all 128 predictions are within 0.91° against a 3° gate.
+## Reconstruction
 
-## Source and labels
+An axial change of crop position also shifts the image sideways because the spindle is tilted. Correct that shear using the measured angle. Long highlights follow the helix. Small wear marks produce gradients in two directions and can be tracked across overlapping windows. Weight the high-frequency detail by the local gradient structure and search vertical overlaps for a series of leftward shifts.
 
-The ELTE-TCM-46k release records an angle in each file name. Its nominal one-revolution register gives all 128 first-view labels. Each cutter has its own origin.
+The strongest shifts estimate signed angular increments. Fit all increments on the unit circle with seven calibrated phases fixed. Assign each register slot once in circular order and allow adjacent exchanges where they reduce the discrepancy with the motion measurements. The [reference implementation](../solution/compute.py) uses 1,454 directed links at a correlation cutoff of 0.40.
 
-Use the eight 8 mm four-flute cutters 079–082 and 084–087. Crop the source’s tilt-corrected masks in common coordinates. Remove the repeated 360° endpoint to obtain 399 slots per cutter. Reserve every 16th slot for calibration. Each of 16 disjoint groups per cutter contains five views at a step of 25 slots. The selection seed is in source.json.
+| Test | Result |
+| --- | ---: |
+| Width and midpoint Fourier fit with one-to-one assignment, best of five thresholds | 5/392 |
+| Local next-view choice, including anchors | 301/399 links |
+| One-to-one next-view assignment, including anchors | 291/399 links in 17 cycles |
+| Global fit without correcting the shaft tilt | 354/392 |
+| Global fit with tilt correction | 392/392 |
 
-[Hugging Face](https://huggingface.co/datasets/alirezafalah/ELTE-TCM-46k) · `alirezafalah/ELTE-TCM-46k@1a1879edc5e6412e5654b1383214497a94757a64` · CC-BY-4.0. See `../NOTICE` for credits and `source.json` for the source records.
+Choosing a successor by a one- or two-pixel shift breaks the revolution into 17 cycles even with a one-to-one assignment. The largest contains 187 views. The global comparisons use 1.35 output pixels of lateral motion per slot. This is an approximate texture speed on the visible relief. The reference gives 388 exact slots and four errors of one slot. The source samples 360°/399 per position and rounds each label to 0.01°, so adjacent recorded angles can differ by 0.90° or 0.91°. The tolerance admits one slot. At cutoffs 0.39 and 0.40 all three tested motion scales pass. Weaker edges at 0.36 or 0.38 admit wrong links, giving 388–390 correct.
 
-## Measurement checks
+## What fixes the angle
 
-The source angles are nominal register values rounded to 0.01°. The scoring window is 3°, a little over three slots.
+The [ELTE-TCM-46k release](https://huggingface.co/datasets/alirezafalah/ELTE-TCM-46k) records a nominal angle in each TIFF filename. The first cutter from the earlier set, tool079, supplies one full revolution. The other seven cutters are outside this revision. All 399 distinct positions are present. The repeated 360° endpoint is omitted. Every 57th position is a reference. The remaining 392 positions form the test set.
 
-The index lists every input mask and its recorded angle. See `controls.json`, `indices.json`.
+Each image is a 576 × 448 colour crop of a 2600 × 2128 photograph, reduced fourfold. The crop heights were drawn independently of the angles and kept from the fixed-column pilot. Crop centres follow the 1.14496° shaft tilt from `applied_per_tool_rotations.json`. [source.json](source.json) gives the exact windows, archived paths and hashes. See the [authors' description of the imaging setup](https://doi.org/10.21203/rs.3.rs-11941554/v1).
 
-## Independent evaluation
+GPT-6.3 Astra xhigh recovered all 392 recorded angles in a fresh offline run. It used whitened texture correlations, crop displacement correction and robust least squares. The fixed-column pilot also passed. The prompt-only and metadata-only controls reached 3/392 and 2/392.
 
-GPT-6.3 Astra xhigh received the prompt and assets in a fresh context with offline instructions (`web_search = 0`). 128/128. The model estimated axial displacement and aligned the helical profiles, including a check on an unstable band of cutter H. Thumbnail correlation with cubic interpolation gets 100/128.
+## Reproduction
 
-A separate context received only the ten task prompts. This answer scored 0.
-
-`runs.json` records the evaluations. `visual.json` and `text.json` are the answers scored by the verifier.
-
-## Reproduce
-
-From the task root use Python 3.11 with NumPy, SciPy and OpenCV.
+Run from the task root with Python 3.11, NumPy, SciPy and OpenCV.
 
 ```sh
 python authoring/check.py
 python authoring/diagnostic.py
-python authoring/reconcile.py "PATH_TO_SOURCE"
+python authoring/evidence.py
+python authoring/reconcile.py "SOURCE"
 ```
 
-The first command checks the frozen inputs and verifier, including both saved predictions. The second reproduces the comparison in `diagnostic.json`. For the last command, set `PATH_TO_SOURCE` to the original masks_tilted.tar.gz archive. The source check reads the public records independently of the visual solver.
-
-To run the solver, copy `environment/assets` to an empty work directory, set `VLE_WORKSPACE_DIR` to that copy and run `python solution/compute.py`. The solver writes `answer.json` there. The verifier compares it with `tests/gt.json`. 1 if each of 128 angles in [0,360) has circular error at most 3 degrees. Otherwise 0.
+The first command checks hashes and replays the saved predictions through the verifier. The next two reproduce the controls and figure. The last command rebuilds the visual inputs and labels from the original `images/tool079.zip` file (SOURCE). See [runs.json](runs.json) for the blind trials and [diagnostic.json](diagnostic.json) for the measured comparisons.

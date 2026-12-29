@@ -1,61 +1,55 @@
-"""Reconcile source measurements with the task. See README for the input path."""
+"""Rebuild every labelled input from the source archive specified in the README."""
 import hashlib
 import json
 import sys
+import zipfile
 from pathlib import Path
 
 import cv2 as cv
 import numpy as np
 
-here = Path(__file__).resolve().parent
-src = json.loads((here/"source.json").read_text(encoding="utf-8"))
-assets = here.parent/"environment"/"assets"
-recorded = json.loads((here.parent/"tests"/"gt.json").read_text(encoding="utf-8"))
-raw = Path(sys.argv[1])
+root = Path(__file__).resolve().parents[1]
+assets = root / "environment" / "assets"
+source = json.loads((root / "authoring" / "source.json").read_text(encoding="utf-8"))
+gold = json.loads((root / "tests" / "gt.json").read_text(encoding="utf-8"))
+original = Path(sys.argv[1])
 cv.setNumThreads(1)
 
 
-def sha(path):
-    with path.open("rb") as handle:
-        digest = hashlib.sha256()
-        for part in iter(lambda: handle.read(1048576), b""):
-            digest.update(part)
-        return digest.hexdigest()
+def digest(path):
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
 
-
-import tarfile
-
-
-def check():
-    assert sha(raw) == src["sha256"]
-    files = json.loads((here/"indices.json").read_text(encoding="utf-8"))
-    need = {v[0]:k for k,v in files.items()}
-    assert len(need)==len(files)==840
-    angles = {}
-    with tarfile.open(raw,"r:gz") as tar:
-        for item in tar:
-            if item.name not in need:
-                continue
-            key = need[item.name]
-            data = tar.extractfile(item).read()
-            assert hashlib.sha256(data).hexdigest() == files[key][2]
-            im = cv.imdecode(np.frombuffer(data,"u1"),0)
-            assert np.array_equal(im[16:1800,640:2040],cv.imread(str(assets/key),0))
-            angles[key] = float(Path(item.name).name.split("_")[0])
-    assert len(angles)==840
-    index = json.loads((assets/"indexes.json").read_text(encoding="utf-8"))
-    truth = {}
-    for cutter in index.values():
-        for key,angle in cutter["calibration"].items():
-            assert angle==angles[key]
-        for group,names in cutter["groups"].items():
-            assert all(angles[name]==round(360*files[name][1]/cutter["slots"],2) for name in names)
-            first = files[names[0]][1]
-            assert all(files[name][1] == (first+25*i)%cutter["slots"] for i,name in enumerate(names))
-            truth[group] = angles[names[0]]
-    assert truth == recorded
-    print("840 released masks and 128 nominal starts agree with their original files.")
-
-
-if __name__ == "__main__":
-    check()
+assert digest(original) == source["sha256"]
+reg = json.loads((assets / "indexes.json").read_text(encoding="utf-8"))
+assert reg["slots"]==399 and len(reg["queries"])==392 and len(reg["calibration"])==7
+fields = source["fields"]
+positions = {}
+with zipfile.ZipFile(original) as archive:
+    ordered = sorted(archive.namelist())
+    assert len(ordered)==400 and ordered[-1].endswith("/360.00_degrees.tiff")
+    for name, spec in fields.items():
+        path = spec["path"]
+        angle = float(Path(path).name.split("_")[0])
+        assert angle == spec["angle"]
+        assert angle < 360 and path not in positions
+        positions[path] = name
+        raw = archive.read(path)
+        assert hashlib.sha256(raw).hexdigest() == spec["sha256"]
+        image = cv.imdecode(np.frombuffer(raw, np.uint8), cv.IMREAD_COLOR)
+        assert image.shape == (2128,2600,3)
+        x, y = spec["raw_x"], spec["raw_y"]
+        assert 280<=y<=920 and x==1072+round((y-600)*np.tan(np.deg2rad(source["axis_deg"])))
+        crop = cv.resize(image[y:y+448, x:x+576], (144,112), interpolation=cv.INTER_AREA)
+        assert np.array_equal(crop, cv.imread(str(assets / "views" / (name+".png"))))
+assert sorted(positions)==ordered[:-1]
+for slot, path in enumerate(ordered[:-1]):
+    name = positions[path]
+    angle = float(Path(path).name.split("_")[0])
+    assert abs(angle-360*slot/399)<.00501
+    if slot%57 == 0:
+        assert reg["calibration"][name]==angle and name not in gold
+    else:
+        assert name in reg["queries"] and gold[name]==angle
+assert set(reg["queries"])==set(gold)
+print("399 original TIFFs and colour crops, 7 anchors and 392 nominal angles verified.")

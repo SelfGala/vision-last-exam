@@ -39,8 +39,8 @@ def compare(pred, gold):
             return 0, {"status":"invalid azimuth"}
         d = abs(v-target)
         diff.append(min(d,360-d))
-    return int(max(diff) <= 3), {
-        "total":len(diff), "correct":sum(e <= 3 for e in diff),
+    return int(max(diff) <= Decimal("0.91")), {
+        "total":len(diff), "correct":sum(e <= Decimal("0.91") for e in diff),
         "max":float(max(diff)), "rms":math.sqrt(sum(e*e for e in diff)/len(diff))}
 
 

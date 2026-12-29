@@ -1,131 +1,3601 @@
 {
-  "url": "https://huggingface.co/datasets/alirezafalah/ELTE-TCM-46k/",
+  "dataset": "https://huggingface.co/datasets/alirezafalah/ELTE-TCM-46k",
   "version": "1a1879edc5e6412e5654b1383214497a94757a64",
-  "doi": "10.57967/hf/6145",
-  "asset": "masks_tilted.tar.gz",
-  "sha256": "48ea8d7d8f2a9870750834c6cb68db3a9a822dde0a8ca8b21a8f442b2911b41c",
-  "license": "CC-BY-4.0",
-  "cohort": [
-    {
-      "tool_id": "tool079",
-      "type": "endmill",
-      "diameter_mm": "8.0",
-      "flute_number": "4",
-      "condition": "fractured",
-      "coating": "Yes",
-      "color": "light silver",
-      "symmetrical": "Unassigned",
-      "asymmetry_type": "",
-      "mean_dsi_pct": "2.96",
-      "max_dsi_pct": "3.68",
-      "num_frames": "400",
-      "notes": ""
+  "archive": "images/tool079.zip",
+  "sha256": "cb72c9c0f303af5ba5cbe93745ae73552127b5ef82094dbaa04fc962ad5a8db2",
+  "fields": {
+    "A05": {
+      "path": "tool079/000.00_degrees.tiff",
+      "angle": 0.0,
+      "sha256": "d55492fbfaa5b21f1b632a577705386cd6b6371d7447f34acb45eaab917d2d28",
+      "raw_x": 1076,
+      "raw_y": 776,
+      "width": 576,
+      "height": 448
     },
-    {
-      "tool_id": "tool080",
-      "type": "endmill",
-      "diameter_mm": "8.0",
-      "flute_number": "4",
-      "condition": "fractured",
-      "coating": "Yes",
-      "color": "dark gray",
-      "symmetrical": "paired_symmetrical",
-      "asymmetry_type": "paired",
-      "mean_dsi_pct": "2.62",
-      "max_dsi_pct": "3.6",
-      "num_frames": "400",
-      "notes": ""
+    "Q389": {
+      "path": "tool079/000.90_degrees.tiff",
+      "angle": 0.9,
+      "sha256": "65ebd64bb1bf1248eec0be2ea199e6aac0bb0fefca79339aaddf5869142e4656",
+      "raw_x": 1070,
+      "raw_y": 480,
+      "width": 576,
+      "height": 448
     },
-    {
-      "tool_id": "tool081",
-      "type": "endmill",
-      "diameter_mm": "8.0",
-      "flute_number": "4",
-      "condition": "fractured",
-      "coating": "Yes",
-      "color": "light silver",
-      "symmetrical": "paired_symmetrical",
-      "asymmetry_type": "paired",
-      "mean_dsi_pct": "3.66",
-      "max_dsi_pct": "6.46",
-      "num_frames": "400",
-      "notes": ""
+    "Q378": {
+      "path": "tool079/001.80_degrees.tiff",
+      "angle": 1.8,
+      "sha256": "e08028a4ac1d806848f46519ca1020c11e642a572b22d4a13745fd27a1e2299b",
+      "raw_x": 1075,
+      "raw_y": 748,
+      "width": 576,
+      "height": 448
     },
-    {
-      "tool_id": "tool082",
-      "type": "endmill",
-      "diameter_mm": "8.0",
-      "flute_number": "4",
-      "condition": "fractured",
-      "coating": "Yes",
-      "color": "dark gray",
-      "symmetrical": "paired_symmetrical",
-      "asymmetry_type": "paired",
-      "mean_dsi_pct": "4.68",
-      "max_dsi_pct": "5.81",
-      "num_frames": "401",
-      "notes": ""
+    "Q015": {
+      "path": "tool079/002.71_degrees.tiff",
+      "angle": 2.71,
+      "sha256": "08cecb33fd6a8f6f9862f7b150a2469d54d0879170f9d76b6ce0c5a65947e9d7",
+      "raw_x": 1068,
+      "raw_y": 416,
+      "width": 576,
+      "height": 448
     },
-    {
-      "tool_id": "tool084",
-      "type": "endmill",
-      "diameter_mm": "8.0",
-      "flute_number": "4",
-      "condition": "fractured",
-      "coating": "Yes",
-      "color": "dark gray",
-      "symmetrical": "paired_symmetrical",
-      "asymmetry_type": "paired",
-      "mean_dsi_pct": "1.27",
-      "max_dsi_pct": "1.8",
-      "num_frames": "401",
-      "notes": ""
+    "Q379": {
+      "path": "tool079/003.61_degrees.tiff",
+      "angle": 3.61,
+      "sha256": "98eeea30fd63ce315c86aa83d9d7ff54eb872f2c950f20e84d100cf5d482aa4e",
+      "raw_x": 1078,
+      "raw_y": 904,
+      "width": 576,
+      "height": 448
     },
-    {
-      "tool_id": "tool085",
-      "type": "endmill",
-      "diameter_mm": "8.0",
-      "flute_number": "4",
-      "condition": "used",
-      "coating": "Yes",
-      "color": "brown",
-      "symmetrical": "paired_symmetrical",
-      "asymmetry_type": "paired",
-      "mean_dsi_pct": "1.19",
-      "max_dsi_pct": "2.7",
-      "num_frames": "400",
-      "notes": ""
+    "Q038": {
+      "path": "tool079/004.51_degrees.tiff",
+      "angle": 4.51,
+      "sha256": "1366dcccdbeb826ebb983fc8014602fc651335e7d633eaeea455828cd9fe9602",
+      "raw_x": 1070,
+      "raw_y": 476,
+      "width": 576,
+      "height": 448
     },
-    {
-      "tool_id": "tool086",
-      "type": "endmill",
-      "diameter_mm": "8.0",
-      "flute_number": "4",
-      "condition": "used",
-      "coating": "Yes",
-      "color": "brown",
-      "symmetrical": "paired_symmetrical",
-      "asymmetry_type": "paired",
-      "mean_dsi_pct": "0.37",
-      "max_dsi_pct": "1.55",
-      "num_frames": "400",
-      "notes": ""
+    "Q228": {
+      "path": "tool079/005.41_degrees.tiff",
+      "angle": 5.41,
+      "sha256": "30ce097d7045e3141b6a72d497bea75c4d247caf316008120c47c01f531f4a9f",
+      "raw_x": 1071,
+      "raw_y": 536,
+      "width": 576,
+      "height": 448
     },
-    {
-      "tool_id": "tool087",
-      "type": "endmill",
-      "diameter_mm": "8.0",
-      "flute_number": "4",
-      "condition": "used",
-      "coating": "Yes",
-      "color": "brown",
-      "symmetrical": "paired_symmetrical",
-      "asymmetry_type": "paired",
-      "mean_dsi_pct": "0.65",
-      "max_dsi_pct": "1.53",
-      "num_frames": "400",
-      "notes": ""
+    "Q356": {
+      "path": "tool079/006.32_degrees.tiff",
+      "angle": 6.32,
+      "sha256": "e84101b4bbcb1479357ab800633490c806b99e21e1f6aa0d3ef632c04f70ee77",
+      "raw_x": 1072,
+      "raw_y": 596,
+      "width": 576,
+      "height": 448
+    },
+    "Q306": {
+      "path": "tool079/007.22_degrees.tiff",
+      "angle": 7.22,
+      "sha256": "af2bceea53f7f5321b0a3ee4aeda885391def520efba670df064eedb3db9fa81",
+      "raw_x": 1067,
+      "raw_y": 368,
+      "width": 576,
+      "height": 448
+    },
+    "Q245": {
+      "path": "tool079/008.12_degrees.tiff",
+      "angle": 8.12,
+      "sha256": "50155edae4f335ef40eb55413cd7f6c7957645bf5f9b9418445ffa3bf06a54ee",
+      "raw_x": 1073,
+      "raw_y": 652,
+      "width": 576,
+      "height": 448
+    },
+    "Q374": {
+      "path": "tool079/009.02_degrees.tiff",
+      "angle": 9.02,
+      "sha256": "ab00c0c4bd8c02681832fe679936c287abf3627d6878d9248068d2ed61661d0e",
+      "raw_x": 1078,
+      "raw_y": 900,
+      "width": 576,
+      "height": 448
+    },
+    "Q286": {
+      "path": "tool079/009.92_degrees.tiff",
+      "angle": 9.92,
+      "sha256": "511ac5abb597829bb05f73fb49965afe974682f76f78cfafcad03a773a859c27",
+      "raw_x": 1069,
+      "raw_y": 452,
+      "width": 576,
+      "height": 448
+    },
+    "Q164": {
+      "path": "tool079/010.83_degrees.tiff",
+      "angle": 10.83,
+      "sha256": "e736414c6bfcd088041b0adf9ac7178c0f25b881e622d9c4cb779030ad3a2ab7",
+      "raw_x": 1077,
+      "raw_y": 856,
+      "width": 576,
+      "height": 448
+    },
+    "Q273": {
+      "path": "tool079/011.73_degrees.tiff",
+      "angle": 11.73,
+      "sha256": "cc0fd99bd1a7c42b31f53366424e6bddfad703b50e23f85755dad451c07611ee",
+      "raw_x": 1072,
+      "raw_y": 616,
+      "width": 576,
+      "height": 448
+    },
+    "Q036": {
+      "path": "tool079/012.63_degrees.tiff",
+      "angle": 12.63,
+      "sha256": "79d38bdfed8ee18236cb4f0c5103b16b2adfa9632efcda209ff59e9af0639d5d",
+      "raw_x": 1066,
+      "raw_y": 308,
+      "width": 576,
+      "height": 448
+    },
+    "Q292": {
+      "path": "tool079/013.53_degrees.tiff",
+      "angle": 13.53,
+      "sha256": "1555e6ae8a3572705994e9a17c28e829df2f29fca9bfce9687da21e435fb52b3",
+      "raw_x": 1073,
+      "raw_y": 644,
+      "width": 576,
+      "height": 448
+    },
+    "Q005": {
+      "path": "tool079/014.44_degrees.tiff",
+      "angle": 14.44,
+      "sha256": "97c08b11ad69871dd937421722da78b9b3eca16feed44353b6f3457f75922409",
+      "raw_x": 1068,
+      "raw_y": 384,
+      "width": 576,
+      "height": 448
+    },
+    "Q358": {
+      "path": "tool079/015.34_degrees.tiff",
+      "angle": 15.34,
+      "sha256": "6b3adf7ecdb7a2e490d1c92aa552ad88f85188a908fd77ad14e9445426702e90",
+      "raw_x": 1067,
+      "raw_y": 364,
+      "width": 576,
+      "height": 448
+    },
+    "Q213": {
+      "path": "tool079/016.24_degrees.tiff",
+      "angle": 16.24,
+      "sha256": "606c5ebafa82fcdcb34995fa65bc27fa81867436b68b243dd2d1447e7072f4dc",
+      "raw_x": 1077,
+      "raw_y": 848,
+      "width": 576,
+      "height": 448
+    },
+    "Q255": {
+      "path": "tool079/017.14_degrees.tiff",
+      "angle": 17.14,
+      "sha256": "73d6b0113bb89e4a3a50c8f8b8b43d05e68a18a31b69e0cb3b3610dd5af7c8c3",
+      "raw_x": 1074,
+      "raw_y": 692,
+      "width": 576,
+      "height": 448
+    },
+    "Q360": {
+      "path": "tool079/018.05_degrees.tiff",
+      "angle": 18.05,
+      "sha256": "131923fb22379766996dbf931efe6c609af9b81f9fadc340670aaf22fb2cf7bb",
+      "raw_x": 1078,
+      "raw_y": 912,
+      "width": 576,
+      "height": 448
+    },
+    "Q361": {
+      "path": "tool079/018.95_degrees.tiff",
+      "angle": 18.95,
+      "sha256": "3f40e0cfb03053f2119bc404ba372e47be1f211d935425a7ee1484a29b8b6ad4",
+      "raw_x": 1066,
+      "raw_y": 300,
+      "width": 576,
+      "height": 448
+    },
+    "Q276": {
+      "path": "tool079/019.85_degrees.tiff",
+      "angle": 19.85,
+      "sha256": "7192b1dfd14abea0700f101b6907014a97d2616fe76dd774ebd99ba85eba91ec",
+      "raw_x": 1076,
+      "raw_y": 780,
+      "width": 576,
+      "height": 448
+    },
+    "Q021": {
+      "path": "tool079/020.75_degrees.tiff",
+      "angle": 20.75,
+      "sha256": "c9329333ac4863957a037712bb031204b0733b318ab6715fdd952d93caa8a2c8",
+      "raw_x": 1066,
+      "raw_y": 280,
+      "width": 576,
+      "height": 448
+    },
+    "Q171": {
+      "path": "tool079/021.65_degrees.tiff",
+      "angle": 21.65,
+      "sha256": "c4dbced5e57e16a432ccdce91781543d3e050bd06260350289d9cd490e92c9eb",
+      "raw_x": 1071,
+      "raw_y": 572,
+      "width": 576,
+      "height": 448
+    },
+    "Q039": {
+      "path": "tool079/022.56_degrees.tiff",
+      "angle": 22.56,
+      "sha256": "6953646fd345febef6b2a3e529efa76a7cb1107acd1a37a87ad663237e46d989",
+      "raw_x": 1072,
+      "raw_y": 584,
+      "width": 576,
+      "height": 448
+    },
+    "Q184": {
+      "path": "tool079/023.46_degrees.tiff",
+      "angle": 23.46,
+      "sha256": "9dc62149108c461e33d9bbd89b2e7909884f470c3a3be72d20ac0d36ad1b0057",
+      "raw_x": 1072,
+      "raw_y": 580,
+      "width": 576,
+      "height": 448
+    },
+    "Q075": {
+      "path": "tool079/024.36_degrees.tiff",
+      "angle": 24.36,
+      "sha256": "7918994a1ff753bf2d63f86cd56f82bf12d1bf997ba18eea3ed1271118a96f1d",
+      "raw_x": 1072,
+      "raw_y": 624,
+      "width": 576,
+      "height": 448
+    },
+    "Q317": {
+      "path": "tool079/025.26_degrees.tiff",
+      "angle": 25.26,
+      "sha256": "35ac5ef0c8b6ed8c0d6ad956d38244f29c65249165896118cf3fc09ed59b4b0a",
+      "raw_x": 1070,
+      "raw_y": 524,
+      "width": 576,
+      "height": 448
+    },
+    "Q138": {
+      "path": "tool079/026.17_degrees.tiff",
+      "angle": 26.17,
+      "sha256": "72d02c676d624f94b5d566a5f94578b2285f231d349cc93995da1150bbbba4e8",
+      "raw_x": 1075,
+      "raw_y": 736,
+      "width": 576,
+      "height": 448
+    },
+    "Q086": {
+      "path": "tool079/027.07_degrees.tiff",
+      "angle": 27.07,
+      "sha256": "159e3fcfc5c7afcf9320697b4dbb4dc68a7a843a1bf5bc11519975770f881dc4",
+      "raw_x": 1073,
+      "raw_y": 640,
+      "width": 576,
+      "height": 448
+    },
+    "Q312": {
+      "path": "tool079/027.97_degrees.tiff",
+      "angle": 27.97,
+      "sha256": "8cd0552ecfc61bb9bb6dfa3ce38a8e0b7e0d95463895a1f6895e655defe103d2",
+      "raw_x": 1075,
+      "raw_y": 764,
+      "width": 576,
+      "height": 448
+    },
+    "Q041": {
+      "path": "tool079/028.87_degrees.tiff",
+      "angle": 28.87,
+      "sha256": "a4804ef3ec96ae7065487069dedbe998da61cea1f135b59443c7b625241b77d5",
+      "raw_x": 1076,
+      "raw_y": 788,
+      "width": 576,
+      "height": 448
+    },
+    "Q061": {
+      "path": "tool079/029.77_degrees.tiff",
+      "angle": 29.77,
+      "sha256": "9317dfdb69940888df16930cd775b50ad60e94e16091d0ad60dfaef89650e5d7",
+      "raw_x": 1067,
+      "raw_y": 372,
+      "width": 576,
+      "height": 448
+    },
+    "Q247": {
+      "path": "tool079/030.68_degrees.tiff",
+      "angle": 30.68,
+      "sha256": "a31e831704444d38d41878e003c922b7e9998190299052298ccd3b56b607c9b9",
+      "raw_x": 1078,
+      "raw_y": 888,
+      "width": 576,
+      "height": 448
+    },
+    "Q042": {
+      "path": "tool079/031.58_degrees.tiff",
+      "angle": 31.58,
+      "sha256": "cef37b114c00306662fcd0ce6602a567117605b12b1b44a3dae7948cb25f1a15",
+      "raw_x": 1067,
+      "raw_y": 344,
+      "width": 576,
+      "height": 448
+    },
+    "Q066": {
+      "path": "tool079/032.48_degrees.tiff",
+      "angle": 32.48,
+      "sha256": "3d42bb68216af55c3d7bf1fe9e85f3768c424dfef6f4403c8e4c0641aabc7488",
+      "raw_x": 1070,
+      "raw_y": 504,
+      "width": 576,
+      "height": 448
+    },
+    "Q176": {
+      "path": "tool079/033.38_degrees.tiff",
+      "angle": 33.38,
+      "sha256": "695272166e041865369f8956dc8dec4663167a3c948e6010ae7b96f0e8757a5b",
+      "raw_x": 1070,
+      "raw_y": 524,
+      "width": 576,
+      "height": 448
+    },
+    "Q359": {
+      "path": "tool079/034.29_degrees.tiff",
+      "angle": 34.29,
+      "sha256": "ee4ee4748c3a3ba5b29face0a0164e4b4433f4c7bab48d46b1d042754b56b759",
+      "raw_x": 1072,
+      "raw_y": 596,
+      "width": 576,
+      "height": 448
+    },
+    "Q113": {
+      "path": "tool079/035.19_degrees.tiff",
+      "angle": 35.19,
+      "sha256": "a5100f7368c7e13863c105aa991e6f6edf55dfcabef88abc83efd3e71c017aca",
+      "raw_x": 1070,
+      "raw_y": 480,
+      "width": 576,
+      "height": 448
+    },
+    "Q187": {
+      "path": "tool079/036.09_degrees.tiff",
+      "angle": 36.09,
+      "sha256": "76f6306129c878da6e97bfa50ca549eca244e85fd13e2bf419ec6694c10b9705",
+      "raw_x": 1077,
+      "raw_y": 852,
+      "width": 576,
+      "height": 448
+    },
+    "Q341": {
+      "path": "tool079/036.99_degrees.tiff",
+      "angle": 36.99,
+      "sha256": "5458491e351a55b96f56f90fcf7ae371ffe2b91a823b00bf6736f73c28feabad",
+      "raw_x": 1076,
+      "raw_y": 792,
+      "width": 576,
+      "height": 448
+    },
+    "Q235": {
+      "path": "tool079/037.89_degrees.tiff",
+      "angle": 37.89,
+      "sha256": "2e39b051b4279a3893985555a660aa382149fabd965ed535a71265c14cfd9d47",
+      "raw_x": 1068,
+      "raw_y": 408,
+      "width": 576,
+      "height": 448
+    },
+    "Q068": {
+      "path": "tool079/038.80_degrees.tiff",
+      "angle": 38.8,
+      "sha256": "6498707aaa26d2495a06669f29e2caf61c99c4591ed417dddd4c5aa2ee6aab9a",
+      "raw_x": 1068,
+      "raw_y": 412,
+      "width": 576,
+      "height": 448
+    },
+    "Q014": {
+      "path": "tool079/039.70_degrees.tiff",
+      "angle": 39.7,
+      "sha256": "1f687b3d43bb1db5c701c5a275279d32816818352ca8c2cd4d0089850af07e3f",
+      "raw_x": 1074,
+      "raw_y": 684,
+      "width": 576,
+      "height": 448
+    },
+    "Q089": {
+      "path": "tool079/040.60_degrees.tiff",
+      "angle": 40.6,
+      "sha256": "e3c8586eba14fbbdc852636bcfa5b1bd0ecd3ed1fad9d1c7a1698c8ba4d9d4e5",
+      "raw_x": 1073,
+      "raw_y": 648,
+      "width": 576,
+      "height": 448
+    },
+    "Q069": {
+      "path": "tool079/041.50_degrees.tiff",
+      "angle": 41.5,
+      "sha256": "c3ea94823733380efdb9ce16c62d65a8de4263dc081d5c7f5b2cc351efc07cd2",
+      "raw_x": 1073,
+      "raw_y": 628,
+      "width": 576,
+      "height": 448
+    },
+    "Q126": {
+      "path": "tool079/042.41_degrees.tiff",
+      "angle": 42.41,
+      "sha256": "c85b7ae8a25841b42fe14e31964c453b6cb81ce472db88e010bd37032ae59e6c",
+      "raw_x": 1078,
+      "raw_y": 912,
+      "width": 576,
+      "height": 448
+    },
+    "Q023": {
+      "path": "tool079/043.31_degrees.tiff",
+      "angle": 43.31,
+      "sha256": "419a72884353af694a2a9629bb7ed2ace158f3b4b7247fe07f2bfd5d1d0d6bdb",
+      "raw_x": 1076,
+      "raw_y": 792,
+      "width": 576,
+      "height": 448
+    },
+    "Q287": {
+      "path": "tool079/044.21_degrees.tiff",
+      "angle": 44.21,
+      "sha256": "b6e7f0a4b1fd8ce14a371ab38f7fdb4455d0fa32a4fd15b144ba3d250706248e",
+      "raw_x": 1071,
+      "raw_y": 544,
+      "width": 576,
+      "height": 448
+    },
+    "Q224": {
+      "path": "tool079/045.11_degrees.tiff",
+      "angle": 45.11,
+      "sha256": "0b98c51c56f45d88cd3380ab2871c2584dbc01a6d961a16858734e1513b3e0fb",
+      "raw_x": 1068,
+      "raw_y": 384,
+      "width": 576,
+      "height": 448
+    },
+    "Q118": {
+      "path": "tool079/046.02_degrees.tiff",
+      "angle": 46.02,
+      "sha256": "7b7adebb37e44a6398a942fb59b144b2008c557a7a6e24a8fe7e45a102befb02",
+      "raw_x": 1069,
+      "raw_y": 452,
+      "width": 576,
+      "height": 448
+    },
+    "Q163": {
+      "path": "tool079/046.92_degrees.tiff",
+      "angle": 46.92,
+      "sha256": "5f648d286c2b171c5c4d632a3f38d1c093b897c47a79252446203672224a06d8",
+      "raw_x": 1074,
+      "raw_y": 700,
+      "width": 576,
+      "height": 448
+    },
+    "Q299": {
+      "path": "tool079/047.82_degrees.tiff",
+      "angle": 47.82,
+      "sha256": "5bd95b1b8503b67e36571809bd03b4e1ae8fc694c7fbbc2a23951acddf607189",
+      "raw_x": 1077,
+      "raw_y": 832,
+      "width": 576,
+      "height": 448
+    },
+    "Q056": {
+      "path": "tool079/048.72_degrees.tiff",
+      "angle": 48.72,
+      "sha256": "d3dec528fd7b37d42bf2d6fae9504124222ea83fa450db3d77b3e4a681c98e28",
+      "raw_x": 1066,
+      "raw_y": 320,
+      "width": 576,
+      "height": 448
+    },
+    "Q327": {
+      "path": "tool079/049.62_degrees.tiff",
+      "angle": 49.62,
+      "sha256": "fe462b5b1be6cd1475a44908d49e4d31761c7ef1507d300c0ae68994987c1db1",
+      "raw_x": 1077,
+      "raw_y": 860,
+      "width": 576,
+      "height": 448
+    },
+    "Q212": {
+      "path": "tool079/050.53_degrees.tiff",
+      "angle": 50.53,
+      "sha256": "6a234cc8c26c5f29c24fd1759da6e0fc11e8f9df7e7036839d2a34a82a3e2433",
+      "raw_x": 1076,
+      "raw_y": 808,
+      "width": 576,
+      "height": 448
+    },
+    "A01": {
+      "path": "tool079/051.43_degrees.tiff",
+      "angle": 51.43,
+      "sha256": "6d456a879f4725c861bfab80c23862e0eb69699d811b8d066c4e3b97416360a1",
+      "raw_x": 1074,
+      "raw_y": 700,
+      "width": 576,
+      "height": 448
+    },
+    "Q160": {
+      "path": "tool079/052.33_degrees.tiff",
+      "angle": 52.33,
+      "sha256": "74d7d42fba6618de659a2c0cf63f21612be26ef8cf60384dd6cc6e49e4240dc3",
+      "raw_x": 1068,
+      "raw_y": 404,
+      "width": 576,
+      "height": 448
+    },
+    "Q070": {
+      "path": "tool079/053.23_degrees.tiff",
+      "angle": 53.23,
+      "sha256": "848df4c8a0733d3bbe8fa752bdc1601ba40aeb0734b5338b534683ea19647af2",
+      "raw_x": 1068,
+      "raw_y": 404,
+      "width": 576,
+      "height": 448
+    },
+    "Q351": {
+      "path": "tool079/054.14_degrees.tiff",
+      "angle": 54.14,
+      "sha256": "74ef7c8e48f65efdaa450b2744cc89a373aef2a68dd8eda0d56a7d2f185b2eee",
+      "raw_x": 1075,
+      "raw_y": 748,
+      "width": 576,
+      "height": 448
+    },
+    "Q166": {
+      "path": "tool079/055.04_degrees.tiff",
+      "angle": 55.04,
+      "sha256": "7583e40e452526191d98c4c3f1489345472df287c5fdbec6e7cdf0819db9e6a1",
+      "raw_x": 1074,
+      "raw_y": 700,
+      "width": 576,
+      "height": 448
+    },
+    "Q207": {
+      "path": "tool079/055.94_degrees.tiff",
+      "angle": 55.94,
+      "sha256": "860f6d568df42e60035eb602a14a66fd6c4071a8bfe689c3761a43480d37485b",
+      "raw_x": 1078,
+      "raw_y": 916,
+      "width": 576,
+      "height": 448
+    },
+    "Q237": {
+      "path": "tool079/056.84_degrees.tiff",
+      "angle": 56.84,
+      "sha256": "3c23a883df2eb6baf8080b57addae5bd71c1fd35218082f4903ae1a0ecb28b62",
+      "raw_x": 1069,
+      "raw_y": 428,
+      "width": 576,
+      "height": 448
+    },
+    "Q325": {
+      "path": "tool079/057.74_degrees.tiff",
+      "angle": 57.74,
+      "sha256": "39acddd4bef808cf68add2015c01dc94185d11f630dc6e473ba3ce9df33a0e38",
+      "raw_x": 1071,
+      "raw_y": 564,
+      "width": 576,
+      "height": 448
+    },
+    "Q291": {
+      "path": "tool079/058.65_degrees.tiff",
+      "angle": 58.65,
+      "sha256": "eda5f76d6c4e3b4ef322b43a5d887460b2d3d2551148cbd1aac1844df9aa2696",
+      "raw_x": 1070,
+      "raw_y": 488,
+      "width": 576,
+      "height": 448
+    },
+    "Q071": {
+      "path": "tool079/059.55_degrees.tiff",
+      "angle": 59.55,
+      "sha256": "a73378a0ea552377dcae25943f669a2239aa8565e389a76398d6ffc6d6e241ac",
+      "raw_x": 1074,
+      "raw_y": 692,
+      "width": 576,
+      "height": 448
+    },
+    "Q253": {
+      "path": "tool079/060.45_degrees.tiff",
+      "angle": 60.45,
+      "sha256": "ef9359ba8392efa6471b64543b20d5c7bcc9cf3c843722dec4634647b86a0cbc",
+      "raw_x": 1074,
+      "raw_y": 696,
+      "width": 576,
+      "height": 448
+    },
+    "Q123": {
+      "path": "tool079/061.35_degrees.tiff",
+      "angle": 61.35,
+      "sha256": "de3e2a55b560075351687e87d63d00669e09c291cc2fe9a2fbcb051bd0c66c4c",
+      "raw_x": 1073,
+      "raw_y": 648,
+      "width": 576,
+      "height": 448
+    },
+    "Q222": {
+      "path": "tool079/062.26_degrees.tiff",
+      "angle": 62.26,
+      "sha256": "001498b72e85eccf6f060b00940bf5ddf572d3301dae17e54d798bec632e48e9",
+      "raw_x": 1071,
+      "raw_y": 560,
+      "width": 576,
+      "height": 448
+    },
+    "Q004": {
+      "path": "tool079/063.16_degrees.tiff",
+      "angle": 63.16,
+      "sha256": "4972fcb2614b411584d35dd980ddd55a837afba25fa62f76f3d35b575ddcc238",
+      "raw_x": 1076,
+      "raw_y": 780,
+      "width": 576,
+      "height": 448
+    },
+    "Q188": {
+      "path": "tool079/064.06_degrees.tiff",
+      "angle": 64.06,
+      "sha256": "1be9fa24a0d39398f5b23dac5f8881cc8302057851bfc1f0039f54a83f446587",
+      "raw_x": 1074,
+      "raw_y": 684,
+      "width": 576,
+      "height": 448
+    },
+    "Q013": {
+      "path": "tool079/064.96_degrees.tiff",
+      "angle": 64.96,
+      "sha256": "c7a17a829c7ddf91ba1ec87432c0b2ca6b8328738daa5d31749204202ebd4be0",
+      "raw_x": 1078,
+      "raw_y": 920,
+      "width": 576,
+      "height": 448
+    },
+    "Q371": {
+      "path": "tool079/065.86_degrees.tiff",
+      "angle": 65.86,
+      "sha256": "22791b82736c74fffd70578c00484e5c3cab335192505f052894727b098f4165",
+      "raw_x": 1067,
+      "raw_y": 332,
+      "width": 576,
+      "height": 448
+    },
+    "Q102": {
+      "path": "tool079/066.77_degrees.tiff",
+      "angle": 66.77,
+      "sha256": "e15466b244f8d11b790fcd104f74be727cd9d52e93d1bb6158959dfc0ff71182",
+      "raw_x": 1072,
+      "raw_y": 584,
+      "width": 576,
+      "height": 448
+    },
+    "Q285": {
+      "path": "tool079/067.67_degrees.tiff",
+      "angle": 67.67,
+      "sha256": "f86d6b017a4e39fcd8ae42337215bb90fac7df4dabd93e06bb6160ad5d67a495",
+      "raw_x": 1070,
+      "raw_y": 508,
+      "width": 576,
+      "height": 448
+    },
+    "Q024": {
+      "path": "tool079/068.57_degrees.tiff",
+      "angle": 68.57,
+      "sha256": "b63fee691790462ef2223becf2beee41de8b2b41a15156aa0bccca3f3f6452c6",
+      "raw_x": 1075,
+      "raw_y": 768,
+      "width": 576,
+      "height": 448
+    },
+    "Q027": {
+      "path": "tool079/069.47_degrees.tiff",
+      "angle": 69.47,
+      "sha256": "ef3d245a3a72071f133b96fd3ee7a4fb2a5461941b7f0bcfe843a00b625bea3f",
+      "raw_x": 1074,
+      "raw_y": 696,
+      "width": 576,
+      "height": 448
+    },
+    "Q083": {
+      "path": "tool079/070.38_degrees.tiff",
+      "angle": 70.38,
+      "sha256": "0f55795a64468efaaa9093054d4f580d3a71fec8333f51c4c6d68cb1d1861da0",
+      "raw_x": 1077,
+      "raw_y": 840,
+      "width": 576,
+      "height": 448
+    },
+    "Q190": {
+      "path": "tool079/071.28_degrees.tiff",
+      "angle": 71.28,
+      "sha256": "7937531f06d0a33bcfea5b71459e62b245272d5156a2882dedb9f635f0a033ff",
+      "raw_x": 1069,
+      "raw_y": 432,
+      "width": 576,
+      "height": 448
+    },
+    "Q326": {
+      "path": "tool079/072.18_degrees.tiff",
+      "angle": 72.18,
+      "sha256": "21886747b05a571dcfc4ce9814ea03a3b425a8c7f5bbb69050497a3ba5c22707",
+      "raw_x": 1066,
+      "raw_y": 296,
+      "width": 576,
+      "height": 448
+    },
+    "Q140": {
+      "path": "tool079/073.08_degrees.tiff",
+      "angle": 73.08,
+      "sha256": "852bfe8217203cffb4e72f5ba47088cb289f2e390c532b064ca3473b777cb6de",
+      "raw_x": 1069,
+      "raw_y": 452,
+      "width": 576,
+      "height": 448
+    },
+    "Q321": {
+      "path": "tool079/073.98_degrees.tiff",
+      "angle": 73.98,
+      "sha256": "2cb7f6747a024ab84613846385dba7a72cc9d0757aa5e12c04aafc84eae94a90",
+      "raw_x": 1069,
+      "raw_y": 440,
+      "width": 576,
+      "height": 448
+    },
+    "Q087": {
+      "path": "tool079/074.89_degrees.tiff",
+      "angle": 74.89,
+      "sha256": "e1de9638fa8639aeb44faa0524c42d07e5822f49687b7867c185573630d8ee27",
+      "raw_x": 1078,
+      "raw_y": 896,
+      "width": 576,
+      "height": 448
+    },
+    "Q352": {
+      "path": "tool079/075.79_degrees.tiff",
+      "angle": 75.79,
+      "sha256": "84d4714159d4403fa5f1d06e03370990ddb86af189fcf4089234350216511c1d",
+      "raw_x": 1075,
+      "raw_y": 772,
+      "width": 576,
+      "height": 448
+    },
+    "Q200": {
+      "path": "tool079/076.69_degrees.tiff",
+      "angle": 76.69,
+      "sha256": "0456a2d86c9886da0b2aecee33852895ad1cae63b2ff06d2daa23888954ac714",
+      "raw_x": 1075,
+      "raw_y": 744,
+      "width": 576,
+      "height": 448
+    },
+    "Q158": {
+      "path": "tool079/077.59_degrees.tiff",
+      "angle": 77.59,
+      "sha256": "12e79886aced0fc94d98d6ccd0ed1fa42aeab31808ab621d225cbf20c4068523",
+      "raw_x": 1067,
+      "raw_y": 348,
+      "width": 576,
+      "height": 448
+    },
+    "Q244": {
+      "path": "tool079/078.50_degrees.tiff",
+      "angle": 78.5,
+      "sha256": "abb74d210d2ba7fc5da94179eae2c2b399e50f210a27bf87c46b0672e26f65cb",
+      "raw_x": 1075,
+      "raw_y": 768,
+      "width": 576,
+      "height": 448
+    },
+    "Q035": {
+      "path": "tool079/079.40_degrees.tiff",
+      "angle": 79.4,
+      "sha256": "e1287f73203a2fba5864a8a1b88a21bfe651ba4bb89954b05bdcdb9a8a355fd1",
+      "raw_x": 1068,
+      "raw_y": 408,
+      "width": 576,
+      "height": 448
+    },
+    "Q135": {
+      "path": "tool079/080.30_degrees.tiff",
+      "angle": 80.3,
+      "sha256": "5f2dd04868f74fb574f8b89453c4dc06e8b6b957b399fd74ad7f675ddac0b0cc",
+      "raw_x": 1075,
+      "raw_y": 768,
+      "width": 576,
+      "height": 448
+    },
+    "Q271": {
+      "path": "tool079/081.20_degrees.tiff",
+      "angle": 81.2,
+      "sha256": "025576444ea5eb3beab47558d5f3cb8d4fb81eb6444376841bb1fd08a2c495e2",
+      "raw_x": 1068,
+      "raw_y": 408,
+      "width": 576,
+      "height": 448
+    },
+    "Q259": {
+      "path": "tool079/082.11_degrees.tiff",
+      "angle": 82.11,
+      "sha256": "a7879e6c9ba149b6eb01d82d940a69d43c9d1aaa98795840be6655e1af58b357",
+      "raw_x": 1074,
+      "raw_y": 676,
+      "width": 576,
+      "height": 448
+    },
+    "Q329": {
+      "path": "tool079/083.01_degrees.tiff",
+      "angle": 83.01,
+      "sha256": "60c79122b6358cf8bbb8914f6b811d17763eee50e70023fd97d869a6794195e4",
+      "raw_x": 1078,
+      "raw_y": 884,
+      "width": 576,
+      "height": 448
+    },
+    "Q145": {
+      "path": "tool079/083.91_degrees.tiff",
+      "angle": 83.91,
+      "sha256": "b2ca07f291bb031267e4e7ce9f14dc17aec01517ed10faedb9d675082b29fbe7",
+      "raw_x": 1069,
+      "raw_y": 428,
+      "width": 576,
+      "height": 448
+    },
+    "Q103": {
+      "path": "tool079/084.81_degrees.tiff",
+      "angle": 84.81,
+      "sha256": "0d75ef2369ff496505b5729799ed918386c03b24e8a61b73bbd7989f5f9a8721",
+      "raw_x": 1067,
+      "raw_y": 360,
+      "width": 576,
+      "height": 448
+    },
+    "Q124": {
+      "path": "tool079/085.71_degrees.tiff",
+      "angle": 85.71,
+      "sha256": "f704f5a533972d8a356e485f97624cdb2ccbffaad796dffcf650175855a6a182",
+      "raw_x": 1071,
+      "raw_y": 532,
+      "width": 576,
+      "height": 448
+    },
+    "Q098": {
+      "path": "tool079/086.62_degrees.tiff",
+      "angle": 86.62,
+      "sha256": "a10c0360a718c54eba64ef42c3396d7de34110e21be31b668aeace69576b07e5",
+      "raw_x": 1067,
+      "raw_y": 364,
+      "width": 576,
+      "height": 448
+    },
+    "Q165": {
+      "path": "tool079/087.52_degrees.tiff",
+      "angle": 87.52,
+      "sha256": "9dddd64a71880c3b20cc528dcf3087a6e49f91ed68ce53c23d69c4d4d85ce9b1",
+      "raw_x": 1077,
+      "raw_y": 840,
+      "width": 576,
+      "height": 448
+    },
+    "Q357": {
+      "path": "tool079/088.42_degrees.tiff",
+      "angle": 88.42,
+      "sha256": "7813015739483ab95f63650388c34bc50a57d8ef7ceef122e3e7f91ae9b463c8",
+      "raw_x": 1068,
+      "raw_y": 416,
+      "width": 576,
+      "height": 448
+    },
+    "Q058": {
+      "path": "tool079/089.32_degrees.tiff",
+      "angle": 89.32,
+      "sha256": "c90136443354e85f93fcc951c0ba7627a448192f70dfd0c80af0b388822ed4c2",
+      "raw_x": 1074,
+      "raw_y": 716,
+      "width": 576,
+      "height": 448
+    },
+    "Q335": {
+      "path": "tool079/090.23_degrees.tiff",
+      "angle": 90.23,
+      "sha256": "3910445fd68e0437d026227236c6a06564fb0e3a2707d50e0a33b9d3c95bdb3e",
+      "raw_x": 1071,
+      "raw_y": 532,
+      "width": 576,
+      "height": 448
+    },
+    "Q336": {
+      "path": "tool079/091.13_degrees.tiff",
+      "angle": 91.13,
+      "sha256": "55ba817223896aa73f7b386ab7a23461f3dee3d17eecae33716ed654fb80f448",
+      "raw_x": 1069,
+      "raw_y": 456,
+      "width": 576,
+      "height": 448
+    },
+    "Q252": {
+      "path": "tool079/092.03_degrees.tiff",
+      "angle": 92.03,
+      "sha256": "6b848a1ff58223c3017e75f8a51dfb201d3cdaa2b08e1772cd92ebee5a9a2ade",
+      "raw_x": 1071,
+      "raw_y": 568,
+      "width": 576,
+      "height": 448
+    },
+    "Q053": {
+      "path": "tool079/092.93_degrees.tiff",
+      "angle": 92.93,
+      "sha256": "9cd3dd2f5e4840e5f8a012d2a1a1a8b7b4c2ee3043dc8aff8ed91dce1acc5eed",
+      "raw_x": 1074,
+      "raw_y": 724,
+      "width": 576,
+      "height": 448
+    },
+    "Q340": {
+      "path": "tool079/093.83_degrees.tiff",
+      "angle": 93.83,
+      "sha256": "9020b653542201d93f7053b246170252a17912e6c7adeaca1d93f63879532ba6",
+      "raw_x": 1076,
+      "raw_y": 776,
+      "width": 576,
+      "height": 448
+    },
+    "Q290": {
+      "path": "tool079/094.74_degrees.tiff",
+      "angle": 94.74,
+      "sha256": "b93539b22399a037769ad9269884b64368ed74201df8921087f08303d23a72e0",
+      "raw_x": 1076,
+      "raw_y": 792,
+      "width": 576,
+      "height": 448
+    },
+    "Q258": {
+      "path": "tool079/095.64_degrees.tiff",
+      "angle": 95.64,
+      "sha256": "4dd19ddec3ccabacdb7adf4eef5bd561eee4e6f641d986b37afac1bc166592e8",
+      "raw_x": 1068,
+      "raw_y": 408,
+      "width": 576,
+      "height": 448
+    },
+    "Q047": {
+      "path": "tool079/096.54_degrees.tiff",
+      "angle": 96.54,
+      "sha256": "83629048134a8fa505ee4001d70c6df88af1926c3251ed1b5c2f4c908478d956",
+      "raw_x": 1078,
+      "raw_y": 920,
+      "width": 576,
+      "height": 448
+    },
+    "Q280": {
+      "path": "tool079/097.44_degrees.tiff",
+      "angle": 97.44,
+      "sha256": "cd53a6c2fa47f26e93740881775d8e7d86d1784bbbfad43361ff6d8908da3cef",
+      "raw_x": 1076,
+      "raw_y": 808,
+      "width": 576,
+      "height": 448
+    },
+    "Q226": {
+      "path": "tool079/098.35_degrees.tiff",
+      "angle": 98.35,
+      "sha256": "1375005d70f36e81971c7466178f66957acb7193460be4a42f7649370d1d626a",
+      "raw_x": 1067,
+      "raw_y": 340,
+      "width": 576,
+      "height": 448
+    },
+    "Q264": {
+      "path": "tool079/099.25_degrees.tiff",
+      "angle": 99.25,
+      "sha256": "539d3f42df44f8e85f0062bfe491421c755affe88329d17cae6eeff05e0c6173",
+      "raw_x": 1066,
+      "raw_y": 320,
+      "width": 576,
+      "height": 448
+    },
+    "Q037": {
+      "path": "tool079/100.15_degrees.tiff",
+      "angle": 100.15,
+      "sha256": "c57aea10424e814796fc0da900a9cb3b2b51e422a9621760b32592c415c5c424",
+      "raw_x": 1070,
+      "raw_y": 488,
+      "width": 576,
+      "height": 448
+    },
+    "Q238": {
+      "path": "tool079/101.05_degrees.tiff",
+      "angle": 101.05,
+      "sha256": "59c3b836b02bca9e6ee4b06c7b55b5913f9255816cc6308bba6fa09ffe67f9e1",
+      "raw_x": 1075,
+      "raw_y": 748,
+      "width": 576,
+      "height": 448
+    },
+    "Q295": {
+      "path": "tool079/101.95_degrees.tiff",
+      "angle": 101.95,
+      "sha256": "e20d427588502dd592091b411f67d2b9eb388213a09c346eb34ac1098e19bf38",
+      "raw_x": 1070,
+      "raw_y": 512,
+      "width": 576,
+      "height": 448
+    },
+    "A04": {
+      "path": "tool079/102.86_degrees.tiff",
+      "angle": 102.86,
+      "sha256": "1773fea916e309b2049152450fa30d228d4ad69c1a73d7654efa1088dceb2666",
+      "raw_x": 1074,
+      "raw_y": 688,
+      "width": 576,
+      "height": 448
+    },
+    "Q319": {
+      "path": "tool079/103.76_degrees.tiff",
+      "angle": 103.76,
+      "sha256": "451102295d07bf6399299572e48045b077f2685483f2e745d1618c4e6e84377d",
+      "raw_x": 1076,
+      "raw_y": 800,
+      "width": 576,
+      "height": 448
+    },
+    "Q330": {
+      "path": "tool079/104.66_degrees.tiff",
+      "angle": 104.66,
+      "sha256": "589b556ef61505935bdb5434b7adef526959e179bb992c9d77becdf836152fb5",
+      "raw_x": 1074,
+      "raw_y": 708,
+      "width": 576,
+      "height": 448
+    },
+    "Q082": {
+      "path": "tool079/105.56_degrees.tiff",
+      "angle": 105.56,
+      "sha256": "7ff87f806d47bf811905c174438dd6fce0ad6f2cc5b495ae1e508c0df029ba67",
+      "raw_x": 1073,
+      "raw_y": 632,
+      "width": 576,
+      "height": 448
+    },
+    "Q173": {
+      "path": "tool079/106.47_degrees.tiff",
+      "angle": 106.47,
+      "sha256": "620708fda37e18a43d964884bf4829e1b47a50ffba2db5e2e950c08463971545",
+      "raw_x": 1072,
+      "raw_y": 588,
+      "width": 576,
+      "height": 448
+    },
+    "Q094": {
+      "path": "tool079/107.37_degrees.tiff",
+      "angle": 107.37,
+      "sha256": "15007522e64f7cdfdfacde4dcadd80a389d20b3b0bd954c16e718cbccee7605f",
+      "raw_x": 1077,
+      "raw_y": 828,
+      "width": 576,
+      "height": 448
+    },
+    "Q055": {
+      "path": "tool079/108.27_degrees.tiff",
+      "angle": 108.27,
+      "sha256": "241eed5137dd0e67ac2221f3a6f94f5a633108858975a7b3f0dbe648d4ce4ffb",
+      "raw_x": 1073,
+      "raw_y": 628,
+      "width": 576,
+      "height": 448
+    },
+    "Q057": {
+      "path": "tool079/109.17_degrees.tiff",
+      "angle": 109.17,
+      "sha256": "870ab878819dffb74cf44918c51b54b879059fadf87d8d94759fa56056655967",
+      "raw_x": 1072,
+      "raw_y": 576,
+      "width": 576,
+      "height": 448
+    },
+    "Q298": {
+      "path": "tool079/110.08_degrees.tiff",
+      "angle": 110.08,
+      "sha256": "ebdd5b6565ab6bcf887d62219207395005ade672e40c7b555464e012745c666b",
+      "raw_x": 1078,
+      "raw_y": 904,
+      "width": 576,
+      "height": 448
+    },
+    "Q033": {
+      "path": "tool079/110.98_degrees.tiff",
+      "angle": 110.98,
+      "sha256": "a5fd85ab4ef0533d473ca4e68c7f344abc05a59bbc08bd357a5813733b9f771d",
+      "raw_x": 1073,
+      "raw_y": 644,
+      "width": 576,
+      "height": 448
+    },
+    "Q249": {
+      "path": "tool079/111.88_degrees.tiff",
+      "angle": 111.88,
+      "sha256": "871eee593113eb1bab6a376141498bfe312ab9614e8568093ff8ea18b436ef83",
+      "raw_x": 1068,
+      "raw_y": 408,
+      "width": 576,
+      "height": 448
+    },
+    "Q182": {
+      "path": "tool079/112.78_degrees.tiff",
+      "angle": 112.78,
+      "sha256": "9900c8d1607d52a7327d503c638618f305e7238db46382e978354e4d5027c09d",
+      "raw_x": 1067,
+      "raw_y": 364,
+      "width": 576,
+      "height": 448
+    },
+    "Q170": {
+      "path": "tool079/113.68_degrees.tiff",
+      "angle": 113.68,
+      "sha256": "903405ca37c833d3397bb7a02382591a02c6da71ad2ad87c65230c75087261fb",
+      "raw_x": 1070,
+      "raw_y": 504,
+      "width": 576,
+      "height": 448
+    },
+    "Q202": {
+      "path": "tool079/114.59_degrees.tiff",
+      "angle": 114.59,
+      "sha256": "46b98408eceb60fcce386c4cdc078b12c0b319b97dab2927cf6011c556743218",
+      "raw_x": 1078,
+      "raw_y": 892,
+      "width": 576,
+      "height": 448
+    },
+    "Q320": {
+      "path": "tool079/115.49_degrees.tiff",
+      "angle": 115.49,
+      "sha256": "d6ab5c14e931dc90cc4a94fdc7dd869cf3b88b45dacde065f74813d388851bbe",
+      "raw_x": 1071,
+      "raw_y": 564,
+      "width": 576,
+      "height": 448
+    },
+    "Q372": {
+      "path": "tool079/116.39_degrees.tiff",
+      "angle": 116.39,
+      "sha256": "2ec8a5ff48a8e6a02594cc593383cac4540fcf374461f316f73241b3630d5e71",
+      "raw_x": 1069,
+      "raw_y": 448,
+      "width": 576,
+      "height": 448
+    },
+    "Q254": {
+      "path": "tool079/117.29_degrees.tiff",
+      "angle": 117.29,
+      "sha256": "e62d222a380f2408239c72ac2cd94bc1ad93fd326856fa3de10a9d753e703288",
+      "raw_x": 1069,
+      "raw_y": 452,
+      "width": 576,
+      "height": 448
+    },
+    "Q261": {
+      "path": "tool079/118.20_degrees.tiff",
+      "angle": 118.2,
+      "sha256": "85bec4b77c1f43eea21225765c62e8da95e0cbd356ca29e744ca697bcfc5bfa6",
+      "raw_x": 1067,
+      "raw_y": 356,
+      "width": 576,
+      "height": 448
+    },
+    "Q300": {
+      "path": "tool079/119.10_degrees.tiff",
+      "angle": 119.1,
+      "sha256": "3f886a8f627b75205b1ebbe0b939dc7b934075a3d8e5622142c925718e870ebc",
+      "raw_x": 1074,
+      "raw_y": 716,
+      "width": 576,
+      "height": 448
+    },
+    "Q191": {
+      "path": "tool079/120.00_degrees.tiff",
+      "angle": 120.0,
+      "sha256": "8d8e5d22fbc2a12da96f49f0b93968488e45333d1f3e32be7e5c6dcd9541cf5e",
+      "raw_x": 1075,
+      "raw_y": 772,
+      "width": 576,
+      "height": 448
+    },
+    "Q376": {
+      "path": "tool079/120.90_degrees.tiff",
+      "angle": 120.9,
+      "sha256": "74ead46dcac812944a63f61ce7a28aa411ffa6553538bb4fa814467bfb609a5a",
+      "raw_x": 1078,
+      "raw_y": 904,
+      "width": 576,
+      "height": 448
+    },
+    "Q172": {
+      "path": "tool079/121.80_degrees.tiff",
+      "angle": 121.8,
+      "sha256": "cabdd8d6388f59b6aec4e697bf873a7bf5a2aa89ca464c4fe6ae027ff8da4a8f",
+      "raw_x": 1067,
+      "raw_y": 356,
+      "width": 576,
+      "height": 448
+    },
+    "Q051": {
+      "path": "tool079/122.71_degrees.tiff",
+      "angle": 122.71,
+      "sha256": "1e3bfa55935eceaa465073fe7d9dd5f7f450d16ea61136059428ba71a1b2dde1",
+      "raw_x": 1072,
+      "raw_y": 604,
+      "width": 576,
+      "height": 448
+    },
+    "Q180": {
+      "path": "tool079/123.61_degrees.tiff",
+      "angle": 123.61,
+      "sha256": "34502722be6a40bfb386e2b8b7d9e78cc381a20b8ade50e1ff707733320af9e3",
+      "raw_x": 1078,
+      "raw_y": 904,
+      "width": 576,
+      "height": 448
+    },
+    "Q167": {
+      "path": "tool079/124.51_degrees.tiff",
+      "angle": 124.51,
+      "sha256": "d287715727c33cbf98042753c7255a5901c50b70297fbff2fda81b492f5333da",
+      "raw_x": 1070,
+      "raw_y": 524,
+      "width": 576,
+      "height": 448
+    },
+    "Q011": {
+      "path": "tool079/125.41_degrees.tiff",
+      "angle": 125.41,
+      "sha256": "6aa52e73d45a415b5771bc0ef6dee1c608bb8d1e0a9d98fed037cd37955a2490",
+      "raw_x": 1075,
+      "raw_y": 772,
+      "width": 576,
+      "height": 448
+    },
+    "Q211": {
+      "path": "tool079/126.32_degrees.tiff",
+      "angle": 126.32,
+      "sha256": "00db197e39e0f12e828bcefbb88d20450b08ed0aece8d42021d63e2bb1f5cdc2",
+      "raw_x": 1078,
+      "raw_y": 892,
+      "width": 576,
+      "height": 448
+    },
+    "Q198": {
+      "path": "tool079/127.22_degrees.tiff",
+      "angle": 127.22,
+      "sha256": "a22b5aa966f8464344a41d3b54ded6654306361b95218008653d878ff381ba80",
+      "raw_x": 1070,
+      "raw_y": 476,
+      "width": 576,
+      "height": 448
+    },
+    "Q242": {
+      "path": "tool079/128.12_degrees.tiff",
+      "angle": 128.12,
+      "sha256": "de996afef4ca70e32763dfd04ab13211c631a068e39a0b9a5b4efe49c348a6a5",
+      "raw_x": 1066,
+      "raw_y": 312,
+      "width": 576,
+      "height": 448
+    },
+    "Q147": {
+      "path": "tool079/129.02_degrees.tiff",
+      "angle": 129.02,
+      "sha256": "a2f2aa347c767557414b6d976101f39ef1a2c50e26dc7ac3b9acea8889c447c5",
+      "raw_x": 1074,
+      "raw_y": 688,
+      "width": 576,
+      "height": 448
+    },
+    "Q085": {
+      "path": "tool079/129.92_degrees.tiff",
+      "angle": 129.92,
+      "sha256": "daf40174247b4604ea87a3f15b84ae31913453b879e6d220b0270e946bc81f12",
+      "raw_x": 1069,
+      "raw_y": 432,
+      "width": 576,
+      "height": 448
+    },
+    "Q230": {
+      "path": "tool079/130.83_degrees.tiff",
+      "angle": 130.83,
+      "sha256": "6b9dc417f46c1836bbf6f36cd836c11eeeb847b49322dcde38839a2b81644325",
+      "raw_x": 1078,
+      "raw_y": 888,
+      "width": 576,
+      "height": 448
+    },
+    "Q197": {
+      "path": "tool079/131.73_degrees.tiff",
+      "angle": 131.73,
+      "sha256": "4fdc8bf7ef942b8343a345edb6190d9ff929919de0b956468e40e60b08601378",
+      "raw_x": 1077,
+      "raw_y": 872,
+      "width": 576,
+      "height": 448
+    },
+    "Q121": {
+      "path": "tool079/132.63_degrees.tiff",
+      "angle": 132.63,
+      "sha256": "f523c70df2fc28b5c35b0f2dbfb9f40bf96ff22f80ab061f14587100f1d43e4d",
+      "raw_x": 1066,
+      "raw_y": 300,
+      "width": 576,
+      "height": 448
+    },
+    "Q316": {
+      "path": "tool079/133.53_degrees.tiff",
+      "angle": 133.53,
+      "sha256": "1aa493d0685fd12671a4eb1f31b767f317e93448c2771eeea9df831e401df5d4",
+      "raw_x": 1071,
+      "raw_y": 548,
+      "width": 576,
+      "height": 448
+    },
+    "Q297": {
+      "path": "tool079/134.44_degrees.tiff",
+      "angle": 134.44,
+      "sha256": "a1226e634537bbd7d39ac4ac6898c1d1271848eaf3f49ca70fc3b1d61dd80dde",
+      "raw_x": 1073,
+      "raw_y": 648,
+      "width": 576,
+      "height": 448
+    },
+    "Q373": {
+      "path": "tool079/135.34_degrees.tiff",
+      "angle": 135.34,
+      "sha256": "98d8881e6476a27967dea1aa49b73037d8060684eb28eba613f3db779f8727d7",
+      "raw_x": 1078,
+      "raw_y": 912,
+      "width": 576,
+      "height": 448
+    },
+    "Q350": {
+      "path": "tool079/136.24_degrees.tiff",
+      "angle": 136.24,
+      "sha256": "bc48054b784626e4e8aa8d1fab71f7558c0feb270c824cd9e5edf64726303258",
+      "raw_x": 1068,
+      "raw_y": 396,
+      "width": 576,
+      "height": 448
+    },
+    "Q064": {
+      "path": "tool079/137.14_degrees.tiff",
+      "angle": 137.14,
+      "sha256": "618de7b347293bcd6e16fbccecbb2887f28104af16171b936e821b68e832a466",
+      "raw_x": 1073,
+      "raw_y": 632,
+      "width": 576,
+      "height": 448
+    },
+    "Q076": {
+      "path": "tool079/138.05_degrees.tiff",
+      "angle": 138.05,
+      "sha256": "ea8c202d9254cbab4c26f9ca397e9427389b1217557d34c73b30f2a2cb1d7d17",
+      "raw_x": 1069,
+      "raw_y": 464,
+      "width": 576,
+      "height": 448
+    },
+    "Q106": {
+      "path": "tool079/138.95_degrees.tiff",
+      "angle": 138.95,
+      "sha256": "a1c288461375d27fb6b579048a8d6c7c90d0762b1e97e293b6c6b3ef8caf0171",
+      "raw_x": 1075,
+      "raw_y": 740,
+      "width": 576,
+      "height": 448
+    },
+    "Q177": {
+      "path": "tool079/139.85_degrees.tiff",
+      "angle": 139.85,
+      "sha256": "002ce7d2eb43f6449df670c35bce96098f2c5cea2dc0a35a4347414ba676723f",
+      "raw_x": 1074,
+      "raw_y": 692,
+      "width": 576,
+      "height": 448
+    },
+    "Q162": {
+      "path": "tool079/140.75_degrees.tiff",
+      "angle": 140.75,
+      "sha256": "92c0174cb916ef700b5e8ef4125e630f1373d28e122e75db793aac57a9e0648a",
+      "raw_x": 1070,
+      "raw_y": 476,
+      "width": 576,
+      "height": 448
+    },
+    "Q381": {
+      "path": "tool079/141.65_degrees.tiff",
+      "angle": 141.65,
+      "sha256": "084e5aebe653e5758786ea4db349a7a127f2082ccfd4de0ca634d4e5dc77fd78",
+      "raw_x": 1072,
+      "raw_y": 624,
+      "width": 576,
+      "height": 448
+    },
+    "Q030": {
+      "path": "tool079/142.56_degrees.tiff",
+      "angle": 142.56,
+      "sha256": "6a3a0677cd0d72f6bf1e078b939605f46411cf972e1790d679dcbf89a82b9f0b",
+      "raw_x": 1069,
+      "raw_y": 428,
+      "width": 576,
+      "height": 448
+    },
+    "Q332": {
+      "path": "tool079/143.46_degrees.tiff",
+      "angle": 143.46,
+      "sha256": "6471c3337b60099ffcfca3200089cf29a3b96e36937cd1d357859bc58cbbfe85",
+      "raw_x": 1077,
+      "raw_y": 844,
+      "width": 576,
+      "height": 448
+    },
+    "Q289": {
+      "path": "tool079/144.36_degrees.tiff",
+      "angle": 144.36,
+      "sha256": "6c3ac36e1805887d5ad438631ca2e1001baa47ab4bd2e44c6e2e7321c2616fce",
+      "raw_x": 1068,
+      "raw_y": 416,
+      "width": 576,
+      "height": 448
+    },
+    "Q178": {
+      "path": "tool079/145.26_degrees.tiff",
+      "angle": 145.26,
+      "sha256": "5030c5719beed20e485f3cd072842826ff80f90b51271023eb15463fed371af8",
+      "raw_x": 1067,
+      "raw_y": 336,
+      "width": 576,
+      "height": 448
+    },
+    "Q204": {
+      "path": "tool079/146.17_degrees.tiff",
+      "angle": 146.17,
+      "sha256": "665f6fcf9417bc06517e9f7dca8d4f272cf94a88b7a13c54e35e0a88b9a03a48",
+      "raw_x": 1076,
+      "raw_y": 780,
+      "width": 576,
+      "height": 448
+    },
+    "Q278": {
+      "path": "tool079/147.07_degrees.tiff",
+      "angle": 147.07,
+      "sha256": "b422d641e0d8964325a455e491de4773ac79d9d4552eec661eedc063b4506584",
+      "raw_x": 1068,
+      "raw_y": 424,
+      "width": 576,
+      "height": 448
+    },
+    "Q073": {
+      "path": "tool079/147.97_degrees.tiff",
+      "angle": 147.97,
+      "sha256": "5aaab3992802d7bdb898a199e22c06ebc5b3db046d8d05a7450ebcb59a480f53",
+      "raw_x": 1068,
+      "raw_y": 404,
+      "width": 576,
+      "height": 448
+    },
+    "Q081": {
+      "path": "tool079/148.87_degrees.tiff",
+      "angle": 148.87,
+      "sha256": "f4ab18cc54a276fa44c122c0345205f7ab36101d9b2f4a72ab17879d27b65c81",
+      "raw_x": 1070,
+      "raw_y": 500,
+      "width": 576,
+      "height": 448
+    },
+    "Q364": {
+      "path": "tool079/149.77_degrees.tiff",
+      "angle": 149.77,
+      "sha256": "7b873fd82d285f9675ee8e080651bc1452ae86a908d9d048951d83743cb9b039",
+      "raw_x": 1069,
+      "raw_y": 440,
+      "width": 576,
+      "height": 448
+    },
+    "Q018": {
+      "path": "tool079/150.68_degrees.tiff",
+      "angle": 150.68,
+      "sha256": "c78febd47f85e10015060f7909a107b641ca147a3477a414df836e623d373535",
+      "raw_x": 1078,
+      "raw_y": 892,
+      "width": 576,
+      "height": 448
+    },
+    "Q074": {
+      "path": "tool079/151.58_degrees.tiff",
+      "angle": 151.58,
+      "sha256": "ec1a048f5302571a1f01a0b5b171f4b8b4751fd61989a3d5c419c4d5ebdc83ac",
+      "raw_x": 1074,
+      "raw_y": 720,
+      "width": 576,
+      "height": 448
+    },
+    "Q007": {
+      "path": "tool079/152.48_degrees.tiff",
+      "angle": 152.48,
+      "sha256": "946f9eaf9043a6aeda60238e27ee4980cb3cc1aa6d3c1787e35db2fd73ab8867",
+      "raw_x": 1073,
+      "raw_y": 632,
+      "width": 576,
+      "height": 448
+    },
+    "Q009": {
+      "path": "tool079/153.38_degrees.tiff",
+      "angle": 153.38,
+      "sha256": "d11e6c1398430a71785dd8e61dcbb1b5101752a11d4e89a1e6495c81b519315c",
+      "raw_x": 1073,
+      "raw_y": 636,
+      "width": 576,
+      "height": 448
+    },
+    "A03": {
+      "path": "tool079/154.29_degrees.tiff",
+      "angle": 154.29,
+      "sha256": "33deed3062e5315e1f6a336b4873330fc252965a24a96c49fffb39d8e05b1bd1",
+      "raw_x": 1072,
+      "raw_y": 616,
+      "width": 576,
+      "height": 448
+    },
+    "Q128": {
+      "path": "tool079/155.19_degrees.tiff",
+      "angle": 155.19,
+      "sha256": "33b013782e46e5ecdab14b42c3172e06c4a6a7524ac1e7e220316647f7a1c1fe",
+      "raw_x": 1070,
+      "raw_y": 508,
+      "width": 576,
+      "height": 448
+    },
+    "Q251": {
+      "path": "tool079/156.09_degrees.tiff",
+      "angle": 156.09,
+      "sha256": "bce039d009184aea107af8c14fd35dc4a9fa01211e77c1141282bbfcaec4da98",
+      "raw_x": 1073,
+      "raw_y": 628,
+      "width": 576,
+      "height": 448
+    },
+    "Q029": {
+      "path": "tool079/156.99_degrees.tiff",
+      "angle": 156.99,
+      "sha256": "3f8b9353273a50c03d7f2257f0f9a1beed5b63a2d35d04f2c9432c95f2ba15b4",
+      "raw_x": 1075,
+      "raw_y": 752,
+      "width": 576,
+      "height": 448
+    },
+    "Q043": {
+      "path": "tool079/157.89_degrees.tiff",
+      "angle": 157.89,
+      "sha256": "4e519ac9fc309694e43e26d61e21850385c588ae33fd081265f12c4a388dabcf",
+      "raw_x": 1071,
+      "raw_y": 540,
+      "width": 576,
+      "height": 448
+    },
+    "Q337": {
+      "path": "tool079/158.80_degrees.tiff",
+      "angle": 158.8,
+      "sha256": "ff0066c7328b5dcc2ff5e26f317508fe9f63c94b353ec9ef8ef8aaadd29ff56d",
+      "raw_x": 1067,
+      "raw_y": 372,
+      "width": 576,
+      "height": 448
+    },
+    "Q099": {
+      "path": "tool079/159.70_degrees.tiff",
+      "angle": 159.7,
+      "sha256": "aab7888f313849b12c4fd1fff65fd551763c542e40e9d652aa5eafb2c708ba3d",
+      "raw_x": 1078,
+      "raw_y": 916,
+      "width": 576,
+      "height": 448
+    },
+    "Q048": {
+      "path": "tool079/160.60_degrees.tiff",
+      "angle": 160.6,
+      "sha256": "aef423bc7a342291dbba4e17ee2791a19d7f99b13f2decece463fab79855882f",
+      "raw_x": 1070,
+      "raw_y": 484,
+      "width": 576,
+      "height": 448
+    },
+    "Q257": {
+      "path": "tool079/161.50_degrees.tiff",
+      "angle": 161.5,
+      "sha256": "a08a7205aeb479dbaab2fce29f1e108a0f69d8533ca36968f6666133e51e01a9",
+      "raw_x": 1077,
+      "raw_y": 840,
+      "width": 576,
+      "height": 448
+    },
+    "Q308": {
+      "path": "tool079/162.41_degrees.tiff",
+      "angle": 162.41,
+      "sha256": "ef9e4d96b18800bef67b56bbabb83aa045d5f34cbfa487b14d7c683a563d60a5",
+      "raw_x": 1073,
+      "raw_y": 660,
+      "width": 576,
+      "height": 448
+    },
+    "Q152": {
+      "path": "tool079/163.31_degrees.tiff",
+      "angle": 163.31,
+      "sha256": "8591ec8f853c3b985e26cefb45431db0a117e4e2e3578a521b6de0cf1c835284",
+      "raw_x": 1069,
+      "raw_y": 468,
+      "width": 576,
+      "height": 448
+    },
+    "Q288": {
+      "path": "tool079/164.21_degrees.tiff",
+      "angle": 164.21,
+      "sha256": "f33193030b9528b5b163cc44a796af2cbc54504bae9579ea6a16e5cb1a4f1f9b",
+      "raw_x": 1074,
+      "raw_y": 688,
+      "width": 576,
+      "height": 448
+    },
+    "Q369": {
+      "path": "tool079/165.11_degrees.tiff",
+      "angle": 165.11,
+      "sha256": "38196e11aeaee384bd70e9a72bd208d4098fb63a69bbadcf64f77b4b22cda6ba",
+      "raw_x": 1066,
+      "raw_y": 300,
+      "width": 576,
+      "height": 448
+    },
+    "Q088": {
+      "path": "tool079/166.02_degrees.tiff",
+      "angle": 166.02,
+      "sha256": "d04187492a58ec14f7f3bfb95d0baed3a52d67a1794d9039c662bc53f37c7fe4",
+      "raw_x": 1066,
+      "raw_y": 308,
+      "width": 576,
+      "height": 448
+    },
+    "Q001": {
+      "path": "tool079/166.92_degrees.tiff",
+      "angle": 166.92,
+      "sha256": "d17494cb3045d37b7d2b3e6a857510502f3360eef031bc1e3cc5b53a2feb6b21",
+      "raw_x": 1068,
+      "raw_y": 388,
+      "width": 576,
+      "height": 448
+    },
+    "Q328": {
+      "path": "tool079/167.82_degrees.tiff",
+      "angle": 167.82,
+      "sha256": "5e58bc8581b44f179436f134a49787ddbd0d06eff865dad9906046d35b7b37ea",
+      "raw_x": 1068,
+      "raw_y": 408,
+      "width": 576,
+      "height": 448
+    },
+    "Q256": {
+      "path": "tool079/168.72_degrees.tiff",
+      "angle": 168.72,
+      "sha256": "3c67a1d05eb94b3b25f882cf2e7269e6e0d4651b79386038159273749cf660dd",
+      "raw_x": 1066,
+      "raw_y": 320,
+      "width": 576,
+      "height": 448
+    },
+    "Q218": {
+      "path": "tool079/169.62_degrees.tiff",
+      "angle": 169.62,
+      "sha256": "66993b2e37c39f6da4c4ba49cc4b8102bd6ae47d908147b16055ad0e53f7368d",
+      "raw_x": 1073,
+      "raw_y": 632,
+      "width": 576,
+      "height": 448
+    },
+    "Q383": {
+      "path": "tool079/170.53_degrees.tiff",
+      "angle": 170.53,
+      "sha256": "15e1ef48fa984bfb94e1930a49342ed279d081198e989cdc4dc05fb2b998c565",
+      "raw_x": 1071,
+      "raw_y": 552,
+      "width": 576,
+      "height": 448
+    },
+    "Q293": {
+      "path": "tool079/171.43_degrees.tiff",
+      "angle": 171.43,
+      "sha256": "17c0cc1b45ee08de28c9004a473399c600570d7288ddab7d0dba963f181fe6b5",
+      "raw_x": 1068,
+      "raw_y": 388,
+      "width": 576,
+      "height": 448
+    },
+    "Q093": {
+      "path": "tool079/172.33_degrees.tiff",
+      "angle": 172.33,
+      "sha256": "afa60effd7f6f62331aa411e2474f1164626e0ad20d03cfc6ba8b8dee81cc600",
+      "raw_x": 1066,
+      "raw_y": 288,
+      "width": 576,
+      "height": 448
+    },
+    "Q205": {
+      "path": "tool079/173.23_degrees.tiff",
+      "angle": 173.23,
+      "sha256": "2802c8e5b08d633979e7bfd47e46da8f1d609f88845409ebf33bf1b2d98cb1d3",
+      "raw_x": 1075,
+      "raw_y": 736,
+      "width": 576,
+      "height": 448
+    },
+    "Q105": {
+      "path": "tool079/174.14_degrees.tiff",
+      "angle": 174.14,
+      "sha256": "3ad39ae6d03b6121988f016c62507aded7837dc5449d00ba75e55d77139e78d3",
+      "raw_x": 1072,
+      "raw_y": 604,
+      "width": 576,
+      "height": 448
+    },
+    "Q095": {
+      "path": "tool079/175.04_degrees.tiff",
+      "angle": 175.04,
+      "sha256": "16339010440270b3fdb89e6e82b9dfb568d2db19087380914bbf4e1305de391c",
+      "raw_x": 1070,
+      "raw_y": 476,
+      "width": 576,
+      "height": 448
+    },
+    "Q206": {
+      "path": "tool079/175.94_degrees.tiff",
+      "angle": 175.94,
+      "sha256": "31f9aed57d8e1fca8b3ed3cc159d43433565718c33ac7c960d25777403bfb1dd",
+      "raw_x": 1071,
+      "raw_y": 572,
+      "width": 576,
+      "height": 448
+    },
+    "Q303": {
+      "path": "tool079/176.84_degrees.tiff",
+      "angle": 176.84,
+      "sha256": "f7c934fe5b4f582d382f16c5e2af09539c0071de3e86626d171c2a86acc12515",
+      "raw_x": 1078,
+      "raw_y": 900,
+      "width": 576,
+      "height": 448
+    },
+    "Q112": {
+      "path": "tool079/177.74_degrees.tiff",
+      "angle": 177.74,
+      "sha256": "98cc5d28766f51c7dada8a7ca54da1fd424e0496c98decdd7d205508376a6a97",
+      "raw_x": 1078,
+      "raw_y": 892,
+      "width": 576,
+      "height": 448
+    },
+    "Q008": {
+      "path": "tool079/178.65_degrees.tiff",
+      "angle": 178.65,
+      "sha256": "cf6cdb6dd1a18c00d9bc07b9620c991d73d3039cf661b99cf5139104bcee3f91",
+      "raw_x": 1072,
+      "raw_y": 592,
+      "width": 576,
+      "height": 448
+    },
+    "Q175": {
+      "path": "tool079/179.55_degrees.tiff",
+      "angle": 179.55,
+      "sha256": "8305d5f131ff8d26eb0566bac4cc7e3a73a692d43f4f739adeb0490d315f9d19",
+      "raw_x": 1072,
+      "raw_y": 580,
+      "width": 576,
+      "height": 448
+    },
+    "Q031": {
+      "path": "tool079/180.45_degrees.tiff",
+      "angle": 180.45,
+      "sha256": "b71d26109363e4f8cdcb7a1d5c26321010431d51041278db767ef40e0f7b160a",
+      "raw_x": 1074,
+      "raw_y": 700,
+      "width": 576,
+      "height": 448
+    },
+    "Q016": {
+      "path": "tool079/181.35_degrees.tiff",
+      "angle": 181.35,
+      "sha256": "8e4a62e7994606158f0f0adf4de817acab4b260a9fd034f5e20995fb2884cabe",
+      "raw_x": 1071,
+      "raw_y": 556,
+      "width": 576,
+      "height": 448
+    },
+    "Q067": {
+      "path": "tool079/182.26_degrees.tiff",
+      "angle": 182.26,
+      "sha256": "20494ca6c9ee51d7637ee3c14260629f3a8ec1e1389250efa09b78e45a457f3d",
+      "raw_x": 1069,
+      "raw_y": 440,
+      "width": 576,
+      "height": 448
+    },
+    "Q161": {
+      "path": "tool079/183.16_degrees.tiff",
+      "angle": 183.16,
+      "sha256": "846111a05d809bcbefc59677598626431f1fd7bc5460ef41fc515f330ef25d38",
+      "raw_x": 1070,
+      "raw_y": 512,
+      "width": 576,
+      "height": 448
+    },
+    "Q065": {
+      "path": "tool079/184.06_degrees.tiff",
+      "angle": 184.06,
+      "sha256": "0130f51066ba0430bdc28dd58cdb09a6356a2e3f038553e224e9524f30aba7c1",
+      "raw_x": 1067,
+      "raw_y": 332,
+      "width": 576,
+      "height": 448
+    },
+    "Q168": {
+      "path": "tool079/184.96_degrees.tiff",
+      "angle": 184.96,
+      "sha256": "8e310b1dc8211e29d6a50a6ee005d9509a0ce04a9aabe761bfde7af47c0eb1f9",
+      "raw_x": 1067,
+      "raw_y": 348,
+      "width": 576,
+      "height": 448
+    },
+    "Q314": {
+      "path": "tool079/185.86_degrees.tiff",
+      "angle": 185.86,
+      "sha256": "089e21749b2e81ec35ca62023f11a111a14d4e3e175e67c20f705c4090ac719d",
+      "raw_x": 1077,
+      "raw_y": 848,
+      "width": 576,
+      "height": 448
+    },
+    "Q134": {
+      "path": "tool079/186.77_degrees.tiff",
+      "angle": 186.77,
+      "sha256": "44542409caec7f6230eae560035397f12f28ca0c9a038383c87ee8a15efff288",
+      "raw_x": 1070,
+      "raw_y": 480,
+      "width": 576,
+      "height": 448
+    },
+    "Q153": {
+      "path": "tool079/187.67_degrees.tiff",
+      "angle": 187.67,
+      "sha256": "2ce49b66d8c6e0a19ff2958ecaec8a1c53e6f0b5cc29056503a65b2fc66a53ab",
+      "raw_x": 1066,
+      "raw_y": 300,
+      "width": 576,
+      "height": 448
+    },
+    "Q125": {
+      "path": "tool079/188.57_degrees.tiff",
+      "angle": 188.57,
+      "sha256": "b2f1dda434ddd36956b4c9149a3f917152051e96218e49ce938dda37801b4d86",
+      "raw_x": 1077,
+      "raw_y": 848,
+      "width": 576,
+      "height": 448
+    },
+    "Q141": {
+      "path": "tool079/189.47_degrees.tiff",
+      "angle": 189.47,
+      "sha256": "319b8bfbeaa45dba5b457cc16c1320eb50380a0101dc08b18c7f2dbb1f188917",
+      "raw_x": 1076,
+      "raw_y": 816,
+      "width": 576,
+      "height": 448
+    },
+    "Q375": {
+      "path": "tool079/190.38_degrees.tiff",
+      "angle": 190.38,
+      "sha256": "d6dd95f2631fba7e47b0b6453b727ee83917e9bf48169be95b4437ed7172093b",
+      "raw_x": 1074,
+      "raw_y": 700,
+      "width": 576,
+      "height": 448
+    },
+    "Q382": {
+      "path": "tool079/191.28_degrees.tiff",
+      "angle": 191.28,
+      "sha256": "8114b8e9d23e73817246eb7004e7f3378c77f28316543643511e892a673d1232",
+      "raw_x": 1067,
+      "raw_y": 340,
+      "width": 576,
+      "height": 448
+    },
+    "Q347": {
+      "path": "tool079/192.18_degrees.tiff",
+      "angle": 192.18,
+      "sha256": "a312914522083897f0f51a5e1db2528493f13fd548ca27169e1f85999d681c39",
+      "raw_x": 1074,
+      "raw_y": 676,
+      "width": 576,
+      "height": 448
+    },
+    "Q366": {
+      "path": "tool079/193.08_degrees.tiff",
+      "angle": 193.08,
+      "sha256": "88532e622d11024cbb5056a593ae207a122fe9510414d9281cdf62ab37dfa248",
+      "raw_x": 1068,
+      "raw_y": 400,
+      "width": 576,
+      "height": 448
+    },
+    "Q111": {
+      "path": "tool079/193.98_degrees.tiff",
+      "angle": 193.98,
+      "sha256": "142710ada2bfc9116c9b8225910ca80a7610d5a6725cbb166bc96490921241f4",
+      "raw_x": 1068,
+      "raw_y": 396,
+      "width": 576,
+      "height": 448
+    },
+    "Q310": {
+      "path": "tool079/194.89_degrees.tiff",
+      "angle": 194.89,
+      "sha256": "e40d43be3d1bbe0ca1a06fb5979024374298ea5e10e663ff06f1b6d2456f02a0",
+      "raw_x": 1067,
+      "raw_y": 356,
+      "width": 576,
+      "height": 448
+    },
+    "Q345": {
+      "path": "tool079/195.79_degrees.tiff",
+      "angle": 195.79,
+      "sha256": "aa3f57bb4d67bf6306bacbdf4b9024da44bd6324a66a178225a178a961388a65",
+      "raw_x": 1074,
+      "raw_y": 688,
+      "width": 576,
+      "height": 448
+    },
+    "Q281": {
+      "path": "tool079/196.69_degrees.tiff",
+      "angle": 196.69,
+      "sha256": "288d99a67d3f06466ea1892af3d477b2cea0ecf6d63d28fe2c56c800bfaaf5fa",
+      "raw_x": 1067,
+      "raw_y": 328,
+      "width": 576,
+      "height": 448
+    },
+    "Q107": {
+      "path": "tool079/197.59_degrees.tiff",
+      "angle": 197.59,
+      "sha256": "5d809ee1b35b77d835ae2800546ce6d2fc59e10c71beac5e160e9f31bcc305f6",
+      "raw_x": 1075,
+      "raw_y": 756,
+      "width": 576,
+      "height": 448
+    },
+    "Q196": {
+      "path": "tool079/198.50_degrees.tiff",
+      "angle": 198.5,
+      "sha256": "93a65706844d65c93fa65b7202ff67b08ab61b35e6acb12e569ddcad81c123c0",
+      "raw_x": 1066,
+      "raw_y": 300,
+      "width": 576,
+      "height": 448
+    },
+    "Q104": {
+      "path": "tool079/199.40_degrees.tiff",
+      "angle": 199.4,
+      "sha256": "b0161ab4ab6523fc189cd480e9f8767a70ed7ed5991aa21a4a4d7093975aec86",
+      "raw_x": 1074,
+      "raw_y": 696,
+      "width": 576,
+      "height": 448
+    },
+    "Q294": {
+      "path": "tool079/200.30_degrees.tiff",
+      "angle": 200.3,
+      "sha256": "2fafe5b3db8c28149ace6f358e6b27f662113aa36c056142bb042b2dd0976114",
+      "raw_x": 1075,
+      "raw_y": 748,
+      "width": 576,
+      "height": 448
+    },
+    "Q157": {
+      "path": "tool079/201.20_degrees.tiff",
+      "angle": 201.2,
+      "sha256": "d85d116bbdcca21c96ec7f765918165f30d9a552337e48643e3bd3a5eed7a3be",
+      "raw_x": 1074,
+      "raw_y": 700,
+      "width": 576,
+      "height": 448
+    },
+    "Q185": {
+      "path": "tool079/202.11_degrees.tiff",
+      "angle": 202.11,
+      "sha256": "ae5ca4edd86aa064f0fbc455dc782e3f4c320560a292e107e1618ecfccff62da",
+      "raw_x": 1078,
+      "raw_y": 916,
+      "width": 576,
+      "height": 448
+    },
+    "Q129": {
+      "path": "tool079/203.01_degrees.tiff",
+      "angle": 203.01,
+      "sha256": "595924b37b0b9fb909157db6b6d73111f99e426f699329c3c32e0fc30fa8dc1b",
+      "raw_x": 1068,
+      "raw_y": 396,
+      "width": 576,
+      "height": 448
+    },
+    "Q296": {
+      "path": "tool079/203.91_degrees.tiff",
+      "angle": 203.91,
+      "sha256": "4a8d3fc1478f05b83ed48b3d1eb1fa46bfffe3c83e1d10b6eaf694dce6461fde",
+      "raw_x": 1074,
+      "raw_y": 692,
+      "width": 576,
+      "height": 448
+    },
+    "Q151": {
+      "path": "tool079/204.81_degrees.tiff",
+      "angle": 204.81,
+      "sha256": "a9b9f11d40e338ab93ddedaf09fbc4aec7ce5482a0455990795a2df44181f4a3",
+      "raw_x": 1073,
+      "raw_y": 668,
+      "width": 576,
+      "height": 448
+    },
+    "A06": {
+      "path": "tool079/205.71_degrees.tiff",
+      "angle": 205.71,
+      "sha256": "dfda65163e8ea20d8b0dc5b27ba029104878f24530b896dd76bb4d6417a8a37f",
+      "raw_x": 1067,
+      "raw_y": 340,
+      "width": 576,
+      "height": 448
+    },
+    "Q367": {
+      "path": "tool079/206.62_degrees.tiff",
+      "angle": 206.62,
+      "sha256": "a39702381978e2555d1b03e3f0f6d30096cfef096db6c1e0063e7551ceda2ca2",
+      "raw_x": 1073,
+      "raw_y": 672,
+      "width": 576,
+      "height": 448
+    },
+    "Q220": {
+      "path": "tool079/207.52_degrees.tiff",
+      "angle": 207.52,
+      "sha256": "cf1c3108a82c55634770db916b7b924bb75fa2ac7f9539263ac1f0d102379fc4",
+      "raw_x": 1068,
+      "raw_y": 404,
+      "width": 576,
+      "height": 448
+    },
+    "Q122": {
+      "path": "tool079/208.42_degrees.tiff",
+      "angle": 208.42,
+      "sha256": "f670b11277db2ec3f4b4343cad8090a04a657b8f30b642eb73e58cdb1ba96808",
+      "raw_x": 1072,
+      "raw_y": 608,
+      "width": 576,
+      "height": 448
+    },
+    "Q322": {
+      "path": "tool079/209.32_degrees.tiff",
+      "angle": 209.32,
+      "sha256": "682d30bf9676dfaaf1b37cc69cb17c0edcd9bd9bdaaa624edf877e372a7dd67f",
+      "raw_x": 1069,
+      "raw_y": 436,
+      "width": 576,
+      "height": 448
+    },
+    "Q219": {
+      "path": "tool079/210.23_degrees.tiff",
+      "angle": 210.23,
+      "sha256": "e7b31548b2c1bbda7347a2bf94ebb8c65951e28c51fba9fe69962777a3eb2f51",
+      "raw_x": 1071,
+      "raw_y": 560,
+      "width": 576,
+      "height": 448
+    },
+    "Q342": {
+      "path": "tool079/211.13_degrees.tiff",
+      "angle": 211.13,
+      "sha256": "a271cb2f32e3621486ef03fed372bab47a7505fe82e1421f850810240f439978",
+      "raw_x": 1074,
+      "raw_y": 684,
+      "width": 576,
+      "height": 448
+    },
+    "Q231": {
+      "path": "tool079/212.03_degrees.tiff",
+      "angle": 212.03,
+      "sha256": "4878d269f3cfbabb5f0b00500ee8c0fe82fb8e363327c320642c5dfa1917a9c9",
+      "raw_x": 1072,
+      "raw_y": 584,
+      "width": 576,
+      "height": 448
+    },
+    "Q201": {
+      "path": "tool079/212.93_degrees.tiff",
+      "angle": 212.93,
+      "sha256": "4debb6914dbbec6929f4d50c4e6ecf9da9a3e3811667076c2696825f09f3ff55",
+      "raw_x": 1074,
+      "raw_y": 684,
+      "width": 576,
+      "height": 448
+    },
+    "Q195": {
+      "path": "tool079/213.83_degrees.tiff",
+      "angle": 213.83,
+      "sha256": "d438a08aa8246cecb975e38fc8e06020fb2f9f7a0adf237266be12999056f4a9",
+      "raw_x": 1072,
+      "raw_y": 584,
+      "width": 576,
+      "height": 448
+    },
+    "Q233": {
+      "path": "tool079/214.74_degrees.tiff",
+      "angle": 214.74,
+      "sha256": "d04eb490821d865f2573a879d1595b2eeb38bc0d5943c6b9b0ce6d9bbf5461c4",
+      "raw_x": 1067,
+      "raw_y": 368,
+      "width": 576,
+      "height": 448
+    },
+    "Q117": {
+      "path": "tool079/215.64_degrees.tiff",
+      "angle": 215.64,
+      "sha256": "b5381f077a96b4bf10adbe3a4531a92339c2fef86c74caff8b87ebb298366e34",
+      "raw_x": 1077,
+      "raw_y": 856,
+      "width": 576,
+      "height": 448
+    },
+    "Q279": {
+      "path": "tool079/216.54_degrees.tiff",
+      "angle": 216.54,
+      "sha256": "574f7a7902d3074aa7bff809c7fbd1a0261b2ced49611cc88078947e30b70181",
+      "raw_x": 1073,
+      "raw_y": 632,
+      "width": 576,
+      "height": 448
+    },
+    "Q388": {
+      "path": "tool079/217.44_degrees.tiff",
+      "angle": 217.44,
+      "sha256": "cd55e8f1142cdfa36f21a85ca32021f7498bdbcd57b3ff37d23d80209c2b09a8",
+      "raw_x": 1076,
+      "raw_y": 792,
+      "width": 576,
+      "height": 448
+    },
+    "Q193": {
+      "path": "tool079/218.35_degrees.tiff",
+      "angle": 218.35,
+      "sha256": "ba2afaabed4df3ad2f204645f02c3c625b96448d121c6b5bd4fec89ecc478abb",
+      "raw_x": 1067,
+      "raw_y": 336,
+      "width": 576,
+      "height": 448
+    },
+    "Q078": {
+      "path": "tool079/219.25_degrees.tiff",
+      "angle": 219.25,
+      "sha256": "7cf1b14cc82beeae12f7f79ef5bcb216441051868d9d5d101be9270a0b3dbc8d",
+      "raw_x": 1072,
+      "raw_y": 624,
+      "width": 576,
+      "height": 448
+    },
+    "Q127": {
+      "path": "tool079/220.15_degrees.tiff",
+      "angle": 220.15,
+      "sha256": "d8bf4f597142329deb66ea893d8e9b095d5c768b6c0833a7fb327fe8d2bbbf2a",
+      "raw_x": 1070,
+      "raw_y": 500,
+      "width": 576,
+      "height": 448
+    },
+    "Q353": {
+      "path": "tool079/221.05_degrees.tiff",
+      "angle": 221.05,
+      "sha256": "8a36dd94875ab479f6b7ae64487c54211a060e3d4bcadf38666eaad4c64a4950",
+      "raw_x": 1077,
+      "raw_y": 832,
+      "width": 576,
+      "height": 448
+    },
+    "Q156": {
+      "path": "tool079/221.95_degrees.tiff",
+      "angle": 221.95,
+      "sha256": "863d422243f4f088b1828f7f8a29c8b9f6e461e94e086742505cfbb21323597e",
+      "raw_x": 1075,
+      "raw_y": 752,
+      "width": 576,
+      "height": 448
+    },
+    "Q248": {
+      "path": "tool079/222.86_degrees.tiff",
+      "angle": 222.86,
+      "sha256": "6134eefc86f5a30980f378f462a3ef685ec89bd0ecf7b642780c87c334ad0c44",
+      "raw_x": 1078,
+      "raw_y": 908,
+      "width": 576,
+      "height": 448
+    },
+    "Q143": {
+      "path": "tool079/223.76_degrees.tiff",
+      "angle": 223.76,
+      "sha256": "a1ff7d8df79942079486a3774b535cb42cda505659937b53d3cd7ca3d751ad6e",
+      "raw_x": 1077,
+      "raw_y": 860,
+      "width": 576,
+      "height": 448
+    },
+    "Q179": {
+      "path": "tool079/224.66_degrees.tiff",
+      "angle": 224.66,
+      "sha256": "7b1b4c8c0c33bcf57eb43092c9a84335813f4569f5556fd8bfbdb250ae342d03",
+      "raw_x": 1077,
+      "raw_y": 860,
+      "width": 576,
+      "height": 448
+    },
+    "Q323": {
+      "path": "tool079/225.56_degrees.tiff",
+      "angle": 225.56,
+      "sha256": "762a3c85c61158108992407e79efb8510390eced2bd6d80dc3275afe14305984",
+      "raw_x": 1073,
+      "raw_y": 632,
+      "width": 576,
+      "height": 448
+    },
+    "Q305": {
+      "path": "tool079/226.47_degrees.tiff",
+      "angle": 226.47,
+      "sha256": "518db93cd0bde413e57d5ee3c1371fb18a2af9afae87df4f6fe47a0dfafe8454",
+      "raw_x": 1073,
+      "raw_y": 660,
+      "width": 576,
+      "height": 448
+    },
+    "Q274": {
+      "path": "tool079/227.37_degrees.tiff",
+      "angle": 227.37,
+      "sha256": "74e3f1cf7d4d2b153a938458eedf0f48f5d10a9127573bd10305a33089909bee",
+      "raw_x": 1074,
+      "raw_y": 724,
+      "width": 576,
+      "height": 448
+    },
+    "Q260": {
+      "path": "tool079/228.27_degrees.tiff",
+      "angle": 228.27,
+      "sha256": "ab4011bcf54c349939c23b9370e322934591b542f897f8a6e7421e4726cb267c",
+      "raw_x": 1067,
+      "raw_y": 372,
+      "width": 576,
+      "height": 448
+    },
+    "Q263": {
+      "path": "tool079/229.17_degrees.tiff",
+      "angle": 229.17,
+      "sha256": "48a1a09ddad9a7df48f179fd3b0eb7725778b864dd15412bd7892f171e523d54",
+      "raw_x": 1073,
+      "raw_y": 636,
+      "width": 576,
+      "height": 448
+    },
+    "Q084": {
+      "path": "tool079/230.08_degrees.tiff",
+      "angle": 230.08,
+      "sha256": "32066810a91079e4727fa74e95251c02c0db10a4e7c0df8e1c3be65ee46917e7",
+      "raw_x": 1072,
+      "raw_y": 576,
+      "width": 576,
+      "height": 448
+    },
+    "Q313": {
+      "path": "tool079/230.98_degrees.tiff",
+      "angle": 230.98,
+      "sha256": "c2b0c5e527c3ed10d162376985c9249876706e580591b6ea9d51c1cd965b54bc",
+      "raw_x": 1067,
+      "raw_y": 356,
+      "width": 576,
+      "height": 448
+    },
+    "Q136": {
+      "path": "tool079/231.88_degrees.tiff",
+      "angle": 231.88,
+      "sha256": "2b68a33832ff9b9be2fae497e2baae995c8070f2d1d83f39c9e62a79a0822af5",
+      "raw_x": 1067,
+      "raw_y": 352,
+      "width": 576,
+      "height": 448
+    },
+    "Q239": {
+      "path": "tool079/232.78_degrees.tiff",
+      "angle": 232.78,
+      "sha256": "73f5b62bee87d5e038fbb23177834cd453c4a162dd5ae6441924edf45ea98d83",
+      "raw_x": 1068,
+      "raw_y": 388,
+      "width": 576,
+      "height": 448
+    },
+    "Q275": {
+      "path": "tool079/233.68_degrees.tiff",
+      "angle": 233.68,
+      "sha256": "c57cabb2da320e0f37daa4b47c5a7037d49c9ecf310fad0dde668a38432748a9",
+      "raw_x": 1077,
+      "raw_y": 844,
+      "width": 576,
+      "height": 448
+    },
+    "Q307": {
+      "path": "tool079/234.59_degrees.tiff",
+      "angle": 234.59,
+      "sha256": "cb35461494eb777690b730a799212f03623549f6298ba67b7aa0b9403749e494",
+      "raw_x": 1076,
+      "raw_y": 816,
+      "width": 576,
+      "height": 448
+    },
+    "Q194": {
+      "path": "tool079/235.49_degrees.tiff",
+      "angle": 235.49,
+      "sha256": "13241ef8d67e1c831e7715b6f4e3f748f390a8d52fb536f1ebb4c2ed7a48fdd5",
+      "raw_x": 1077,
+      "raw_y": 840,
+      "width": 576,
+      "height": 448
+    },
+    "Q272": {
+      "path": "tool079/236.39_degrees.tiff",
+      "angle": 236.39,
+      "sha256": "0ea8acef88fc7a08d6e2fa277f315d71b00ff8c6ccc2c57c9f7d7e8a8147d265",
+      "raw_x": 1075,
+      "raw_y": 744,
+      "width": 576,
+      "height": 448
+    },
+    "Q101": {
+      "path": "tool079/237.29_degrees.tiff",
+      "angle": 237.29,
+      "sha256": "a9631659cecf7d5f0543c218cf4130c2c14e5fef9d692265cf27a3f6ad362517",
+      "raw_x": 1078,
+      "raw_y": 920,
+      "width": 576,
+      "height": 448
+    },
+    "Q139": {
+      "path": "tool079/238.20_degrees.tiff",
+      "angle": 238.2,
+      "sha256": "7609a06b184614b8da1847cdd2bccdb94ff13a4096af8a2ce995157a83de7cd2",
+      "raw_x": 1074,
+      "raw_y": 676,
+      "width": 576,
+      "height": 448
+    },
+    "Q028": {
+      "path": "tool079/239.10_degrees.tiff",
+      "angle": 239.1,
+      "sha256": "16c6996421c766a75f22243ba16c9ac8126a1e483f383bf325664f846375ce89",
+      "raw_x": 1078,
+      "raw_y": 896,
+      "width": 576,
+      "height": 448
+    },
+    "Q050": {
+      "path": "tool079/240.00_degrees.tiff",
+      "angle": 240.0,
+      "sha256": "9199cd632bd232d965b2f108b6f5e1213c4381711a8695474383081256e08829",
+      "raw_x": 1078,
+      "raw_y": 916,
+      "width": 576,
+      "height": 448
+    },
+    "Q304": {
+      "path": "tool079/240.90_degrees.tiff",
+      "angle": 240.9,
+      "sha256": "b11bb75cbeada5a6ac3296a9a3c5eab3b9343ce40db497d977a6eccdc6ebd576",
+      "raw_x": 1068,
+      "raw_y": 412,
+      "width": 576,
+      "height": 448
+    },
+    "Q044": {
+      "path": "tool079/241.80_degrees.tiff",
+      "angle": 241.8,
+      "sha256": "bbe4abe2c3b1fcfffe7dcbcb4263eb52d470c51b853f730693a13a45fce1ffda",
+      "raw_x": 1071,
+      "raw_y": 572,
+      "width": 576,
+      "height": 448
+    },
+    "Q046": {
+      "path": "tool079/242.71_degrees.tiff",
+      "angle": 242.71,
+      "sha256": "eebb72fa48fa64692366482551bbe5626842a9d977de4c8f17af970a0f1e783d",
+      "raw_x": 1072,
+      "raw_y": 624,
+      "width": 576,
+      "height": 448
+    },
+    "Q241": {
+      "path": "tool079/243.61_degrees.tiff",
+      "angle": 243.61,
+      "sha256": "02f2b4c7180878d393338684fa6cdecc98f17fd218a070d73851c5931f8ab06f",
+      "raw_x": 1071,
+      "raw_y": 532,
+      "width": 576,
+      "height": 448
+    },
+    "Q130": {
+      "path": "tool079/244.51_degrees.tiff",
+      "angle": 244.51,
+      "sha256": "a7c841cd093bdd69a5dbb39c054e39a5e9506971e3c2c48ae6f9fda7717efaf4",
+      "raw_x": 1069,
+      "raw_y": 436,
+      "width": 576,
+      "height": 448
+    },
+    "Q116": {
+      "path": "tool079/245.41_degrees.tiff",
+      "angle": 245.41,
+      "sha256": "89d6d71c1094025bc6e58ba0d3993fec2d8d7e44f43245b2ffd1cbdada119e06",
+      "raw_x": 1077,
+      "raw_y": 836,
+      "width": 576,
+      "height": 448
+    },
+    "Q334": {
+      "path": "tool079/246.32_degrees.tiff",
+      "angle": 246.32,
+      "sha256": "610a7c2d2b5dd74cc8cd001e69777cbb773b51d8318f83f4b53bed0bbb146a29",
+      "raw_x": 1070,
+      "raw_y": 492,
+      "width": 576,
+      "height": 448
+    },
+    "Q346": {
+      "path": "tool079/247.22_degrees.tiff",
+      "angle": 247.22,
+      "sha256": "3b1895a87c8ecac4eb41703d98e855321a576397791239684eb91d05575e05b2",
+      "raw_x": 1078,
+      "raw_y": 912,
+      "width": 576,
+      "height": 448
+    },
+    "Q391": {
+      "path": "tool079/248.12_degrees.tiff",
+      "angle": 248.12,
+      "sha256": "ef4d9ab4afd486b23d407e9f16a2727fdfde5372621128b7da855c3b04f6d142",
+      "raw_x": 1074,
+      "raw_y": 724,
+      "width": 576,
+      "height": 448
+    },
+    "Q045": {
+      "path": "tool079/249.02_degrees.tiff",
+      "angle": 249.02,
+      "sha256": "694e9ba8595000c5691c3b495e1adbb0d4381a56ba7e76690a8a7694413e2d9a",
+      "raw_x": 1070,
+      "raw_y": 516,
+      "width": 576,
+      "height": 448
+    },
+    "Q392": {
+      "path": "tool079/249.92_degrees.tiff",
+      "angle": 249.92,
+      "sha256": "4a5fee619b5e77e6c88606f2094f5e437de0b4c6f9cff1ab007f13553e47a15d",
+      "raw_x": 1070,
+      "raw_y": 524,
+      "width": 576,
+      "height": 448
+    },
+    "Q362": {
+      "path": "tool079/250.83_degrees.tiff",
+      "angle": 250.83,
+      "sha256": "07ae15989a63cb1280584a085f125551ba509764cc8cdc7f6b96c4a3fdf702f9",
+      "raw_x": 1077,
+      "raw_y": 828,
+      "width": 576,
+      "height": 448
+    },
+    "Q315": {
+      "path": "tool079/251.73_degrees.tiff",
+      "angle": 251.73,
+      "sha256": "fe35cc805b841824a6bd52405dfac29302d8eeb4dc588411997f8633d4c31197",
+      "raw_x": 1066,
+      "raw_y": 288,
+      "width": 576,
+      "height": 448
+    },
+    "Q120": {
+      "path": "tool079/252.63_degrees.tiff",
+      "angle": 252.63,
+      "sha256": "3a1c11b133e3f94faba85abd587d802955f8b6bfa00234510846b136a2bd239e",
+      "raw_x": 1069,
+      "raw_y": 432,
+      "width": 576,
+      "height": 448
+    },
+    "Q142": {
+      "path": "tool079/253.53_degrees.tiff",
+      "angle": 253.53,
+      "sha256": "99b01190646be3f7e34046ce96b7d7a246cb54376563d5408778b015b55451e0",
+      "raw_x": 1068,
+      "raw_y": 388,
+      "width": 576,
+      "height": 448
+    },
+    "Q363": {
+      "path": "tool079/254.44_degrees.tiff",
+      "angle": 254.44,
+      "sha256": "9f3e2a199f8193e2c7f4cf77ec9968a95af81b0f0f9dd7930e96a0c9a24a0906",
+      "raw_x": 1077,
+      "raw_y": 828,
+      "width": 576,
+      "height": 448
+    },
+    "Q159": {
+      "path": "tool079/255.34_degrees.tiff",
+      "angle": 255.34,
+      "sha256": "3ff9ba387f8ca2890ba1a8a34e5469ab88259493a6151ca2a72b2c3afefdb261",
+      "raw_x": 1075,
+      "raw_y": 768,
+      "width": 576,
+      "height": 448
+    },
+    "Q079": {
+      "path": "tool079/256.24_degrees.tiff",
+      "angle": 256.24,
+      "sha256": "0fe526d2ee59e055033814fe34955d5303faa74b9ba45715a12255c2440ca87a",
+      "raw_x": 1073,
+      "raw_y": 644,
+      "width": 576,
+      "height": 448
+    },
+    "A02": {
+      "path": "tool079/257.14_degrees.tiff",
+      "angle": 257.14,
+      "sha256": "6afa24ce4b72f61a5b718789e4fc231298917a1f31ecaced88846c33f65c8cdf",
+      "raw_x": 1072,
+      "raw_y": 588,
+      "width": 576,
+      "height": 448
+    },
+    "Q002": {
+      "path": "tool079/258.05_degrees.tiff",
+      "angle": 258.05,
+      "sha256": "93c8a782f63ff5fef445a28df832fb75a865ee6be3500c3fa9ef46facc5f2a83",
+      "raw_x": 1074,
+      "raw_y": 712,
+      "width": 576,
+      "height": 448
+    },
+    "Q032": {
+      "path": "tool079/258.95_degrees.tiff",
+      "angle": 258.95,
+      "sha256": "67fa63a7b161eabe2e58c4a4ac51a078b8d03584cdb2637107ca5aadd73f9957",
+      "raw_x": 1069,
+      "raw_y": 440,
+      "width": 576,
+      "height": 448
+    },
+    "Q209": {
+      "path": "tool079/259.85_degrees.tiff",
+      "angle": 259.85,
+      "sha256": "a03d956e1a7f2273b4ec5e3b027ad87f91eae601bb86f2b368f83bbae71e61a2",
+      "raw_x": 1075,
+      "raw_y": 728,
+      "width": 576,
+      "height": 448
+    },
+    "Q010": {
+      "path": "tool079/260.75_degrees.tiff",
+      "angle": 260.75,
+      "sha256": "8539d2f4a59338af134c6561c299da2259d280f3bb9c793ca52ef82274a95fc2",
+      "raw_x": 1077,
+      "raw_y": 828,
+      "width": 576,
+      "height": 448
+    },
+    "Q250": {
+      "path": "tool079/261.65_degrees.tiff",
+      "angle": 261.65,
+      "sha256": "96969b0da3f2a140cfbae8544952a961ba56c36de28680a3c0711ab715801e06",
+      "raw_x": 1069,
+      "raw_y": 460,
+      "width": 576,
+      "height": 448
+    },
+    "Q119": {
+      "path": "tool079/262.56_degrees.tiff",
+      "angle": 262.56,
+      "sha256": "1529181950029a268a881d8a073182dc79ae463f9cfbc4981358622f74e28af9",
+      "raw_x": 1077,
+      "raw_y": 836,
+      "width": 576,
+      "height": 448
+    },
+    "Q059": {
+      "path": "tool079/263.46_degrees.tiff",
+      "angle": 263.46,
+      "sha256": "4ade91034fa6044ecf106f61f4e5267c2e79b0340a8ba3ad07fbfc7556affd97",
+      "raw_x": 1070,
+      "raw_y": 496,
+      "width": 576,
+      "height": 448
+    },
+    "Q283": {
+      "path": "tool079/264.36_degrees.tiff",
+      "angle": 264.36,
+      "sha256": "13e5fcdca15386d4096911dfad3c020e082ba351af45d0daa4370d1ecbec81bc",
+      "raw_x": 1066,
+      "raw_y": 284,
+      "width": 576,
+      "height": 448
+    },
+    "Q324": {
+      "path": "tool079/265.26_degrees.tiff",
+      "angle": 265.26,
+      "sha256": "8f4b76ce878eccb745679b76fbd7fae0f336bcf8b7042ecd21c3bf67cc51c99a",
+      "raw_x": 1075,
+      "raw_y": 732,
+      "width": 576,
+      "height": 448
+    },
+    "Q339": {
+      "path": "tool079/266.17_degrees.tiff",
+      "angle": 266.17,
+      "sha256": "9c69d318a87c61c5eeaaabb2c6ca4b702b9c14bd2192f223dd000dde14b00538",
+      "raw_x": 1073,
+      "raw_y": 656,
+      "width": 576,
+      "height": 448
+    },
+    "Q149": {
+      "path": "tool079/267.07_degrees.tiff",
+      "angle": 267.07,
+      "sha256": "ac19e6e863e63b0fbea05d8484ecd7abe84c76dd1ba67eb5ba5e9da1f3f4f725",
+      "raw_x": 1073,
+      "raw_y": 644,
+      "width": 576,
+      "height": 448
+    },
+    "Q333": {
+      "path": "tool079/267.97_degrees.tiff",
+      "angle": 267.97,
+      "sha256": "d9beec1d282a3c4b83e56694d3e3e5d1501c99d44ace303cd7380e06ba78099d",
+      "raw_x": 1074,
+      "raw_y": 724,
+      "width": 576,
+      "height": 448
+    },
+    "Q344": {
+      "path": "tool079/268.87_degrees.tiff",
+      "angle": 268.87,
+      "sha256": "1f8848e6f0f03848fe9c2bb8617bd72ee76330869cce4e647e099b70517b36f3",
+      "raw_x": 1071,
+      "raw_y": 560,
+      "width": 576,
+      "height": 448
+    },
+    "Q385": {
+      "path": "tool079/269.77_degrees.tiff",
+      "angle": 269.77,
+      "sha256": "72a311546dd6986fc3dd74eebdb897a50537a3ccaa76d8e9e64677aa78137795",
+      "raw_x": 1077,
+      "raw_y": 836,
+      "width": 576,
+      "height": 448
+    },
+    "Q054": {
+      "path": "tool079/270.68_degrees.tiff",
+      "angle": 270.68,
+      "sha256": "4dd7ccd961ff0f0b55e03a8c3af3d179d7b503077b112c7aa09d023fc76685f7",
+      "raw_x": 1071,
+      "raw_y": 536,
+      "width": 576,
+      "height": 448
+    },
+    "Q006": {
+      "path": "tool079/271.58_degrees.tiff",
+      "angle": 271.58,
+      "sha256": "8f9417d521293218ecb17b3c7c6e04aeb2633c8ff5c05dbd7f30dd9087e85020",
+      "raw_x": 1072,
+      "raw_y": 584,
+      "width": 576,
+      "height": 448
+    },
+    "Q365": {
+      "path": "tool079/272.48_degrees.tiff",
+      "angle": 272.48,
+      "sha256": "699d7ece4890d474887011cad172edee7983096b986fbc84e737b50390ea5500",
+      "raw_x": 1067,
+      "raw_y": 328,
+      "width": 576,
+      "height": 448
+    },
+    "Q355": {
+      "path": "tool079/273.38_degrees.tiff",
+      "angle": 273.38,
+      "sha256": "25d40bb8b849c39678c79ec1184ebec90b0934d524b96f44b7a8eabff43d7604",
+      "raw_x": 1072,
+      "raw_y": 604,
+      "width": 576,
+      "height": 448
+    },
+    "Q137": {
+      "path": "tool079/274.29_degrees.tiff",
+      "angle": 274.29,
+      "sha256": "c95d2e999b4bb595052707dbca4d6ed4b903b0b1b8401ec1d4ca91a2d8828f5b",
+      "raw_x": 1071,
+      "raw_y": 544,
+      "width": 576,
+      "height": 448
+    },
+    "Q189": {
+      "path": "tool079/275.19_degrees.tiff",
+      "angle": 275.19,
+      "sha256": "047b5bf6ca5e4fbb8fcb633cf73e6155ed8b4f8eb66c5ebdb896d02ab25ac966",
+      "raw_x": 1069,
+      "raw_y": 440,
+      "width": 576,
+      "height": 448
+    },
+    "Q301": {
+      "path": "tool079/276.09_degrees.tiff",
+      "angle": 276.09,
+      "sha256": "3b8c1db532162377ba7cc91d49d74c96d95345ee736a959bd06057b59fd1ba37",
+      "raw_x": 1066,
+      "raw_y": 308,
+      "width": 576,
+      "height": 448
+    },
+    "Q049": {
+      "path": "tool079/276.99_degrees.tiff",
+      "angle": 276.99,
+      "sha256": "a184cbbc87914cc221a3ca7e1b92b143a5f7e44ff2dcf02d38d425f7bdc60616",
+      "raw_x": 1073,
+      "raw_y": 656,
+      "width": 576,
+      "height": 448
+    },
+    "Q214": {
+      "path": "tool079/277.89_degrees.tiff",
+      "angle": 277.89,
+      "sha256": "61a051d89b6a66a93722f26a61f23dd72cb2c9e80581301a1c11ebec0099eb17",
+      "raw_x": 1075,
+      "raw_y": 768,
+      "width": 576,
+      "height": 448
+    },
+    "Q268": {
+      "path": "tool079/278.80_degrees.tiff",
+      "angle": 278.8,
+      "sha256": "b2a0b810ca7263c72750f9d31c0b08d4c1c9bd565c55944b727806b6cb7d5967",
+      "raw_x": 1072,
+      "raw_y": 616,
+      "width": 576,
+      "height": 448
+    },
+    "Q100": {
+      "path": "tool079/279.70_degrees.tiff",
+      "angle": 279.7,
+      "sha256": "22384dde1fc2f53572498c60707e41e1bc549f28675e9a1985119f275480436d",
+      "raw_x": 1076,
+      "raw_y": 812,
+      "width": 576,
+      "height": 448
+    },
+    "Q240": {
+      "path": "tool079/280.60_degrees.tiff",
+      "angle": 280.6,
+      "sha256": "8a4b1e2198a5ad9ce81ae65e3029223162f560f96c71e5a39ae5baf5dde01487",
+      "raw_x": 1077,
+      "raw_y": 868,
+      "width": 576,
+      "height": 448
+    },
+    "Q232": {
+      "path": "tool079/281.50_degrees.tiff",
+      "angle": 281.5,
+      "sha256": "d33555493cae22b52ce3e7930323c6d49135ce8025e537ceadf9304ba1fe0655",
+      "raw_x": 1073,
+      "raw_y": 640,
+      "width": 576,
+      "height": 448
+    },
+    "Q203": {
+      "path": "tool079/282.41_degrees.tiff",
+      "angle": 282.41,
+      "sha256": "e8ec1a8a767fe399df0973b7dabb0e3fc72e466453e539a8b5dac55f985925de",
+      "raw_x": 1076,
+      "raw_y": 808,
+      "width": 576,
+      "height": 448
+    },
+    "Q269": {
+      "path": "tool079/283.31_degrees.tiff",
+      "angle": 283.31,
+      "sha256": "fc1dfd38519b7121a11611ada893d2e9287a0992f8456a97cb62c7ab6a01ae57",
+      "raw_x": 1072,
+      "raw_y": 580,
+      "width": 576,
+      "height": 448
+    },
+    "Q386": {
+      "path": "tool079/284.21_degrees.tiff",
+      "angle": 284.21,
+      "sha256": "8d783ee1c6a6bd7213b28f5acc66fad61a3cec54aa178308c622bf6f42948056",
+      "raw_x": 1069,
+      "raw_y": 452,
+      "width": 576,
+      "height": 448
+    },
+    "Q017": {
+      "path": "tool079/285.11_degrees.tiff",
+      "angle": 285.11,
+      "sha256": "8d6cd87d3b32a3a28fdebbb34efd29bda3cd6e48bd6bbc362dd6727af9a5c5d7",
+      "raw_x": 1066,
+      "raw_y": 280,
+      "width": 576,
+      "height": 448
+    },
+    "Q311": {
+      "path": "tool079/286.02_degrees.tiff",
+      "angle": 286.02,
+      "sha256": "fe116f0aa92c10b5798c770399c22464244d8f59ec2a67484d3ae0c22333d573",
+      "raw_x": 1074,
+      "raw_y": 704,
+      "width": 576,
+      "height": 448
+    },
+    "Q154": {
+      "path": "tool079/286.92_degrees.tiff",
+      "angle": 286.92,
+      "sha256": "4ce6bc129d1aef5cf02c69ff14f8e10ea647ed0898b019076042e3643217ddec",
+      "raw_x": 1067,
+      "raw_y": 344,
+      "width": 576,
+      "height": 448
+    },
+    "Q132": {
+      "path": "tool079/287.82_degrees.tiff",
+      "angle": 287.82,
+      "sha256": "57b4f977c7babb53cee26e0f4f43ded8491877411fc7b6e85f6fe98d2a5c4a63",
+      "raw_x": 1074,
+      "raw_y": 716,
+      "width": 576,
+      "height": 448
+    },
+    "Q108": {
+      "path": "tool079/288.72_degrees.tiff",
+      "angle": 288.72,
+      "sha256": "9ee4e876a77383002a1662745bc0a7d90a8dcb3bfa96278218d9e2e533de66c6",
+      "raw_x": 1071,
+      "raw_y": 564,
+      "width": 576,
+      "height": 448
+    },
+    "Q072": {
+      "path": "tool079/289.62_degrees.tiff",
+      "angle": 289.62,
+      "sha256": "122c1f65c514b291a7f8d266e6bedca64e4359540d53fd24183113bf300af3ce",
+      "raw_x": 1074,
+      "raw_y": 724,
+      "width": 576,
+      "height": 448
+    },
+    "Q052": {
+      "path": "tool079/290.53_degrees.tiff",
+      "angle": 290.53,
+      "sha256": "2770f7425c88ef2b960532bcd4b2470b2d4537a50351748b8417b78eefb9a91e",
+      "raw_x": 1072,
+      "raw_y": 592,
+      "width": 576,
+      "height": 448
+    },
+    "Q146": {
+      "path": "tool079/291.43_degrees.tiff",
+      "angle": 291.43,
+      "sha256": "80aee6438f361c5e12ed86445907b9c0175f62e524aca44ec885c36dacd91702",
+      "raw_x": 1078,
+      "raw_y": 908,
+      "width": 576,
+      "height": 448
+    },
+    "Q181": {
+      "path": "tool079/292.33_degrees.tiff",
+      "angle": 292.33,
+      "sha256": "cfcbd37a199c4d54168dbba2e0015d077268c4eefb8267ba36826fbe4c60e6d8",
+      "raw_x": 1066,
+      "raw_y": 304,
+      "width": 576,
+      "height": 448
+    },
+    "Q025": {
+      "path": "tool079/293.23_degrees.tiff",
+      "angle": 293.23,
+      "sha256": "c20b9851401f3f8f5a37c222e57408a5d3fa3503028f53f8e945655e2abc514b",
+      "raw_x": 1069,
+      "raw_y": 468,
+      "width": 576,
+      "height": 448
+    },
+    "Q354": {
+      "path": "tool079/294.14_degrees.tiff",
+      "angle": 294.14,
+      "sha256": "949f0a01e37a62d15fe92749cd0d372b33bc409267df18e182705f9dadb9a8e7",
+      "raw_x": 1074,
+      "raw_y": 692,
+      "width": 576,
+      "height": 448
+    },
+    "Q150": {
+      "path": "tool079/295.04_degrees.tiff",
+      "angle": 295.04,
+      "sha256": "6971ff182f90b77cf8e56225aeb49a592eaca880c12206117ce35569fc8845ef",
+      "raw_x": 1074,
+      "raw_y": 676,
+      "width": 576,
+      "height": 448
+    },
+    "Q115": {
+      "path": "tool079/295.94_degrees.tiff",
+      "angle": 295.94,
+      "sha256": "4aaa8936d81aa5a23d2650540cf57d3c18847c4bf93392373c662aba4868ef31",
+      "raw_x": 1072,
+      "raw_y": 588,
+      "width": 576,
+      "height": 448
+    },
+    "Q282": {
+      "path": "tool079/296.84_degrees.tiff",
+      "angle": 296.84,
+      "sha256": "c2a20a01b082a98e5d350dacc3ffc822065523ad1876073135c59c831c82668b",
+      "raw_x": 1071,
+      "raw_y": 564,
+      "width": 576,
+      "height": 448
+    },
+    "Q133": {
+      "path": "tool079/297.74_degrees.tiff",
+      "angle": 297.74,
+      "sha256": "bea951fe5d9ba13485f34928e4e0bcf9089ef49f2bca7a4629d63f6d89e5c328",
+      "raw_x": 1074,
+      "raw_y": 716,
+      "width": 576,
+      "height": 448
+    },
+    "Q265": {
+      "path": "tool079/298.65_degrees.tiff",
+      "angle": 298.65,
+      "sha256": "31374db714d2120c9f2731e19e1c67de6f2e0f426249f49f23d645b42b8c02de",
+      "raw_x": 1074,
+      "raw_y": 700,
+      "width": 576,
+      "height": 448
+    },
+    "Q225": {
+      "path": "tool079/299.55_degrees.tiff",
+      "angle": 299.55,
+      "sha256": "3991e95626c0763c08bdf615c189248e78066dec91cfb5a7b03726c4f312a0f6",
+      "raw_x": 1069,
+      "raw_y": 460,
+      "width": 576,
+      "height": 448
+    },
+    "Q012": {
+      "path": "tool079/300.45_degrees.tiff",
+      "angle": 300.45,
+      "sha256": "dfa86711ccf0c9e3c3a4dbb05ba8bd25c2ea9efe18afc214f5f3c368159e8e7c",
+      "raw_x": 1076,
+      "raw_y": 812,
+      "width": 576,
+      "height": 448
+    },
+    "Q199": {
+      "path": "tool079/301.35_degrees.tiff",
+      "angle": 301.35,
+      "sha256": "5efb01690e7e305af8e91e4f3f1febcc695e6dda9d49f499c801604386175a04",
+      "raw_x": 1069,
+      "raw_y": 456,
+      "width": 576,
+      "height": 448
+    },
+    "Q223": {
+      "path": "tool079/302.26_degrees.tiff",
+      "angle": 302.26,
+      "sha256": "8aefdf9a9389fd53f188d0769a55e524a288722f55544a6d0d26d3b3399a354b",
+      "raw_x": 1077,
+      "raw_y": 848,
+      "width": 576,
+      "height": 448
+    },
+    "Q155": {
+      "path": "tool079/303.16_degrees.tiff",
+      "angle": 303.16,
+      "sha256": "422bed6aa091c096c4b6c6229f6ba0a3f10d01e5ce9f427106d4b9c131bc2fce",
+      "raw_x": 1074,
+      "raw_y": 716,
+      "width": 576,
+      "height": 448
+    },
+    "Q243": {
+      "path": "tool079/304.06_degrees.tiff",
+      "angle": 304.06,
+      "sha256": "6ff2634adeed904bb36d21a7301c3157d6c4cb3d7a02d5ff8bf9f515be14f2d8",
+      "raw_x": 1078,
+      "raw_y": 896,
+      "width": 576,
+      "height": 448
+    },
+    "Q077": {
+      "path": "tool079/304.96_degrees.tiff",
+      "angle": 304.96,
+      "sha256": "835ad61e860986ac02c21e2c2b740b223034f023dc1d14f4dc45968cb16d5ea3",
+      "raw_x": 1078,
+      "raw_y": 920,
+      "width": 576,
+      "height": 448
+    },
+    "Q019": {
+      "path": "tool079/305.86_degrees.tiff",
+      "angle": 305.86,
+      "sha256": "6c914336f749f80a8af6c7491f584eb1ca485e810073d1bb601d14baca103bdb",
+      "raw_x": 1066,
+      "raw_y": 312,
+      "width": 576,
+      "height": 448
+    },
+    "Q034": {
+      "path": "tool079/306.77_degrees.tiff",
+      "angle": 306.77,
+      "sha256": "802f228ad8c7a672cb7809c32cd5f7ef17f37c5cdaefb59529185a5a08506465",
+      "raw_x": 1067,
+      "raw_y": 344,
+      "width": 576,
+      "height": 448
+    },
+    "Q377": {
+      "path": "tool079/307.67_degrees.tiff",
+      "angle": 307.67,
+      "sha256": "2c71231d5aeeb5d7d59c76d67525d8b3fb7b6f0ef881a34455fb4eaae9e5efb4",
+      "raw_x": 1072,
+      "raw_y": 624,
+      "width": 576,
+      "height": 448
+    },
+    "A07": {
+      "path": "tool079/308.57_degrees.tiff",
+      "angle": 308.57,
+      "sha256": "cf217271c732b3ae033f0e9414e7fd234e14d4854902eb033a1937013643094d",
+      "raw_x": 1066,
+      "raw_y": 296,
+      "width": 576,
+      "height": 448
+    },
+    "Q026": {
+      "path": "tool079/309.47_degrees.tiff",
+      "angle": 309.47,
+      "sha256": "7828d505a2fb5c29181de28e7345f692a1e18acaf6cde86ecdacbbedd6345b1e",
+      "raw_x": 1068,
+      "raw_y": 376,
+      "width": 576,
+      "height": 448
+    },
+    "Q380": {
+      "path": "tool079/310.38_degrees.tiff",
+      "angle": 310.38,
+      "sha256": "33166811980bdbfcd98329b91e9db1bd6bfcb5e6cf2ba56eb8a926e14866c573",
+      "raw_x": 1074,
+      "raw_y": 700,
+      "width": 576,
+      "height": 448
+    },
+    "Q387": {
+      "path": "tool079/311.28_degrees.tiff",
+      "angle": 311.28,
+      "sha256": "65ddafc6b2fb666d3df390ea265b7be7a9a171999c2ee0b07341c58bed222b4a",
+      "raw_x": 1076,
+      "raw_y": 776,
+      "width": 576,
+      "height": 448
+    },
+    "Q234": {
+      "path": "tool079/312.18_degrees.tiff",
+      "angle": 312.18,
+      "sha256": "cba9a554829e73af1bbb3d5b85fc27f3db41f2a8520d05a89cf57fd62f1cbdda",
+      "raw_x": 1070,
+      "raw_y": 508,
+      "width": 576,
+      "height": 448
+    },
+    "Q040": {
+      "path": "tool079/313.08_degrees.tiff",
+      "angle": 313.08,
+      "sha256": "da3af1edaf51d33944e68adf1e895c70ea73e540817232b40c27e2d55707ba82",
+      "raw_x": 1072,
+      "raw_y": 596,
+      "width": 576,
+      "height": 448
+    },
+    "Q096": {
+      "path": "tool079/313.98_degrees.tiff",
+      "angle": 313.98,
+      "sha256": "267a2e8dcc7401071c3642ef2477f68ded1787d788c38d7b1496303ab4e47e28",
+      "raw_x": 1071,
+      "raw_y": 528,
+      "width": 576,
+      "height": 448
+    },
+    "Q063": {
+      "path": "tool079/314.89_degrees.tiff",
+      "angle": 314.89,
+      "sha256": "c00367fcec84b13bf2daf46b7ee53519285c29897608ec96638e7fe45376c64b",
+      "raw_x": 1072,
+      "raw_y": 592,
+      "width": 576,
+      "height": 448
+    },
+    "Q368": {
+      "path": "tool079/315.79_degrees.tiff",
+      "angle": 315.79,
+      "sha256": "b49dd2140e86e50cebb1df67d2cbf00fa86acd7d401311a75eb31fe8c6e7bed6",
+      "raw_x": 1068,
+      "raw_y": 392,
+      "width": 576,
+      "height": 448
+    },
+    "Q246": {
+      "path": "tool079/316.69_degrees.tiff",
+      "angle": 316.69,
+      "sha256": "ece5b435b7393662bd50c584043098c9f8bf1574de64267039b11bebe366764a",
+      "raw_x": 1068,
+      "raw_y": 408,
+      "width": 576,
+      "height": 448
+    },
+    "Q309": {
+      "path": "tool079/317.59_degrees.tiff",
+      "angle": 317.59,
+      "sha256": "e46bd0e7b15e7fb2582b3fdd46f1c4ffeb69f06302ba65ea0d7ea8262592cb85",
+      "raw_x": 1070,
+      "raw_y": 492,
+      "width": 576,
+      "height": 448
+    },
+    "Q208": {
+      "path": "tool079/318.50_degrees.tiff",
+      "angle": 318.5,
+      "sha256": "a22c8aab6cbbbf3102972b61aef9962e92c0ae276b8ba9524f757faf3fb1fce1",
+      "raw_x": 1078,
+      "raw_y": 884,
+      "width": 576,
+      "height": 448
+    },
+    "Q060": {
+      "path": "tool079/319.40_degrees.tiff",
+      "angle": 319.4,
+      "sha256": "f8dd1a7011196c32513a36c1eda61165e61e23a5b5de13c074071e7ec1abd7b2",
+      "raw_x": 1071,
+      "raw_y": 528,
+      "width": 576,
+      "height": 448
+    },
+    "Q217": {
+      "path": "tool079/320.30_degrees.tiff",
+      "angle": 320.3,
+      "sha256": "61b2e46daea4eae69f10f0419973cd48916f418ce20b1f6f46ad11c3b11f56e2",
+      "raw_x": 1066,
+      "raw_y": 296,
+      "width": 576,
+      "height": 448
+    },
+    "Q216": {
+      "path": "tool079/321.20_degrees.tiff",
+      "angle": 321.2,
+      "sha256": "41a449159d721491b0004f310df7f8aa65d9194a18db9e3c8f091aed3a74d2de",
+      "raw_x": 1072,
+      "raw_y": 604,
+      "width": 576,
+      "height": 448
+    },
+    "Q110": {
+      "path": "tool079/322.11_degrees.tiff",
+      "angle": 322.11,
+      "sha256": "23641728773cee7b5b9c4c1a9d05292c16763448b9582ce82c202672703ee64f",
+      "raw_x": 1075,
+      "raw_y": 768,
+      "width": 576,
+      "height": 448
+    },
+    "Q020": {
+      "path": "tool079/323.01_degrees.tiff",
+      "angle": 323.01,
+      "sha256": "414813507a99cac756c3fc0437512249ec52f887f230dcc083b3dc6a83c574c6",
+      "raw_x": 1067,
+      "raw_y": 340,
+      "width": 576,
+      "height": 448
+    },
+    "Q221": {
+      "path": "tool079/323.91_degrees.tiff",
+      "angle": 323.91,
+      "sha256": "6c6d58f9cb0107b49095759388e8d363cd14b15361c66c052b80d9415db3797e",
+      "raw_x": 1075,
+      "raw_y": 732,
+      "width": 576,
+      "height": 448
+    },
+    "Q331": {
+      "path": "tool079/324.81_degrees.tiff",
+      "angle": 324.81,
+      "sha256": "6875db82fb3e01cca0d24d755177ccd5401b059bb61bfd42b30806456957853e",
+      "raw_x": 1073,
+      "raw_y": 628,
+      "width": 576,
+      "height": 448
+    },
+    "Q236": {
+      "path": "tool079/325.71_degrees.tiff",
+      "angle": 325.71,
+      "sha256": "c04b3b01d07ede3b13a24b4ff37dcf36e9724bb722ea92a776943bd155e5dbe8",
+      "raw_x": 1072,
+      "raw_y": 604,
+      "width": 576,
+      "height": 448
+    },
+    "Q215": {
+      "path": "tool079/326.62_degrees.tiff",
+      "angle": 326.62,
+      "sha256": "795f8aba02c4389e0c87d38bf92e75bd905d1ed7021ec57af00f191a22aca8ea",
+      "raw_x": 1077,
+      "raw_y": 856,
+      "width": 576,
+      "height": 448
+    },
+    "Q343": {
+      "path": "tool079/327.52_degrees.tiff",
+      "angle": 327.52,
+      "sha256": "13b0e21ec7b1b79c2279dc29b38aadc9df0ac46e9637b1ee22ebaf8385a65354",
+      "raw_x": 1070,
+      "raw_y": 476,
+      "width": 576,
+      "height": 448
+    },
+    "Q349": {
+      "path": "tool079/328.42_degrees.tiff",
+      "angle": 328.42,
+      "sha256": "b4d075fa3b4da898a5c3041d1ab7a7b3d5aa99a0e98c3c5f1c29856b98eb0602",
+      "raw_x": 1067,
+      "raw_y": 368,
+      "width": 576,
+      "height": 448
+    },
+    "Q384": {
+      "path": "tool079/329.32_degrees.tiff",
+      "angle": 329.32,
+      "sha256": "7b02a1b8bc284bae8390a67705d80b436fe94229c6c7d573b6cb19b77fa21074",
+      "raw_x": 1076,
+      "raw_y": 780,
+      "width": 576,
+      "height": 448
+    },
+    "Q109": {
+      "path": "tool079/330.23_degrees.tiff",
+      "angle": 330.23,
+      "sha256": "b88bdace08ad3a9a5bcbf588bd96ed07bcd653ee44f5d6b2647151bef652086e",
+      "raw_x": 1068,
+      "raw_y": 380,
+      "width": 576,
+      "height": 448
+    },
+    "Q097": {
+      "path": "tool079/331.13_degrees.tiff",
+      "angle": 331.13,
+      "sha256": "48a4f5895ccfa70023ee540f0a8b2a28581b8caf69e2a35cd6d067f8c7ae8d48",
+      "raw_x": 1076,
+      "raw_y": 804,
+      "width": 576,
+      "height": 448
+    },
+    "Q277": {
+      "path": "tool079/332.03_degrees.tiff",
+      "angle": 332.03,
+      "sha256": "27e0a881d8343afa94e16bdbf28b85624e039f8c2358ee8121e12a2cce56447e",
+      "raw_x": 1074,
+      "raw_y": 696,
+      "width": 576,
+      "height": 448
+    },
+    "Q092": {
+      "path": "tool079/332.93_degrees.tiff",
+      "angle": 332.93,
+      "sha256": "dd26540642c237a9f5e0a685619e81728315d53bb05e2bff092f869dc020dec0",
+      "raw_x": 1070,
+      "raw_y": 484,
+      "width": 576,
+      "height": 448
+    },
+    "Q114": {
+      "path": "tool079/333.83_degrees.tiff",
+      "angle": 333.83,
+      "sha256": "392d6f0e7db372c35a235b1c408704a5955108c2f48d694455820759718fbc1c",
+      "raw_x": 1072,
+      "raw_y": 588,
+      "width": 576,
+      "height": 448
+    },
+    "Q003": {
+      "path": "tool079/334.74_degrees.tiff",
+      "angle": 334.74,
+      "sha256": "c1d0516d4f76454d3d8e1d0f07b1db7fa584363b22ea5d7e8531ae8f60b07b5e",
+      "raw_x": 1069,
+      "raw_y": 468,
+      "width": 576,
+      "height": 448
+    },
+    "Q390": {
+      "path": "tool079/335.64_degrees.tiff",
+      "angle": 335.64,
+      "sha256": "94e0a5242c1cdb93166908c09a65e2e8fe88c383d22302397123fd6c6ed0555d",
+      "raw_x": 1071,
+      "raw_y": 528,
+      "width": 576,
+      "height": 448
+    },
+    "Q192": {
+      "path": "tool079/336.54_degrees.tiff",
+      "angle": 336.54,
+      "sha256": "a9dc5a578e7241872d555f5daf9a1f13b6fc052802dbe1f3a35ce6270379e262",
+      "raw_x": 1068,
+      "raw_y": 396,
+      "width": 576,
+      "height": 448
+    },
+    "Q284": {
+      "path": "tool079/337.44_degrees.tiff",
+      "angle": 337.44,
+      "sha256": "0d81931de5e79df8b76cdad7b60e0c3dec8ae1741746f5691451588d6b908a2e",
+      "raw_x": 1069,
+      "raw_y": 456,
+      "width": 576,
+      "height": 448
+    },
+    "Q144": {
+      "path": "tool079/338.35_degrees.tiff",
+      "angle": 338.35,
+      "sha256": "cf410a761600e3f9fb34f0601b3fc110fb17fb270435dba5372b3b9a1af49f8f",
+      "raw_x": 1067,
+      "raw_y": 336,
+      "width": 576,
+      "height": 448
+    },
+    "Q267": {
+      "path": "tool079/339.25_degrees.tiff",
+      "angle": 339.25,
+      "sha256": "24d380984dd8f7fe7a22914871779cb171e198979cc8c33c93ca64f06e704fea",
+      "raw_x": 1076,
+      "raw_y": 812,
+      "width": 576,
+      "height": 448
+    },
+    "Q338": {
+      "path": "tool079/340.15_degrees.tiff",
+      "angle": 340.15,
+      "sha256": "c9e7636bf0361b05bd42c5b5c38e173fb3f3a72abdac2d4ff1fc069da2945fc9",
+      "raw_x": 1068,
+      "raw_y": 404,
+      "width": 576,
+      "height": 448
+    },
+    "Q169": {
+      "path": "tool079/341.05_degrees.tiff",
+      "angle": 341.05,
+      "sha256": "6ec1f03dec4c30d3248e91cd9377f989ae1b97e6f6bfeb98318ff540fd5f0f23",
+      "raw_x": 1076,
+      "raw_y": 808,
+      "width": 576,
+      "height": 448
+    },
+    "Q227": {
+      "path": "tool079/341.95_degrees.tiff",
+      "angle": 341.95,
+      "sha256": "2fd838285f710e847d023aaed28556bbf288c938a4db0181ad5133b063bd9339",
+      "raw_x": 1066,
+      "raw_y": 308,
+      "width": 576,
+      "height": 448
+    },
+    "Q090": {
+      "path": "tool079/342.86_degrees.tiff",
+      "angle": 342.86,
+      "sha256": "055d9aa20d2b52e81583f562acaa51b5bba417b551cf94f05a42d429e65c1cb0",
+      "raw_x": 1075,
+      "raw_y": 744,
+      "width": 576,
+      "height": 448
+    },
+    "Q186": {
+      "path": "tool079/343.76_degrees.tiff",
+      "angle": 343.76,
+      "sha256": "37aec5159f90b2992943ba205a2c865e054d7e6a3b94783ed399d9b840061f25",
+      "raw_x": 1069,
+      "raw_y": 448,
+      "width": 576,
+      "height": 448
+    },
+    "Q080": {
+      "path": "tool079/344.66_degrees.tiff",
+      "angle": 344.66,
+      "sha256": "9e5df6b624010554cdaac086b0fb390a22a52cbb6088586457d80183065c1537",
+      "raw_x": 1067,
+      "raw_y": 372,
+      "width": 576,
+      "height": 448
+    },
+    "Q318": {
+      "path": "tool079/345.56_degrees.tiff",
+      "angle": 345.56,
+      "sha256": "d04aa54034231d78df5788d6fe91e8d8e3e415788521f56d16a2a16dec41a889",
+      "raw_x": 1076,
+      "raw_y": 796,
+      "width": 576,
+      "height": 448
+    },
+    "Q262": {
+      "path": "tool079/346.47_degrees.tiff",
+      "angle": 346.47,
+      "sha256": "fdb5ff672b1c6557f3f182be5284980a191e8089f6e682260f83b910d11fcc99",
+      "raw_x": 1076,
+      "raw_y": 784,
+      "width": 576,
+      "height": 448
+    },
+    "Q270": {
+      "path": "tool079/347.37_degrees.tiff",
+      "angle": 347.37,
+      "sha256": "01c30d80f1a2583f02e0ffc5613200fb7fa6713b8bb0ca2c5af8837d207e9f1f",
+      "raw_x": 1068,
+      "raw_y": 388,
+      "width": 576,
+      "height": 448
+    },
+    "Q302": {
+      "path": "tool079/348.27_degrees.tiff",
+      "angle": 348.27,
+      "sha256": "16d329e5ceb187485d848d159e91e5d550e679e32367425f9751d0ee032570a1",
+      "raw_x": 1069,
+      "raw_y": 464,
+      "width": 576,
+      "height": 448
+    },
+    "Q062": {
+      "path": "tool079/349.17_degrees.tiff",
+      "angle": 349.17,
+      "sha256": "9ab549d5cad5121d2ff992ac2cc6cf328775b33b1609ce9a0003a34cb3126601",
+      "raw_x": 1073,
+      "raw_y": 660,
+      "width": 576,
+      "height": 448
+    },
+    "Q229": {
+      "path": "tool079/350.08_degrees.tiff",
+      "angle": 350.08,
+      "sha256": "415dd0e91133c6a7b6bc6902950a1a8764ff3935480668a192fda7e7978333e8",
+      "raw_x": 1067,
+      "raw_y": 332,
+      "width": 576,
+      "height": 448
+    },
+    "Q174": {
+      "path": "tool079/350.98_degrees.tiff",
+      "angle": 350.98,
+      "sha256": "82f860012a4252493c4c6b6dd3b8e0e722bcdb9c3435f0e5c35ee23a3625ae0a",
+      "raw_x": 1074,
+      "raw_y": 720,
+      "width": 576,
+      "height": 448
+    },
+    "Q148": {
+      "path": "tool079/351.88_degrees.tiff",
+      "angle": 351.88,
+      "sha256": "47d5d178e1f17589a093fa9cf47a61d91fb0d60a6d97b0a8623dac7b086c091a",
+      "raw_x": 1072,
+      "raw_y": 620,
+      "width": 576,
+      "height": 448
+    },
+    "Q183": {
+      "path": "tool079/352.78_degrees.tiff",
+      "angle": 352.78,
+      "sha256": "8599755f57d493ec0be3f2070f484e1eb23583a8bde52b8cc403708d8c67631f",
+      "raw_x": 1067,
+      "raw_y": 336,
+      "width": 576,
+      "height": 448
+    },
+    "Q348": {
+      "path": "tool079/353.68_degrees.tiff",
+      "angle": 353.68,
+      "sha256": "bbf85711ae59bfe489a7e0d4e23e7e96aa18335d073bb2309bccc7c136bf99cc",
+      "raw_x": 1078,
+      "raw_y": 892,
+      "width": 576,
+      "height": 448
+    },
+    "Q091": {
+      "path": "tool079/354.59_degrees.tiff",
+      "angle": 354.59,
+      "sha256": "8c45d5309c91fff9b67f5ea42b5788182dfdded28bc7360dd57597f6b44ce39e",
+      "raw_x": 1068,
+      "raw_y": 376,
+      "width": 576,
+      "height": 448
+    },
+    "Q131": {
+      "path": "tool079/355.49_degrees.tiff",
+      "angle": 355.49,
+      "sha256": "3e3dc40cdc184dfedd506068c51030600826085338615cfebe18c9098332604c",
+      "raw_x": 1074,
+      "raw_y": 676,
+      "width": 576,
+      "height": 448
+    },
+    "Q266": {
+      "path": "tool079/356.39_degrees.tiff",
+      "angle": 356.39,
+      "sha256": "88abf3b3f3b656cdb6d9c3d8378cce1c8c595e2d7468a71d0dff2565233a16f1",
+      "raw_x": 1073,
+      "raw_y": 664,
+      "width": 576,
+      "height": 448
+    },
+    "Q210": {
+      "path": "tool079/357.29_degrees.tiff",
+      "angle": 357.29,
+      "sha256": "3534220de69c2c7cd39f4b1a20d54d0a718660df8052a83e18629129a676bea1",
+      "raw_x": 1072,
+      "raw_y": 616,
+      "width": 576,
+      "height": 448
+    },
+    "Q370": {
+      "path": "tool079/358.20_degrees.tiff",
+      "angle": 358.2,
+      "sha256": "17ea69f1962643592bdc2a41569bebb3fbaec04f22f8729c378d5adcc38366aa",
+      "raw_x": 1072,
+      "raw_y": 584,
+      "width": 576,
+      "height": 448
+    },
+    "Q022": {
+      "path": "tool079/359.10_degrees.tiff",
+      "angle": 359.1,
+      "sha256": "b4f673545334bddc0c2402fe9bf56b35166791fedae7307839f2a411f2db5071",
+      "raw_x": 1077,
+      "raw_y": 844,
+      "width": 576,
+      "height": 448
     }
-  ],
-  "seed": "ELTE spindle register / held-out B"
+  },
+  "axis_deg": 1.1449628606221176,
+  "tilt_metadata": "applied_per_tool_rotations.json"
 }

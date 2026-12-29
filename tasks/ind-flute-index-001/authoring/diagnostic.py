@@ -1,103 +1,100 @@
-"""Reproduce the reviewer control on the distributed inputs.
-
-Run with python authoring/diagnostic.py. Results are printed as JSON.
-"""
-from pathlib import Path
+"""Print controls from the submitted files. Run from the task root."""
 import json
 import sys
-import itertools
+from pathlib import Path
 
 import cv2 as cv
 import numpy as np
 from scipy.optimize import linear_sum_assignment
+
+root = Path(__file__).resolve().parents[1]
+assets = root / "environment" / "assets"
+sys.path.insert(0, str(root / "solution"))
+gold = json.loads((root / "tests" / "gt.json").read_text(encoding="utf-8"))
+cv.setNumThreads(1)
+import compute as model
 from scipy.spatial.distance import cdist
 
-base = Path(__file__).resolve().parents[1]
-assets = base / "environment" / "assets"
-sys.path.insert(0, str(base / "solution"))
-import compute
 
-
-def read(path):
-    return json.loads(path.read_text(encoding="utf-8"))
-
-
-gold = read(base / "tests" / "gt.json")
-cv.setNumThreads(1)
-
-
-from collections import Counter
-from scipy.interpolate import CubicSpline
+def contour(images, anchors, cutoff):
+    # Stronger than asking for an outline by hand: give the fit the one-use constraint.
+    gray = images.mean(3)
+    mask = gray > cutoff
+    left = mask.argmax(-1)
+    right = mask.shape[-1]-1-mask[:,:,::-1].argmax(-1)
+    features = np.hstack([(left+right)/2, (right-left)/2]).reshape(len(images), -1, 8).mean(-1)
+    n = len(images)
+    slots = np.arange(n)
+    known = np.rint(np.array(list(anchors.values())) * n / 360).astype(int)
+    missing = np.setdiff1d(slots, known)
+    # Reuse the previous Fourier dictionary with the smaller calibration set.
+    modes = [0]+[j for k in list(range(1,9))+[12,16,20,24,28] for j in (k,-k)]
+    phi = np.exp(2j*np.pi*np.outer(slots, modes)/n)
+    dictionary = (phi[missing] @ np.linalg.pinv(phi[known],rcond=.06) @ features[list(anchors)]).real
+    order = linear_sum_assignment(cdist(features[len(known):], dictionary, "sqeuclidean"))[1]
+    return np.r_[known, missing[order]]
 
 
 def report():
-    files = read(base / "authoring" / "manifest.json")
-    count = Counter(files.values())
-    repeats = sorted([u for u, v in files.items() if count[v] > 1])
-    index = read(assets / "indexes.json")
-    pred = {}
-    gaps = []
+    names, images, anchors = model.load(assets)
+    n = len(names)
+    qry = [i for i,key in enumerate(names) if key in gold]
 
-    for name, info in index.items():
-        angles = np.array(list(info["calibration"].values()))
-        bins = info["slots"]
-        grid = np.arange(bins) * 360 / bins
-        keys = list(info["groups"])
-        filenames = np.array(list(info["groups"].values()))
-        known = list(info["calibration"])
-        assert not set(known) & set(repeats)
-        keep = ~np.isin(filenames, repeats)
-        data, thumbs, mass = [], [], []
-        for file in known + list(filenames.ravel()):
-            im = cv.imread(str(assets / file), 0)
-            thumbs.append(cv.resize(im,(48,60),interpolation=cv.INTER_AREA).ravel())
-            mass.append(im.mean())
-            data.append(compute.observation(assets / file))
-        y = np.array(data[:len(known)])
-        avg = y.mean(0)
-        y -= avg
-        _, s, vh = np.linalg.svd(y, full_matrices=False)
-        p = vh.T / np.sqrt(s**2 + (.05*s[0])**2)
-        freq = [0] + [k for j in list(range(1,9)) + [12,16,20,24,28] for k in (j,-j)]
+    def tally(pos):
+        err = {names[i]: round(abs((round(float(pos[i])*360/n,2)-gold[names[i]]+180)%360-180),2)
+               for i in qry}
+        return [sum(x<=.91 for x in err.values()), max(err.values())]
 
-        def basis(a):
-            return np.exp(1j * np.outer(np.radians(a), freq))
-
-        model = (basis(grid) @ np.linalg.pinv(basis(angles), rcond=.06) @ y).real
-        q = np.array(data[len(known):]) - avg
-
-        def tally(label, cost, exclude=False):
-            d = cost.reshape(-1, 5, bins)
-            if exclude:
-                d = d * keep[..., None]
-            total = sum(np.roll(d[:, j], -25*j, axis=1) for j in range(5))
-            result = pred.setdefault(label, {})
-            for query, curve in zip(keys, total):
-                result[query] = float(grid[curve.argmin()])
-                if label == "omit repeated masks":
-                    far = abs((grid - gold[query]+180)%360-180) > 3
-                    gaps.append((float(curve[far].min()/curve.min()), query))
-
-        harmonic = cdist(q @ p, model @ p, "sqeuclidean")
-        tally("harmonic", harmonic)
-        tally("omit repeated masks", harmonic, True)
-        tally("unweighted harmonic", cdist(q, model, "sqeuclidean"))
-        for label, array in (("thumbnail", np.array(thumbs)), ("center and width", np.array(data)),
-                             ("area", np.array(mass)[:,None])):
-            x = array[:len(known)]
-            scored = array[len(known):]
-            interp = CubicSpline(np.r_[angles,360.], np.vstack([x,x[:1]]), bc_type="periodic")(grid)
-            tally(label+" cubic", cdist(scored, interp, "sqeuclidean"))
-            corr = lambda A: (A-A.mean(1,keepdims=True))/(A.std(1,keepdims=True)+1e-8)
-            if x.shape[1] > 1:
-                tally(label+" correlation cubic", cdist(corr(scored),corr(interp),"sqeuclidean"))
-
-    def summary(values):
-        err = np.array([abs((values[k]-v+180)%360-180) for k,v in gold.items()])
-        return {"correct": int(sum(err<=3)), "max": float(err.max())}
-
-    return {"duplicate_masks":repeats, "smallest_outside_ratio_query":min(gaps),
-            "controls":{k:summary(v) for k,v in pred.items()}}
+    classic = [[t,*tally(contour(images, anchors, t))] for t in (85,110,135,160,185)]
+    controls = {}
+    for angle in (0, 1.145):
+        tex = model.rectify(images, angle)
+        scores = np.array([model.correlations(tex, k) for k in model.SHIFTS])
+        rows = []
+        for threshold in (.36,.38,.39,.40):
+            for scale in (1.25,1.35,1.45):
+                try:
+                    pos, before = model.recover(scores, anchors, threshold, scale)
+                    rows.append([threshold,scale,*tally(pos),tally(before)[0]])
+                except np.linalg.LinAlgError:
+                    rows.append([threshold,scale,"disconnected"])
+        controls[str(angle)] = rows
+    source = json.loads((root / "authoring" / "source.json").read_text(encoding="utf-8"))
+    views = sorted(source["fields"].items(), key=lambda t:t[1]["angle"])
+    order = np.array([names.index(k) for k,_ in views])
+    overlap = [max(0,112-abs(u[1]["raw_y"]-v[1]["raw_y"])//4)
+               for u,v in zip(views,views[1:]+views[:1])]
+    near = scores[:2].max(0)
+    simple = near.argmax(1)
+    successors = linear_sum_assignment(-near)[1]
+    seen, cycles = set(), []
+    for i in order:
+        count = 0
+        while i not in seen:
+            seen.add(i)
+            count += 1
+            i = successors[i]
+        if count:
+            cycles.append(count)
+    position, initial = model.recover(scores, anchors)
+    links = scores.max(0)>.4
+    triples = []
+    for i, h in enumerate(overlap):
+        if h:
+            continue
+        a, b = order[i], order[(i+1)%n]
+        common = np.where((links[a] | links[:,a]) & (links[b] | links[:,b]))[0]
+        loc = sorted((names[k] for k in common))
+        triples.append([names[a], names[b], loc])
+    return dict(contour_threshold_hits_maxerr=classic,
+                controls_threshold_gain_hits_maxerr_initialhits=controls,
+                local_successors=int((simple[order]==np.roll(order,-1)).sum()),
+                assigned_successors=int((successors[order]==np.roll(order,-1)).sum()),
+                cycle_sizes=sorted(cycles, reverse=True),
+                connections=int(links.sum()), adjacent_disjoint=overlap.count(0),
+                examples=sorted(triples, key=lambda x:-len(x[2]))[:3],
+                exact_slots=int(sum(position[i]==round(gold[names[i]]*n/360) for i in qry)),
+                reference=tally(position))
 
 
 if __name__ == "__main__":

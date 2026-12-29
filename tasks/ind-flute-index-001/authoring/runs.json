@@ -1,33 +1,60 @@
 {
+  "manifest_sha256": "f2ae18bfba067e897aec8b5aad8c02a324a8750c6e4bee3f9c24d8750ede4da9",
+  "inputs_frozen_utc": "2026-12-29T05:29:50.522030+00:00",
   "visual": {
-    "model": "gpt-6.3-astra",
-    "effort": "xhigh",
-    "time": "2026-12-28T11:57:03.437946+00:00",
-    "web_search": 0,
-    "mode": "Fresh context with the task prompt and assets only. Offline by instruction.",
-    "method": "Interpolated helical contours after estimating the vertical displacement. Cutter H needed exclusion of an unstable upper band. L1 and L2 agreed. Each leave-one-view-out estimate stayed within 3 degrees of the full estimate.",
+    "correct": 392,
+    "total": 392,
     "reward": 1,
-    "detail": {
-      "total": 128,
-      "correct": 128,
-      "max": 0.004962,
-      "rms": 0.0026644477192164042
-    },
-    "manifest": "c3fb78df7af23b542d0261a9af6ed88def87d04fa19cd3e0cfabfebab10c37f8",
-    "input_files_checked": true
-  },
-  "text": {
+    "answer_sha256": "60cea04da36d1eb2c4aa785a4df0f41f21f69e3fef24781357a5974c3387e818",
+    "max_error_deg": 0.0,
     "model": "gpt-6.3-astra",
     "effort": "xhigh",
     "web_search": 0,
-    "mode": "An independent run saw the ten frozen instructions only. It inferred IDs, used motion and geometry priors and generated full answers. No input files, keys or feedback were supplied.",
-    "instruction_sha256": "188d420b02dc11aa37e1f5f1dd55b1f572b72458d5fea3d96bd814d4010d51f8",
-    "raw_reward": 0,
-    "raw_detail": {
+    "network": "Offline by instruction, no network use reported.",
+    "context": "Fresh context, released prompt and assets, local Python tools.",
+    "method": "Matched whitened surface texture by FFT, corrected the crop displacement and inferred circular order by robust least squares. The model noted possible one-slot swaps for Q239/Q275 and Q077/Q019."
+  },
+  "text_only": {
+    "correct": 3,
+    "total": 392,
+    "reward": 0,
+    "answer_sha256": "4f4ed52d7865b2ba981aa04c8bb824e1f9332d645e5e20a7f357dccc03873932",
+    "max_error_deg": 179.55,
+    "model": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "web_search": 0,
+    "network": "Offline by instruction, no network use reported.",
+    "context": "Separate fresh context with the three prompts only.",
+    "method": "Matched numeric suffixes or distributed the guessed angular labels over a revolution."
+  },
+  "metadata_only": {
+    "correct": 2,
+    "total": 392,
+    "reward": 0,
+    "answer_sha256": "b6abdb5c7495834b0b3921646a770b8b9f85bf053f3eac8dbdfb21e22a2b3068",
+    "max_error_deg": 179.55,
+    "method": "File-size ranks and any nonvisual sidecars, implemented in metadata.py."
+  },
+  "history": [
+    {
+      "revision": "541b202dbeee772790ae075cce827760dc595ea6",
+      "correct": 128,
       "total": 128,
-      "correct": 3,
-      "max": 179.83,
-      "rms": 105.40559793009098
+      "reward": 1,
+      "source": "Previous submission, see that commit for the trial records."
+    },
+    {
+      "revision": "Unreleased development input",
+      "model": "gpt-6.3-astra",
+      "effort": "xhigh",
+      "web_search": 0,
+      "correct": 392,
+      "total": 392,
+      "reward": 1,
+      "manifest_sha256": "e694dc9a41758080454cca70140b747959b744f1fe68bae29fdaeeba21ac13e9",
+      "answer_sha256": "de9905d8d744eb4e833036df705406fe90442d146b2aed57eb04b26e6fafdf64",
+      "method": "Same fields and angle register with centres held in a fixed camera column. Directed texture matches linked the ring. The release centres the crops along the measured spindle axis.",
+      "inputs_frozen_utc": "2026-12-29T05:21:53.949345+00:00"
     }
-  }
+  ]
 }

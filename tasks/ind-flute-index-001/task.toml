@@ -7,8 +7,8 @@ artifacts = [
 [task]
 name = "vle/ind-flute-index-001"
 version = "0.1.0"
-description = "Recover 128 absolute start angles on eight four-flute cutters from short groups of inspection silhouettes."
-keywords = ["vle", "tool-inspection", "silhouettes", "milling"]
+description = "Recover 392 absolute angular positions from overlapping inspection windows on a four-flute cutter."
+keywords = ["vle", "tool-inspection", "spindle-registration", "milling"]
 
 [metadata]
 benchmark = "Vision's Last Exam (VLE)"
@@ -20,9 +20,9 @@ source_id = "alirezafalah/ELTE-TCM-46k@1a1879edc5e6412e5654b1383214497a94757a64"
 source_license = "CC-BY-4.0"
 face_policy = "strict_zero_face"
 audio_removed = true
-image_count = 840
-image_resolution = "1400x1784"
-reward_rule = "1 if each of 128 angles in [0,360) has circular error at most 3 degrees. Otherwise 0."
+image_count = 399
+image_resolution = "144x112"
+reward_rule = "1 if all 392 angles in [0, 360) have circular error at most 0.91 degrees. Otherwise 0."
 
 [agent]
 timeout_sec = 7200

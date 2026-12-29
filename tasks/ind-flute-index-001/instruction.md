@@ -1,15 +1,9 @@
-# Which cutting edge came back around?
+# A quarter turn later, is it the same cutting edge?
 
-A four-flute end mill can look almost unchanged after a quarter turn. An inspection station has kept the angle labels for a sparse set of reference photographs. For each of the other groups, determine the **absolute angle of its first view** in the same register. A different flute facing the camera counts as a different setting.
+An inspection camera photographed a four-flute, 8 mm end mill through one revolution. The angle labels are missing from most views. Recover the absolute spindle register of every unlabelled photograph, distinguishing the four physical flutes.
 
-The eight cutters A through H are distinct 8 mm, four-flute end mills. Each has its own zero. The PNGs are silhouette masks measured from side photographs, with the source's fixed tilt correction for that cutter and one common crop. All images of a given cutter share the same camera and pixel coordinates.
+The 399 PNGs in `/workspace/views/` are unsegmented colour crops. Each shows a close-up of metal inside the cutting profile. The camera, lighting and magnification were fixed. The crop centres follow the spindle axis, which leans 1.145° to the right from top to bottom in camera coordinates. The windows keep the original camera orientation. Their heights along the axis vary independently over a span of 160 output pixels, so even neighbouring views can be disjoint. The crop origins were rounded to camera pixels before 4× downsampling. On the near side of the tool, the visible surface moves to the left as the register increases.
 
-In /workspace/indexes.json, each cutter has three entries.
+In `/workspace/indexes.json`, `calibration` maps seven view IDs to their nominal angles in degrees, and `queries` lists the 392 remaining IDs. Add `.png` to an ID for its filename. The camera sampled every position of one uniform angular register exactly once. Slot j has nominal angle 360 j / 399 degrees for j from 0 through 398. The recorded values are rounded to 0.01°.
 
-- slots is the number N of distinct nominal angular positions in one revolution. Position j has register 360 j / N degrees for j from 0 through N−1.
-- calibration maps file paths to the reference angles in degrees, rounded to 0.01°.
-- groups maps each query ID to five file paths in order. From one view to the next, advance by **25 positions** in the positive direction, wrapping modulo N. The first position is unknown. All paths are relative to /workspace.
-
-Use the recorded angular register. The images in a group are sampled stills from one revolution. No physical velocity or exact camera time is needed.
-
-Write /workspace/answer.json as one JSON object with exactly the 128 query IDs from the groups as keys. Each value must be a number in degrees in [0, 360). Use each cutter's own calibration. To pass, the shortest circular error must be at most 3° on every group.
+Write `/workspace/answer.json` as a single JSON object containing exactly the 392 query IDs as keys. Each value must be a number in degrees in [0, 360). For example, a fictitious entry is `"Q999": 47.2`. The shortest circular error from the recorded angle must be at most 0.91° for every query, about one slot.

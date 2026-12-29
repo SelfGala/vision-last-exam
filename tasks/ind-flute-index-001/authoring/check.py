@@ -1,70 +1,59 @@
-"""Run with python authoring/check.py. No source data or network required."""
+"""Verify fixed input digests and replay the visual, text and metadata predictions."""
 import hashlib
 import json
+import os
 from pathlib import Path
-from tempfile import TemporaryDirectory
-from decimal import Decimal
-import copy
-import runpy
+import subprocess
+import sys
+import tempfile
 
-HERE = Path(__file__).resolve().parent
-ROOT = HERE.parent
-ASSETS = ROOT / "environment" / "assets"
-bench = runpy.run_path(str(ROOT/"tests"/"evaluate.py"))
+from metadata import metadata_only
 
-
-def load(path):
-    return json.loads(path.read_text(encoding="utf-8"))
+here = Path(__file__).resolve().parent
+root = here.parent
+media = root / "environment" / "assets"
 
 
-def fingerprints():
-    def sha(path):
-        return hashlib.sha256(path.read_bytes()).hexdigest()
-    expected = load(HERE / "manifest.json")
-    actual = {x.relative_to(ASSETS).as_posix():sha(x) for x in ASSETS.rglob("*") if x.is_file()}
-    actual["instruction.md"] = sha(ROOT / "instruction.md")
-    assert actual == expected
-    assert sha(HERE/"manifest.json") == load(HERE/"runs.json")["visual"]["manifest"]
-    return len(actual)-1
+def load(file):
+    return json.loads(file.read_text(encoding="utf-8"))
 
 
 def check():
-    gold = load(ROOT / "tests" / "gt.json")
-    a = sorted(gold)[0]
-    clone = lambda: copy.deepcopy(gold)
-    base = json.dumps(gold, ensure_ascii=False)
-    cases = [("",0), ("[]",0), ("null",0), ("false",0), ("0",0), ("[",0),
-             ("{}",0), ("{",0), ("not json",0), ("1.0e999",0), (" "*44,0),
-             (base,1), (base+"text",0), (json.dumps(dict(reversed(list(gold.items())))),1)]
-    for label in [a, " "+a, a+" ", "", "unexpected"]:
-        cases.append(("{"+json.dumps(label)+":"+json.dumps(gold[a])+","+base[1:],0))
-    deleted = clone()
-    del deleted[a]
-    cases.append((json.dumps(deleted),0))
-    for payload in ["true","null","NaN","Infinity","-Infinity","{}","[]",'"bad"']:
-        bad = "{"+json.dumps(a)+":"+payload+","+json.dumps(deleted)[1:]
-        cases.append((bad,0))
-
-    for delta, ok in [(3,1),(3.000001,0),(-3,1),(-3.000001,0)]:
-        q = {k:round((v+delta)%360,6) for k,v in gold.items()}
-        cases.append((json.dumps(q),ok))
-    for angle in (360,-1,True,"1.0"):
-        q = clone()
-        q[a] = angle
-        cases.append((json.dumps(q),0))
-    with TemporaryDirectory() as folder:
-        dest = Path(folder) / "answer.json"
-        for i, (content, expected) in enumerate(cases):
-            dest.write_text(content, encoding="utf-8")
-            try:
-                got = bench["grade"](dest)[0]
-            except (ValueError, TypeError, KeyError, ArithmeticError, RecursionError):
-                got = 0
-            assert got == expected, (i, expected, got)
-    for key, score in (("visual",1),("text",0)):
-        assert bench["grade"](HERE / (key+".json"))[0] == score
-    print(json.dumps({"input_files":fingerprints(), "verifier_checks":len(cases)+2,
-                      "visual":1, "prompt_only":0}))
+    files = {"instruction.md":root / "instruction.md"}
+    files.update({"workspace/"+p.relative_to(media).as_posix():p for p in media.rglob("*") if p.is_file()})
+    assert {k:hashlib.sha256(v.read_bytes()).hexdigest() for k,v in files.items()} == load(here / "manifest.json")
+    assert metadata_only(media) == load(here / "metadata_only.json")
+    runs = load(here / "runs.json")
+    assert runs["manifest_sha256"] == hashlib.sha256((here / "manifest.json").read_bytes()).hexdigest()
+    gt = load(root / "tests" / "gt.json")
+    pilot = runs["history"][-1]
+    assert pilot["manifest_sha256"] != runs["manifest_sha256"]
+    assert hashlib.sha256((here / "pilot.json").read_bytes()).hexdigest() == pilot["answer_sha256"]
+    assert load(here / "pilot.json") == gt
+    with tempfile.TemporaryDirectory() as tmp:
+        directory = Path(tmp)
+        for name in ["visual","text_only","metadata_only"]:
+            data = (here / (name+".json")).read_bytes()
+            assert hashlib.sha256(data).hexdigest() == runs[name]["answer_sha256"]
+            (directory / "answer.json").write_bytes(data)
+            proc = [sys.executable, str(root / "tests" / "evaluate.py")]
+            if (root / "solution" / "solver.py").exists():
+                proc += ["--gt", str(root / "tests" / "gt.json"), "--pred", str(directory/"answer.json"),
+                         "--report", str(directory/"report.json"), "--reward", str(directory/"reward.txt")]
+            subprocess.run(proc, env=dict(os.environ, VLE_WORKSPACE_DIR=tmp, VLE_LOG_DIR=tmp), check=True)
+            reward = float((directory/"reward.txt").read_text(encoding="utf-8"))
+            assert reward == runs[name]["reward"]
+            pred = load(directory/"answer.json")
+            assert set(pred)==set(gt)
+            if isinstance(next(iter(gt.values())), str):
+                assert sorted(pred.values()) == sorted(gt.values())
+                hits = sum(pred[k]==v for k,v in gt.items())
+            else:
+                from decimal import Decimal
+                errors = [abs(Decimal(str(pred[k]))-Decimal(str(v))) for k,v in gt.items()]
+                hits = sum(min(e,360-e)<=Decimal("0.91") for e in errors)
+            assert hits == runs[name]["correct"]
+            print(f"{name}: {hits}/{len(gt)}, reward={reward:g}")
 
 
 if __name__ == "__main__":

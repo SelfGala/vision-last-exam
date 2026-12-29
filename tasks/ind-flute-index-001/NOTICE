@@ -1,7 +1,7 @@
 Alireza Falah, Soninkhuu Baatarchuluun, Mátyás Andó and Béla Szekeres. CNC Tool Condition Image Dataset (ELTE-TCM-46k). DOI 10.57967/hf/6145.
 https://huggingface.co/datasets/alirezafalah/ELTE-TCM-46k
 
-Used the tilt-corrected binary inspection masks. Applied a common crop, organized views into calibration and query sets and removed nominal angle filenames.
+Used all 399 distinct positions of tool079 from images/tool079.zip at dataset revision 1a1879edc5e6412e5654b1383214497a94757a64. Cropped the colour photographs along the measured shaft axis, downsampled by four and removed the angle filenames. The angle labels come from the source register.
 
 CC-BY-4.0
 https://creativecommons.org/licenses/by/4.0/
