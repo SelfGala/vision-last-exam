@@ -1,19 +1,4 @@
 {
-  "text": {
-    "model": "GPT-6.3 Astra",
-    "effort": "xhigh",
-    "attempts": 1,
-    "web_search": 0,
-    "mode": "One fresh context for eight independent prompts with output key ranges. No images or sidecar data. No network use by instruction.",
-    "answer_file": "text.json",
-    "answer_sha256": "61670d3eae62776a820615b57f1ff6ea9af6735c3a200d385a028dc044c04f61",
-    "reward": 0,
-    "detail": {
-      "correct": 226,
-      "total": 363
-    },
-    "method": "Predicted clear for every pull."
-  },
   "visual": {
     "model": "GPT-6.3 Astra",
     "effort": "xhigh",
@@ -42,6 +27,49 @@
     "mismatched_keys": [],
     "gt_sha256": "87fd466d094eb8c8fda23191e4f399b51ab38939ea3bbe3756fb04d6e1d0621d",
     "evaluator_sha256": "6fa63204e98bf37dc0ad4351ca6ccf5ed33fcf5b480cb52b389213689b5ed0f2"
+  },
+  "high": {
+    "effort": "high",
+    "attempts": 1,
+    "tools": [
+      "Python",
+      "OpenCV",
+      "NumPy",
+      "SciPy",
+      "image viewing"
+    ],
+    "frozen_utc": "2026-12-29T13:33:51.845122+00:00",
+    "graded_utc": "2026-12-29T13:40:17.477114+00:00",
+    "answer_sha256": "e3f2f6dce0ac2b1f4a11168937103dd26fd42540aed549705a60de51bb0a66e6",
+    "reward": 1,
+    "detail": {
+      "correct": 363,
+      "total": 363
+    },
+    "manifest_sha256": "855c813a09863914586d1d727477d247f504cf59dc2cd071d29762c7116766b0",
+    "evaluator_sha256": "6fa63204e98bf37dc0ad4351ca6ccf5ed33fcf5b480cb52b389213689b5ed0f2",
+    "gt_sha256": "87fd466d094eb8c8fda23191e4f399b51ab38939ea3bbe3756fb04d6e1d0621d",
+    "model": "GPT-6.3 Astra",
+    "mode": "Fresh context with the prompt and released assets. Local tools enabled. Network restricted by the environment and prohibited by instruction.",
+    "answer_file": "high.json",
+    "method": "Fitted contours, checked part poses visually and computed swept clearances. A second calculation checked 3,628 distances.",
+    "item_summary": "363/363 complete lists, including 137/137 obstructed pulls",
+    "mismatched_keys": []
+  },
+  "text": {
+    "model": "GPT-6.3 Astra",
+    "effort": "xhigh",
+    "attempts": 1,
+    "web_search": 0,
+    "mode": "One fresh context for eight independent prompts with output key ranges. No images or sidecar data. No network use by instruction.",
+    "answer_file": "text.json",
+    "answer_sha256": "61670d3eae62776a820615b57f1ff6ea9af6735c3a200d385a028dc044c04f61",
+    "reward": 0,
+    "detail": {
+      "correct": 226,
+      "total": 363
+    },
+    "method": "Predicted clear for every pull."
   },
   "sidecar": {
     "kind": "Deterministic non-image control. Executed on a copy containing JSON sidecars only.",
