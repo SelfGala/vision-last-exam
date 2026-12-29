@@ -28,6 +28,33 @@
     "gt_sha256": "bf31a7b948050e4bb6c633c477816fc9e0c73a5b03cb4067978721dca732f068",
     "evaluator_sha256": "6fa63204e98bf37dc0ad4351ca6ccf5ed33fcf5b480cb52b389213689b5ed0f2"
   },
+  "high": {
+    "effort": "high",
+    "attempts": 1,
+    "tools": [
+      "Python",
+      "NumPy",
+      "OpenCV",
+      "image viewing"
+    ],
+    "frozen_utc": "2026-12-29T13:33:52.336583+00:00",
+    "graded_utc": "2026-12-29T13:44:37.335083+00:00",
+    "answer_sha256": "84fe85215c615b45bd0978d41eb71dab56f1258e1e9e18b1891b255f157c369f",
+    "reward": 1,
+    "detail": {
+      "correct": 74,
+      "total": 74
+    },
+    "manifest_sha256": "4de5085d34ea47375002bbfe0c2370990a15ab0a5a9bf26814e0d3edd1f197d0",
+    "evaluator_sha256": "6fa63204e98bf37dc0ad4351ca6ccf5ed33fcf5b480cb52b389213689b5ed0f2",
+    "gt_sha256": "bf31a7b948050e4bb6c633c477816fc9e0c73a5b03cb4067978721dca732f068",
+    "model": "GPT-6.3 Astra",
+    "mode": "Fresh context with the prompt and released assets. Local tools enabled. Network restricted by the environment and prohibited by instruction.",
+    "answer_file": "high.json",
+    "method": "Compared wear outlines with the traced examples using the supplied scales. The solver flagged two narrow chips in the third tray.",
+    "item_summary": "74/74 card assignments",
+    "mismatched_keys": []
+  },
   "text": {
     "model": "GPT-6.3 Astra",
     "effort": "xhigh",
