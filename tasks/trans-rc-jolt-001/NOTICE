@@ -1,7 +1,7 @@
-Hannes Ovrén and Per-Erik Forssén. Spline Error Weighting for Robust Visual-Inertial Fusion. GoPro-IMU dataset, RC-Car.
+Hannes Ovrén and Per-Erik Forssén. Spline Error Weighting for Robust Visual-Inertial Fusion. GoPro-IMU dataset, rccar_barn1, barn3, playground1 and playground3.
 https://zenodo.org/records/19608739
 
-Selected pairs of adjacent frames. Converted to grayscale, reduced to 576 by 324, encoded as JPEG and shuffled. Cropped and interpolated the corresponding gyro traces using the released calibration. The archive README specifies CC BY-SA 4.0 for the dataset. The repository record lists CC BY 4.0. The derived material here uses CC BY-SA 4.0.
+Selected five-frame bursts and omitted one interior image per burst. Converted to grayscale, reduced to 576 by 324, encoded as JPEG and shuffled. Calibrated and resampled four continuous gyroscope recordings with clock breaks and one phase correction per run. The archive README specifies CC BY-SA 4.0 for the dataset. The repository record lists CC BY 4.0. The derived material here uses CC BY-SA 4.0.
 
 CC-BY-SA-4.0
 https://creativecommons.org/licenses/by-sa/4.0/

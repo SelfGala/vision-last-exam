@@ -1,66 +1,86 @@
-"""Reproduce the reviewer control on the distributed inputs.
-
-Run with python authoring/diagnostic.py. Results are printed as JSON.
-"""
+"""Recompute the controlled comparisons on the actual 444 input images."""
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import json
 import sys
-import itertools
-
-import cv2 as cv
 import numpy as np
-from scipy.optimize import linear_sum_assignment
-from scipy.spatial.distance import cdist
 
-base = Path(__file__).resolve().parents[1]
-assets = base / "environment" / "assets"
-sys.path.insert(0, str(base / "solution"))
-import compute
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+sys.path.insert(0, str(ROOT / "solution"))
+import compute as solver
 
-
-def read(path):
-    return json.loads(path.read_text(encoding="utf-8"))
+ASSETS = ROOT / "environment" / "assets"
 
 
-gold = read(base / "tests" / "gt.json")
-cv.setNumThreads(1)
+def rows(rec, order, starts, loss):
+    return [(str(rec.names[starts[k]]), int(rec.frames[starts[k]]), solver.STRINGS[order[k]],
+             float(loss[k])) for k in np.argsort(loss)]
 
 
-def measure(scores, ids, logs):
-    fitted = scores.min(0)
-    path = linear_sum_assignment(fitted)[1]
-    order = scores.argmin(0)
-    names = [[logs[j], "AB"[order[i, j]]] for i, j in enumerate(path)]
-    hits = [v == gold[k] for k, v in zip(ids, names)]
-    return {"correct": sum(hits), "missed": [key for key, hit in zip(ids,hits) if not hit]}
+def measurements(rec, table, global_table, pid):
+    tracks = solver.photos(ASSETS, pid)
+    scores = {}
+    # Every coarse pass searches all starts, permutations and gaps.
+    plain = solver.approximate(rec, table, tracks, mode="rotation")
+    o, s = solver.shortlist(rec, plain, 180)
+    for name in ("rotation", "forward"):
+        loss = solver.exact(rec, tracks, o, s, method=name)
+        scores[name] = rows(rec, o, s, loss)
+    for name, bank, rolling in (("one_time", global_table, False), ("joint", table, True)):
+        coarse = solver.approximate(rec, bank, tracks)
+        o, s = solver.shortlist(rec, coarse, 180)
+        a, b, c = solver.joint(rec, tracks, o, s, rolling=rolling)
+        scores[name] = rows(rec, o, s, .5 * (a + b + .09*c))
+        if rolling:
+            scores["independent_translation"] = rows(rec, o, s, a)
+            scores["coarse"] = rows(rec, o, s, coarse[o, np.searchsorted(rec.starts, s)])
+    # A fresh tracking pass assesses sensitivity to the optical-flow window.
+    scores["window_23"] = solver.match(rec, table, solver.photos(ASSETS, pid, win=23), count=175)
+    return pid, scores
 
 
-def report():
-    config, logs, imu = compute.data(assets)
-    answer, raw, flow = compute.solve(assets)
-    ids = sorted(answer)
-    assert answer == gold
-    cost = raw.min(0)
-    row, col = linear_sum_assignment(cost)
-    alternatives = []
-    for i, j in enumerate(col):
-        other = cost.copy()
-        other[i, j] = np.inf
-        new = linear_sum_assignment(other)[1]
-        delta = float((cost[row, new].astype(float)-cost[row, col]).sum())
-        alternatives.append((delta, [ids[x] for x in row[new != col]]))
-    order = abs(raw[0, row, col] - raw[1, row, col])
-    report = {"full": measure(raw, ids, logs), "cheapest_reassignment": min(alternatives),
-              "smallest_order_gap": [float(order.min()), ids[order.argmin()]]}
-    for rolling, translation, label in [(False, False, "single_exposure"),
-                                         (False, True, "single_exposure_with_translation"),
-                                         (True, False, "row_timing_only")]:
-        scores = compute.bundle(flow, imu, config, ms=4, top=1050 if translation or rolling else 1080,
-                                method="signed" if translation else "full",
-                                rs=rolling, count=125)
-        report[label] = measure(scores, ids, logs)
-    return report
+def metrics(pred, gold):
+    return {
+        "session": sum(pred[p][0] == g[0] for p, g in gold.items()),
+        "session_and_start": sum(pred[p][:2] == g[:2] for p, g in gold.items()),
+        "order_and_gap": sum(pred[p][2] == g[2] for p, g in gold.items()),
+        "exact": sum(pred[p] == g for p, g in gold.items()),
+    }
+
+
+def main():
+    rec = solver.Recording(ASSETS)
+    table = solver.rotation_table(rec, 0, True)
+    central = solver.rotation_table(rec, 0, False)
+    ids = sorted(p.stem.split("_")[0] for p in (ASSETS / "burst").glob("*_A.jpg"))
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        trials = dict(pool.map(lambda p: measurements(rec, table, central, p), ids))
+    # Only after prediction do we open the labels.
+    gold = json.loads((ROOT / "tests" / "gt.json").read_text())
+    out = {"valid_starts": len(rec.starts), "hypotheses_per_burst": len(rec.starts)*len(solver.STRINGS)}
+    for key in trials[ids[0]]:
+        scores = {pid: all_scores[key] for pid, all_scores in trials.items()}
+        independent = {p: list(c[0][:3]) for p, c in scores.items()}
+        combined, cost = solver.allocate(scores)
+        out[key] = {"local": metrics(independent, gold), "compatible": metrics(combined, gold)}
+        if key == "joint":
+            changed = [p for p in ids if combined[p] != independent[p]]
+            out[key]["collisions_resolved"] = {p: [independent[p], combined[p]] for p in changed}
+            # Every different assignment must exclude at least one selected placement.
+            def alternative(p):
+                c = scores.copy()
+                c[p] = [x for x in c[p] if list(x[:3]) != combined[p]]
+                alt, val = solver.allocate(c)
+                return val-cost, {q: alt[q] for q in ids if alt[q] != combined[q]}
+            margin, alternative_ids = min((alternative(p) for p in ids), key=lambda x:x[0])
+            out[key]["runner_up_among_retained"] = {"cost_gap": round(margin,6), "replacements": alternative_ids}
+            out[key]["examples"] = {p: [list(q[:3])+[round(q[3],5)] for q in scores[p][:3]]
+                                    for p in sorted(set(changed + list(alternative_ids) + ["P068", "P079", "P104"]))}
+            out[key]["by_log"] = {k: [sum(combined[p] == g for p,g in gold.items() if g[0] == k),
+                                       sum(g[0] == k for g in gold.values())] for k in sorted(set(rec.names))}
+    print(json.dumps(out, indent=2))
 
 
 if __name__ == "__main__":
-    print(json.dumps(report(), indent=2))
+    main()

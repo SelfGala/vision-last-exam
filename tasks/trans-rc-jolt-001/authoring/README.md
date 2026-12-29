@@ -1,43 +1,46 @@
-# Which jolt left its trace in each pair of photos?
+# Finding a missing frame in a continuous motion record
 
-## Where the decision changes
+## Two photos rule out a tempting match
 
-P035 and P160 form the cheapest competing exchange. Treating each correspondence as a rotation at its own sensor row without a translation model gets 199 joint answers. With both effects, independent minima give 222, then the global allocation gives 228. The full view also passes with 183 features and each 2–6 ms integration adjustment. Cutting the useful height to 800 native rows at 2 or 3 ms loses two matches.
+The best independent fit for P079 is T1 frame 229, `DAC-B`. It places B at 233. P068 fits T1 frame 232, `DCB-A`, which places C at 233. Look at the ladder on the right. Two different photographs cannot both be that frame.
 
-Tracked tree branches and ground features span different rows of a 31.6698 ms readout. For each photo order, integrate angular velocity between the two row exposure times and compare the predicted rotation with the motion of calibrated rays. The remaining parallax must be consistent with forward travel. The best alternative bijection costs 0.453 more, and the smallest wrong-order penalty on the chosen pairs is 2.620.
+| P079 B | P068 C |
+| --- | --- |
+| ![P079 B](../environment/assets/burst/P079_B.jpg) | ![P068 C](../environment/assets/burst/P068_C.jpg) |
 
-## Source and labels
+Keeping P068 and moving P079 to T4 frame 274 costs 0.2693. Moving P068 to its next placement costs 1.348. T1 and T4 are separate passes through this playground.
 
-The released video frame numbers, gyro samples, clock mapping and mount calibration determine the windows. The earlier-letter labels come directly from the pre-shuffle frame indices.
+## What changes the answer
 
-Take the first two frames of each three-frame block beginning at zero-based frames 36, 39, …, 717 of rccar_barn1. Convert the uncut frame to grayscale and resize it. Estimate the sample period from the finite time vector and use time = sample index × period − released time_offset. Remove the measured gyro bias and rotate into camera axes. Interpolate over −10 through +79 ms relative to each earlier frame. A nominal 4 ms adjustment in the visual solver addresses residual timing error. It never changes the source window or label.
+Track image features across the six pairs in a burst. For each track, integrate the gyro between the two exposure times given by its image rows. After compensating for rotation, the two rays and camera translation should lie in one plane. Scene points must have positive depth. Over four frame intervals the translation direction is approximately shared, so the fit combines a per-pair estimate with one across the burst.
 
-[Zenodo](https://zenodo.org/records/19608739) · `10.5281/zenodo.19608739` · CC-BY-SA-4.0. See `../NOTICE` for credits and `source.json` for the source records.
+The initial search scores 3,615 starts × 24 orders × 3 gaps. Each burst retains 180 candidates for full rotation integration and translation fitting. The allocation excludes repeated uses of a source frame. The cheapest different compatible solution among these candidates moves P012 from T1/532 `BAC-D` to T1/455 `D-CAB` and increases the cost by 0.7860.
 
-## Measurement checks
+| Model on the same bursts | Independent | With frame conflicts resolved |
+| --- | ---: | ---: |
+| Rotation alone | 88 | 89 |
+| Forward motion as in the RC-only task | 73 | 76 |
+| Common exposure time for all rows | 102 | 101 |
+| Row times, translation fit per pair | 108 | 109 |
+| Row times and shared motion | 110 | 111 |
+| Same model, 23 px tracking window and 175 tracks instead of 21 and 150 | 110 | 111 |
 
-Two files in the source differ in their licensing descriptions. The archive README specifies CC BY-SA 4.0 for the data. The landing page lists CC BY 4.0. The derivative follows the archive’s share-alike terms as recorded in NOTICE.
+A fresh tool-enabled GPT-6.3 Astra xhigh run reached **111/111**. The most accurate coarse ranking gave 109 and the pairwise refinement gave 110. That refinement made exactly the P012 error above. The final fit followed common scene points through all four images with a shared depth per track and smooth translation. `intermediate.json` records the two intermediate predictions from this one run. Both prompt-only and sensor-only controls scored 0/111.
 
-The timing sweep varies the readout alignment and vertical extent. See `controls.json`.
+## Source and synchronization
 
-## Independent evaluation
+[GoPro-IMU](https://zenodo.org/records/19608739) supplies the four videos, IMU samples and calibrations. The original frame indices and the recorded shuffle define every answer. T1 is playground3 (30 bursts), T2 rccar_barn1 (24), T3 barn3 (37) and T4 playground1 (20).
 
-GPT-6.3 Astra xhigh received the prompt and assets in a fresh context with offline instructions (`web_search = 0`). 228/228 jointly correct. Astra checked both tracking directions. A single exposure time gives 152/228, and allowing translation under that same timing model gives 199/228.
+`selection.py` uses the release's linear sensor clock. After setting aside one second at each end, consider every five-frame start within complete 30-frame blocks. Require RMS angular displacement change of at least 0.003 rad across three readout phases. Within each eligible block use the lowest hash of the recording name and start, then independently randomize the interior omission, photo letters and burst IDs. No solver predictions enter selection.
 
-A separate context received only the ten task prompts. This answer scored 0.
+The raw sensor timestamps have occasional jumps. `clock410.py` fits a clock on each uninterrupted interval and estimates one trigger offset per recording from adjacent frames outside all five-frame bursts. The 57, 48, 71 and 33 calibration pairs yield +15, 0, +1 and −2 ms respectively. For logger time t, the CSV samples corrected sensor time t plus that offset. The offsets leave the frame numbers unchanged.
 
-`runs.json` records the evaluations. `visual.json` and `text.json` are the answers scored by the verifier.
+## Reproduce from the task directory
 
-## Reproduce
-
-From the task root use Python 3.11 with NumPy, SciPy and OpenCV. The raw inertial audit also uses h5py.
-
-```sh
+```bash
 python authoring/check.py
 python authoring/diagnostic.py
-python authoring/reconcile.py "PATH_TO_SOURCE"
+python authoring/reconcile.py /path/to/gopro-imu-dataset
 ```
 
-The first command checks the frozen inputs and verifier, including both saved predictions. The second reproduces the comparison in `diagnostic.json`. For the last command, set `PATH_TO_SOURCE` to the extracted gopro-imu-dataset directory containing rccar_barn1 and camera_parameters.h5. The source check reads the public records independently of the visual solver.
-
-To run the solver, copy `environment/assets` to an empty work directory, set `VLE_WORKSPACE_DIR` to that copy and run `python solution/compute.py`. The solver writes `answer.json` there. The verifier compares it with `tests/gt.json`. 1 for all 228 correct gyroscope IDs and earlier frame letters. Otherwise 0.
+The first two use the packaged files. The last also needs h5py and the extracted source. It checks source hashes, sampling, disjoint calibration frames, clock corrections, CSV values, photos and all 111 labels.

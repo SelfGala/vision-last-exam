@@ -7,7 +7,7 @@ artifacts = [
 [task]
 name = "vle/trans-rc-jolt-001"
 version = "0.1.0"
-description = "Recover frame order and match 228 adjacent frame pairs to gyroscope windows from a moving RC car."
+description = "Find the recording, exact start and missing frame of 111 shuffled bursts in four continuous gyroscope logs."
 keywords = ["vle", "rolling-shutter", "gyroscope", "odometry"]
 
 [metadata]
@@ -20,9 +20,9 @@ source_id = "10.5281/zenodo.19608739"
 source_license = "CC-BY-SA-4.0"
 face_policy = "strict_zero_face"
 audio_removed = true
-image_count = 456
+image_count = 444
 image_resolution = "576x324"
-reward_rule = "1 for all 228 correct gyroscope IDs and earlier frame letters. Otherwise 0."
+reward_rule = "1 for all 111 correct session IDs, exact frame numbers, image orders and dropped slots. Otherwise 0."
 
 [agent]
 timeout_sec = 7200

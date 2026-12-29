@@ -1,85 +1,121 @@
-"""Reconcile source measurements with the task. See README for the input path."""
+"""Reproduce the sampling, timing and labels from the GoPro-IMU dataset directory."""
+from pathlib import Path
 import hashlib
 import json
+import re
 import sys
-from pathlib import Path
 
 import cv2 as cv
+import h5py
 import numpy as np
 
-here = Path(__file__).resolve().parent
-src = json.loads((here/"source.json").read_text(encoding="utf-8"))
-assets = here.parent/"environment"/"assets"
-recorded = json.loads((here.parent/"tests"/"gt.json").read_text(encoding="utf-8"))
-raw = Path(sys.argv[1])
-cv.setNumThreads(1)
+from clock410 import pairs, phase, sensor_time
+from selection import select
+
+HERE = Path(__file__).resolve().parent
+ASSETS = HERE.parent / "environment" / "assets"
+SOURCE = json.loads((HERE / "source.json").read_text(encoding="utf-8"))
+CAMERA = json.loads((ASSETS / "camera.json").read_text(encoding="utf-8"))
 
 
-def sha(path):
-    with path.open("rb") as handle:
-        digest = hashlib.sha256()
-        for part in iter(lambda: handle.read(1048576), b""):
-            digest.update(part)
-        return digest.hexdigest()
+def digest(path):
+    h = hashlib.sha256()
+    with path.open("rb") as fh:
+        for piece in iter(lambda: fh.read(1048576), b""):
+            h.update(piece)
+    return h.hexdigest()
 
 
-import csv
-import re
-import h5py
+def inertial(folder):
+    calibration = (folder / "calibration.yml").read_text(encoding="utf-8")
+    values = {k: float(v) for k, v in re.findall("([a-z_]+): *([-0-9.e+]+)", calibration)}
 
-
-def check():
-    trial = raw/"rccar_barn1"
-    for name, expected in src["files"].items():
-        path = trial/name if (trial/name).is_file() else raw/name
-        assert sha(path) == expected
-    desc = (trial/"calibration.yml").read_text(encoding="utf-8")
-    val = {k:float(v) for k,v in re.findall("([a-z_]+): *([-0-9.e+]+)",desc)}
     def vector(name):
-        return np.array([val[name+"_"+axis] for axis in "xyz"])
-    with h5py.File(trial/"imu.h5") as h:
-        t = h["time"][...]
-        w = h["gyro"][...].T
-    valid = np.isfinite(t)
-    period = np.polyfit(np.arange(len(t))[valid], t[valid], 1)[0]
-    times = np.arange(len(t))*period - val["time_offset"]
-    gyro = (w-vector("gbias")) @ cv.Rodrigues(vector("rot"))[0].T
-    ms = np.arange(-10,80)
-    rows = {}
-    with (assets/"gyro.csv").open(encoding="utf-8") as reader:
-        for q in csv.DictReader(reader):
-            rows.setdefault(q["id"],[]).append([float(q[x]) for x in ("ms","wx","wy","wz")])
-    assert len(rows) == 228
-    files, answers = {}, {}
-    frames = [e["f"] for e in src["records"]]
-    assert frames == list(range(36,720,3))
-    for e in src["records"]:
-        t = e["f"]*1001/30000 + ms*.001
-        rates = np.column_stack([np.interp(t,times,signal) for signal in gyro.T])
-        stored = np.array(rows[e["record"]])
-        assert np.array_equal(stored[:,0],ms)
-        assert np.max(abs(rates-stored[:,1:])) < .00000051
-        for letter in "AB":
-            num = e["f"]+int(letter != e["first"])
-            files[num] = assets/"pairs"/(e["pair"]+"_"+letter+".jpg")
-        answers[e["pair"]] = [e["record"],e["first"]]
-    assert answers == recorded
-    cap = cv.VideoCapture(str(trial/"video.mp4"))
-    for frame in range(max(files)+1):
+        return np.array([values[name + "_" + axis] for axis in "xyz"])
+
+    with h5py.File(folder / "imu.h5") as h:
+        time = h["time"][...]
+        signal = h["gyro"][...].T
+    omega = (signal - vector("gbias")) @ cv.Rodrigues(vector("rot"))[0].T
+    return time, values["time_offset"], omega
+
+
+def session(root, key, name, answers):
+    folder = root / name
+    count = CAMERA["frame_counts"][key]
+    entries = [r for r in SOURCE["bursts"] if r["session"] == key]
+    raw, offset, gyro = inertial(folder)
+    # Keep the original sampling clock separate from the final synchronized traces.
+    idx = np.flatnonzero(np.isfinite(raw))
+    period = np.polyfit(idx, raw[idx], 1)[0]
+    original = np.arange(len(raw)) * period - offset
+    selected = select(original, gyro, count, name)
+    assert sorted((r["first"], r["excitation_rad"]) for r in entries) == [
+        (f, round(strength, 9)) for f, strength in selected]
+
+    blocked = {start + i for start, _ in selected for i in range(5)}
+    valid = pairs(count, blocked)
+    clock = SOURCE["clock"][key]
+    assert valid == clock["calibration_pair_starts"]
+    assert all(not {i, i+1}.intersection(blocked) for i in valid)
+    times, breaks = sensor_time(raw, offset)
+    assert breaks.tolist() == clock["gap_indices"]
+    video = folder / "video.mp4"
+    shift = phase(video, valid, times, gyro, CAMERA)
+    # Decoder rounding can move the minimum by a millisecond.
+    assert abs(shift - clock["phase_ms"]) <= 1
+    samples = np.loadtxt(ASSETS / (key + ".csv"), delimiter=",", skiprows=1)
+    ms = np.arange(-10, int(np.ceil(count * 1001/30)) + 11)
+    assert np.array_equal(samples[:, 0], ms)
+    t = (ms + clock["phase_ms"]) * .001
+    expected = np.column_stack([np.interp(t, times, w) for w in gyro.T])
+    assert np.abs(expected - samples[:, 1:]).max() <= .00000051
+
+    frames = {}
+    for row in entries:
+        pid, f, order = row["id"], row["first"], row["slots"]
+        assert pid not in answers and sorted(order) == list("-ABCD")
+        assert order.index("-") in (1, 2, 3)
+        for i, letter in enumerate(order):
+            if letter != "-":
+                assert f+i not in frames
+                frames[f+i] = ASSETS / "burst" / (pid + "_" + letter + ".jpg")
+        answers[pid] = [key, f, order]
+
+    cap = cv.VideoCapture(str(video))
+    assert int(cap.get(cv.CAP_PROP_FRAME_COUNT)) == count
+    for f in range(max(frames) + 1):
         assert cap.grab()
-        if frame in files:
-            ok, frame_bgr = cap.retrieve()
+        if f in frames:
+            ok, image = cap.retrieve()
             assert ok
-            gray = cv.cvtColor(frame_bgr,cv.COLOR_BGR2GRAY)
-            small = cv.resize(gray,(576,324),interpolation=cv.INTER_AREA)
-            encoded = cv.imencode(".jpg",small,[cv.IMWRITE_JPEG_QUALITY,78])[1]
-            ours = cv.imdecode(encoded,0)
-            sent = cv.imread(str(files[frame]),0)
-            # Allow different OpenCV/FFmpeg builds to differ in rounding.
-            assert np.mean(cv.absdiff(ours,sent)) < 1.0
+            gray = cv.cvtColor(image, cv.COLOR_BGR2GRAY)
+            small = cv.resize(gray, (576, 324), interpolation=cv.INTER_AREA)
+            data = cv.imencode(".jpg", small, [cv.IMWRITE_JPEG_QUALITY, 78])[1]
+            mine = cv.imdecode(data, 0)
+            supplied = cv.imread(str(frames[f]), 0)
+            assert cv.absdiff(mine, supplied).mean() < 1.
     cap.release()
-    print("All 456 frames, orders and 228 calibrated gyroscope traces agree.")
+    print(key, name, len(entries), "bursts,", len(valid), "held-out pairs, phase", shift, "ms")
+
+
+def check(root):
+    cv.setNumThreads(1)
+    for path, expected in SOURCE["files"].items():
+        assert digest(root / path) == expected, path
+    assert CAMERA["frame_counts"] == SOURCE["frames"]
+    with h5py.File(root / "camera_parameters.h5") as h:
+        for key in ("K", "lgamma", "wc", "readout"):
+            assert np.allclose(h[key][...], CAMERA[key])
+        assert h["size"][...].tolist() == [1920, 1080]
+        assert round(CAMERA["fps"], 2) == h["fps"][...]
+    answers = {}
+    for key, name in SOURCE["sessions"].items():
+        session(root, key, name, answers)
+    truth = json.loads((HERE.parent / "tests" / "gt.json").read_text())
+    assert len(answers) == 111 and answers == truth
+    print("All 444 photographs, four logger series and 111 labels agree.")
 
 
 if __name__ == "__main__":
-    check()
+    check(Path(sys.argv[1]))

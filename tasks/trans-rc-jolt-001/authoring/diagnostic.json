@@ -1,166 +1,226 @@
 {
-  "full": {
-    "correct": 228,
-    "missed": []
+  "valid_starts": 3615,
+  "hypotheses_per_burst": 260280,
+  "rotation": {
+    "local": {
+      "session": 99,
+      "session_and_start": 88,
+      "order_and_gap": 98,
+      "exact": 88
+    },
+    "compatible": {
+      "session": 99,
+      "session_and_start": 89,
+      "order_and_gap": 99,
+      "exact": 89
+    }
   },
-  "cheapest_reassignment": [
-    0.4526764154434204,
-    [
-      "P035",
-      "P160"
-    ]
-  ],
-  "smallest_order_gap": [
-    2.619767665863037,
-    "P170"
-  ],
-  "single_exposure": {
-    "correct": 152,
-    "missed": [
-      "P001",
-      "P011",
-      "P012",
-      "P015",
-      "P016",
-      "P020",
-      "P022",
-      "P024",
-      "P026",
-      "P029",
-      "P031",
-      "P034",
-      "P035",
-      "P038",
-      "P039",
-      "P042",
-      "P043",
-      "P049",
-      "P051",
-      "P059",
-      "P060",
-      "P061",
-      "P068",
-      "P069",
-      "P070",
-      "P072",
-      "P077",
-      "P079",
-      "P083",
-      "P084",
-      "P085",
-      "P088",
-      "P091",
-      "P093",
-      "P095",
-      "P099",
-      "P101",
-      "P103",
-      "P112",
-      "P114",
-      "P116",
-      "P118",
-      "P125",
-      "P127",
-      "P128",
-      "P131",
-      "P132",
-      "P136",
-      "P137",
-      "P140",
-      "P144",
-      "P146",
-      "P147",
-      "P148",
-      "P151",
-      "P154",
-      "P155",
-      "P157",
-      "P158",
-      "P161",
-      "P165",
-      "P166",
-      "P175",
-      "P177",
-      "P189",
-      "P191",
-      "P192",
-      "P194",
-      "P201",
-      "P202",
-      "P206",
-      "P209",
-      "P215",
-      "P216",
-      "P218",
-      "P222"
-    ]
+  "forward": {
+    "local": {
+      "session": 92,
+      "session_and_start": 73,
+      "order_and_gap": 105,
+      "exact": 73
+    },
+    "compatible": {
+      "session": 92,
+      "session_and_start": 76,
+      "order_and_gap": 104,
+      "exact": 76
+    }
   },
-  "single_exposure_with_translation": {
-    "correct": 199,
-    "missed": [
-      "P020",
-      "P026",
-      "P039",
-      "P042",
-      "P043",
-      "P058",
-      "P059",
-      "P066",
-      "P068",
-      "P069",
-      "P072",
-      "P073",
-      "P083",
-      "P084",
-      "P091",
-      "P093",
-      "P100",
-      "P103",
-      "P131",
-      "P136",
-      "P137",
-      "P160",
-      "P161",
-      "P166",
-      "P170",
-      "P177",
-      "P192",
-      "P209",
-      "P218"
-    ]
+  "one_time": {
+    "local": {
+      "session": 106,
+      "session_and_start": 102,
+      "order_and_gap": 107,
+      "exact": 102
+    },
+    "compatible": {
+      "session": 105,
+      "session_and_start": 101,
+      "order_and_gap": 107,
+      "exact": 101
+    }
   },
-  "row_timing_only": {
-    "correct": 199,
-    "missed": [
-      "P022",
-      "P031",
-      "P032",
-      "P034",
-      "P035",
-      "P039",
-      "P050",
-      "P058",
-      "P066",
-      "P077",
-      "P084",
-      "P085",
-      "P095",
-      "P127",
-      "P129",
-      "P132",
-      "P144",
-      "P151",
-      "P154",
-      "P160",
-      "P170",
-      "P175",
-      "P177",
-      "P178",
-      "P199",
-      "P202",
-      "P203",
-      "P206",
-      "P222"
-    ]
+  "joint": {
+    "local": {
+      "session": 110,
+      "session_and_start": 110,
+      "order_and_gap": 111,
+      "exact": 110
+    },
+    "compatible": {
+      "session": 111,
+      "session_and_start": 111,
+      "order_and_gap": 111,
+      "exact": 111
+    },
+    "collisions_resolved": {
+      "P079": [
+        [
+          "T1",
+          229,
+          "DAC-B"
+        ],
+        [
+          "T4",
+          274,
+          "DAC-B"
+        ]
+      ]
+    },
+    "runner_up_among_retained": {
+      "cost_gap": 0.786043,
+      "replacements": {
+        "P012": [
+          "T1",
+          455,
+          "D-CAB"
+        ]
+      }
+    },
+    "examples": {
+      "P012": [
+        [
+          "T1",
+          532,
+          "BAC-D",
+          18.16311
+        ],
+        [
+          "T1",
+          455,
+          "D-CAB",
+          18.94915
+        ],
+        [
+          "T1",
+          733,
+          "D-CAB",
+          19.69363
+        ]
+      ],
+      "P068": [
+        [
+          "T1",
+          232,
+          "DCB-A",
+          8.58248
+        ],
+        [
+          "T4",
+          462,
+          "DCB-A",
+          9.93043
+        ],
+        [
+          "T4",
+          463,
+          "DCB-A",
+          10.53719
+        ]
+      ],
+      "P079": [
+        [
+          "T1",
+          229,
+          "DAC-B",
+          8.87272
+        ],
+        [
+          "T4",
+          274,
+          "DAC-B",
+          9.14201
+        ],
+        [
+          "T4",
+          244,
+          "DAC-B",
+          10.15133
+        ]
+      ],
+      "P104": [
+        [
+          "T1",
+          557,
+          "D-BCA",
+          17.05527
+        ],
+        [
+          "T1",
+          333,
+          "A-CBD",
+          21.01172
+        ],
+        [
+          "T1",
+          29,
+          "A-CBD",
+          21.46702
+        ]
+      ]
+    },
+    "by_log": {
+      "T1": [
+        30,
+        30
+      ],
+      "T2": [
+        24,
+        24
+      ],
+      "T3": [
+        37,
+        37
+      ],
+      "T4": [
+        20,
+        20
+      ]
+    }
+  },
+  "independent_translation": {
+    "local": {
+      "session": 110,
+      "session_and_start": 108,
+      "order_and_gap": 110,
+      "exact": 108
+    },
+    "compatible": {
+      "session": 111,
+      "session_and_start": 109,
+      "order_and_gap": 111,
+      "exact": 109
+    }
+  },
+  "coarse": {
+    "local": {
+      "session": 105,
+      "session_and_start": 103,
+      "order_and_gap": 109,
+      "exact": 103
+    },
+    "compatible": {
+      "session": 105,
+      "session_and_start": 104,
+      "order_and_gap": 110,
+      "exact": 104
+    }
+  },
+  "window_23": {
+    "local": {
+      "session": 110,
+      "session_and_start": 110,
+      "order_and_gap": 111,
+      "exact": 110
+    },
+    "compatible": {
+      "session": 111,
+      "session_and_start": 111,
+      "order_and_gap": 111,
+      "exact": 111
+    }
   }
 }

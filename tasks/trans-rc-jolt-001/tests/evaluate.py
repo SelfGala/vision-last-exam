@@ -32,6 +32,11 @@ def load(path):
 
 
 def compare(pred, gold):
+    for item in pred.values():
+        if type(item) is not list or len(item) != 3:
+            return 0, {"status": "bad record"}
+        if type(item[0]) is not str or type(item[1]) is not Decimal or type(item[2]) is not str:
+            return 0, {"status": "bad types"}
     hits = sum(pred[key] == gold[key] for key in gold)
     return int(hits == len(gold)), {"correct": hits, "total": len(gold)}
 

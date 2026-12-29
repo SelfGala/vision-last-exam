@@ -2,1383 +2,1059 @@
   "license": "CC-BY-SA-4.0",
   "metadata": "CC-BY-4.0",
   "source": "https://zenodo.org/records/19608739",
-  "attribution": "Hannes Ovrén and Per-Erik Forssén, GoPro-IMU Dataset, RC-Car",
+  "attribution": "Hannes Ovrén and Per-Erik Forssén, GoPro-IMU Dataset",
   "files": {
-    "video.mp4": "30033b1327cb78acb22d3f718eb87b96ba6da74b86d5c9be82ec87202994bdaa",
-    "imu.h5": "7505daa0a60d3280859ab0f056f9ed60b0e06475248c9afc4b431834675fd5b3",
-    "calibration.yml": "d63128b29fe4424561ffaa1f61e719b3edec5fdb0960813f9fa0fabd86c3dd20",
     "camera_parameters.h5": "a8dd587cb5d3f7fb4647b50b36af4750f73d1d304dba3956dcd88df81faef9d0",
-    "README.txt": "016f4c1ff8f395bf5cf59ee3c378ecece90552f16c92bd378a973dacc5b57bab"
+    "README.txt": "016f4c1ff8f395bf5cf59ee3c378ecece90552f16c92bd378a973dacc5b57bab",
+    "playground3/video.mp4": "7d36ec6bbfb535dcdf6f930dfb2a034e4da3e47a3898d0227e9fdb1acf9d6297",
+    "playground3/imu.h5": "304f6dc537dd5f154de994a98a28fb222c9e3e72890ce88be39dcb50685f2a86",
+    "playground3/calibration.yml": "2a0b4449b992b624325785ad65f2195ac2cb447e407bce9ef0aa812a3477a213",
+    "rccar_barn1/video.mp4": "30033b1327cb78acb22d3f718eb87b96ba6da74b86d5c9be82ec87202994bdaa",
+    "rccar_barn1/imu.h5": "7505daa0a60d3280859ab0f056f9ed60b0e06475248c9afc4b431834675fd5b3",
+    "rccar_barn1/calibration.yml": "d63128b29fe4424561ffaa1f61e719b3edec5fdb0960813f9fa0fabd86c3dd20",
+    "barn3/video.mp4": "51bfc5e1f4c81cfc4c82ac20b91af726e8bfb7087688514dcd4d386587c96343",
+    "barn3/imu.h5": "3ea36a9121a83219ea23a11833181a4eb4920b403043258048cbbbd6521b8cd0",
+    "barn3/calibration.yml": "30e500b082674c75016e79d17cc27f09c55adbdd792b3ad50666d581ee8c6d3a",
+    "playground1/video.mp4": "fe6f6b60dd213b9928d0b32bdc667f625863ecb818eb1e81bd858e7f0d8330b2",
+    "playground1/imu.h5": "f134e9884b30f2793a10f74ff5bcb5d753a1293194de80f9fce0dfeff284b371",
+    "playground1/calibration.yml": "9f8788436a464326441f635d5eb47caedfda0fffb57f71ce5ca60fb415cdebd3"
   },
-  "protocol": "Zero-based starts range(36,720,3), paired with start+1. Grayscale 576x324, JPEG quality 78. Apply archive sample timing, axes and bias corrections. Interpolate from -10 to +79 ms in 1 ms steps relative to each start.",
-  "records": [
+  "sessions": {
+    "T1": "playground3",
+    "T2": "rccar_barn1",
+    "T3": "barn3",
+    "T4": "playground1"
+  },
+  "frames": {
+    "T1": 964,
+    "T2": 813,
+    "T3": 1185,
+    "T4": 669
+  },
+  "bursts": [
     {
-      "f": 36,
-      "pair": "P018",
-      "record": "G059",
-      "first": "A"
+      "id": "P001",
+      "session": "T4",
+      "first": 553,
+      "slots": "DCA-B",
+      "excitation_rad": 0.003563787
     },
     {
-      "f": 39,
-      "pair": "P228",
-      "record": "G183",
-      "first": "B"
+      "id": "P002",
+      "session": "T2",
+      "first": 317,
+      "slots": "ABC-D",
+      "excitation_rad": 0.01083518
     },
     {
-      "f": 42,
-      "pair": "P134",
-      "record": "G207",
-      "first": "B"
+      "id": "P003",
+      "session": "T3",
+      "first": 825,
+      "slots": "ABC-D",
+      "excitation_rad": 0.020181328
     },
     {
-      "f": 45,
-      "pair": "P073",
-      "record": "G079",
-      "first": "A"
+      "id": "P004",
+      "session": "T4",
+      "first": 571,
+      "slots": "CB-DA",
+      "excitation_rad": 0.004555649
     },
     {
-      "f": 48,
-      "pair": "P093",
-      "record": "G129",
-      "first": "A"
+      "id": "P005",
+      "session": "T3",
+      "first": 1111,
+      "slots": "ACD-B",
+      "excitation_rad": 0.007447715
     },
     {
-      "f": 51,
-      "pair": "P017",
-      "record": "G219",
-      "first": "B"
+      "id": "P006",
+      "session": "T3",
+      "first": 757,
+      "slots": "BAD-C",
+      "excitation_rad": 0.0068346
     },
     {
-      "f": 54,
-      "pair": "P195",
-      "record": "G099",
-      "first": "A"
+      "id": "P007",
+      "session": "T1",
+      "first": 468,
+      "slots": "DB-AC",
+      "excitation_rad": 0.026347425
     },
     {
-      "f": 57,
-      "pair": "P149",
-      "record": "G033",
-      "first": "B"
+      "id": "P008",
+      "session": "T2",
+      "first": 171,
+      "slots": "CB-AD",
+      "excitation_rad": 0.009228717
     },
     {
-      "f": 60,
-      "pair": "P021",
-      "record": "G212",
-      "first": "A"
+      "id": "P009",
+      "session": "T1",
+      "first": 73,
+      "slots": "CB-DA",
+      "excitation_rad": 0.015124519
     },
     {
-      "f": 63,
-      "pair": "P123",
-      "record": "G075",
-      "first": "A"
+      "id": "P010",
+      "session": "T3",
+      "first": 213,
+      "slots": "D-CAB",
+      "excitation_rad": 0.021079296
     },
     {
-      "f": 66,
-      "pair": "P054",
-      "record": "G115",
-      "first": "A"
+      "id": "P011",
+      "session": "T3",
+      "first": 798,
+      "slots": "A-DCB",
+      "excitation_rad": 0.012717467
     },
     {
-      "f": 69,
-      "pair": "P117",
-      "record": "G177",
-      "first": "B"
+      "id": "P012",
+      "session": "T1",
+      "first": 532,
+      "slots": "BAC-D",
+      "excitation_rad": 0.011779751
     },
     {
-      "f": 72,
-      "pair": "P012",
-      "record": "G085",
-      "first": "A"
+      "id": "P013",
+      "session": "T1",
+      "first": 711,
+      "slots": "BDA-C",
+      "excitation_rad": 0.014460613
     },
     {
-      "f": 75,
-      "pair": "P225",
-      "record": "G139",
-      "first": "B"
+      "id": "P014",
+      "session": "T3",
+      "first": 682,
+      "slots": "AB-DC",
+      "excitation_rad": 0.024525226
     },
     {
-      "f": 78,
-      "pair": "P051",
-      "record": "G118",
-      "first": "A"
+      "id": "P015",
+      "session": "T1",
+      "first": 336,
+      "slots": "DB-CA",
+      "excitation_rad": 0.011016691
     },
     {
-      "f": 81,
-      "pair": "P216",
-      "record": "G067",
-      "first": "A"
+      "id": "P016",
+      "session": "T1",
+      "first": 378,
+      "slots": "AD-CB",
+      "excitation_rad": 0.01451855
     },
     {
-      "f": 84,
-      "pair": "P105",
-      "record": "G135",
-      "first": "A"
+      "id": "P017",
+      "session": "T3",
+      "first": 442,
+      "slots": "DA-CB",
+      "excitation_rad": 0.010338367
     },
     {
-      "f": 87,
-      "pair": "P164",
-      "record": "G016",
-      "first": "A"
+      "id": "P018",
+      "session": "T1",
+      "first": 878,
+      "slots": "C-DBA",
+      "excitation_rad": 0.011418292
     },
     {
-      "f": 90,
-      "pair": "P153",
-      "record": "G026",
-      "first": "B"
+      "id": "P019",
+      "session": "T3",
+      "first": 1052,
+      "slots": "BCA-D",
+      "excitation_rad": 0.006784844
     },
     {
-      "f": 93,
-      "pair": "P224",
-      "record": "G034",
-      "first": "A"
+      "id": "P020",
+      "session": "T3",
+      "first": 95,
+      "slots": "B-ADC",
+      "excitation_rad": 0.023727975
     },
     {
-      "f": 96,
-      "pair": "P113",
-      "record": "G093",
-      "first": "A"
+      "id": "P021",
+      "session": "T2",
+      "first": 277,
+      "slots": "DC-AB",
+      "excitation_rad": 0.014486749
     },
     {
-      "f": 99,
-      "pair": "P191",
-      "record": "G113",
-      "first": "A"
+      "id": "P022",
+      "session": "T3",
+      "first": 355,
+      "slots": "A-BDC",
+      "excitation_rad": 0.04390364
     },
     {
-      "f": 102,
-      "pair": "P076",
-      "record": "G007",
-      "first": "B"
+      "id": "P023",
+      "session": "T3",
+      "first": 321,
+      "slots": "C-ADB",
+      "excitation_rad": 0.0117804
     },
     {
-      "f": 105,
-      "pair": "P155",
-      "record": "G204",
-      "first": "A"
+      "id": "P024",
+      "session": "T4",
+      "first": 613,
+      "slots": "CA-BD",
+      "excitation_rad": 0.00476867
     },
     {
-      "f": 108,
-      "pair": "P097",
-      "record": "G159",
-      "first": "A"
+      "id": "P025",
+      "session": "T3",
+      "first": 265,
+      "slots": "BAC-D",
+      "excitation_rad": 0.018584661
     },
     {
-      "f": 111,
-      "pair": "P142",
-      "record": "G169",
-      "first": "B"
+      "id": "P026",
+      "session": "T3",
+      "first": 973,
+      "slots": "DB-AC",
+      "excitation_rad": 0.019841099
     },
     {
-      "f": 114,
-      "pair": "P221",
-      "record": "G172",
-      "first": "A"
+      "id": "P027",
+      "session": "T1",
+      "first": 288,
+      "slots": "ACD-B",
+      "excitation_rad": 0.008010645
     },
     {
-      "f": 117,
-      "pair": "P101",
-      "record": "G013",
-      "first": "B"
+      "id": "P028",
+      "session": "T1",
+      "first": 496,
+      "slots": "DC-AB",
+      "excitation_rad": 0.014471134
     },
     {
-      "f": 120,
-      "pair": "P184",
-      "record": "G096",
-      "first": "B"
+      "id": "P029",
+      "session": "T3",
+      "first": 77,
+      "slots": "C-ABD",
+      "excitation_rad": 0.008001519
     },
     {
-      "f": 123,
-      "pair": "P152",
-      "record": "G209",
-      "first": "A"
+      "id": "P030",
+      "session": "T3",
+      "first": 1025,
+      "slots": "DBC-A",
+      "excitation_rad": 0.009061505
     },
     {
-      "f": 126,
-      "pair": "P095",
-      "record": "G074",
-      "first": "A"
+      "id": "P031",
+      "session": "T3",
+      "first": 581,
+      "slots": "CAB-D",
+      "excitation_rad": 0.00995604
     },
     {
-      "f": 129,
-      "pair": "P156",
-      "record": "G173",
-      "first": "B"
+      "id": "P032",
+      "session": "T4",
+      "first": 385,
+      "slots": "DC-BA",
+      "excitation_rad": 0.003814904
     },
     {
-      "f": 132,
-      "pair": "P179",
-      "record": "G011",
-      "first": "A"
+      "id": "P033",
+      "session": "T3",
+      "first": 1085,
+      "slots": "BA-DC",
+      "excitation_rad": 0.008311946
     },
     {
-      "f": 135,
-      "pair": "P211",
-      "record": "G032",
-      "first": "B"
+      "id": "P034",
+      "session": "T2",
+      "first": 76,
+      "slots": "CB-AD",
+      "excitation_rad": 0.009582636
     },
     {
-      "f": 138,
-      "pair": "P148",
-      "record": "G226",
-      "first": "B"
+      "id": "P035",
+      "session": "T3",
+      "first": 624,
+      "slots": "A-CDB",
+      "excitation_rad": 0.018848789
     },
     {
-      "f": 141,
-      "pair": "P072",
-      "record": "G046",
-      "first": "A"
+      "id": "P036",
+      "session": "T3",
+      "first": 850,
+      "slots": "BAD-C",
+      "excitation_rad": 0.011117733
     },
     {
-      "f": 144,
-      "pair": "P091",
-      "record": "G151",
-      "first": "B"
+      "id": "P037",
+      "session": "T1",
+      "first": 829,
+      "slots": "CB-DA",
+      "excitation_rad": 0.009481289
     },
     {
-      "f": 147,
-      "pair": "P143",
-      "record": "G138",
-      "first": "A"
+      "id": "P038",
+      "session": "T1",
+      "first": 758,
+      "slots": "C-BAD",
+      "excitation_rad": 0.026941386
     },
     {
-      "f": 150,
-      "pair": "P131",
-      "record": "G190",
-      "first": "A"
+      "id": "P039",
+      "session": "T3",
+      "first": 936,
+      "slots": "A-DCB",
+      "excitation_rad": 0.008069441
     },
     {
-      "f": 153,
-      "pair": "P150",
-      "record": "G149",
-      "first": "B"
+      "id": "P040",
+      "session": "T1",
+      "first": 608,
+      "slots": "D-ACB",
+      "excitation_rad": 0.015214088
     },
     {
-      "f": 156,
-      "pair": "P056",
-      "record": "G051",
-      "first": "A"
+      "id": "P041",
+      "session": "T3",
+      "first": 172,
+      "slots": "BC-DA",
+      "excitation_rad": 0.013025789
     },
     {
-      "f": 159,
-      "pair": "P027",
-      "record": "G199",
-      "first": "A"
+      "id": "P042",
+      "session": "T4",
+      "first": 194,
+      "slots": "ADB-C",
+      "excitation_rad": 0.021729672
     },
     {
-      "f": 162,
-      "pair": "P032",
-      "record": "G097",
-      "first": "A"
+      "id": "P043",
+      "session": "T4",
+      "first": 37,
+      "slots": "CD-BA",
+      "excitation_rad": 0.004534639
     },
     {
-      "f": 165,
-      "pair": "P011",
-      "record": "G052",
-      "first": "B"
+      "id": "P044",
+      "session": "T1",
+      "first": 164,
+      "slots": "C-ABD",
+      "excitation_rad": 0.016284136
     },
     {
-      "f": 168,
-      "pair": "P094",
-      "record": "G060",
-      "first": "A"
+      "id": "P045",
+      "session": "T2",
+      "first": 607,
+      "slots": "C-DAB",
+      "excitation_rad": 0.009526625
     },
     {
-      "f": 171,
-      "pair": "P178",
-      "record": "G222",
-      "first": "A"
+      "id": "P046",
+      "session": "T3",
+      "first": 710,
+      "slots": "BD-CA",
+      "excitation_rad": 0.018519607
     },
     {
-      "f": 174,
-      "pair": "P058",
-      "record": "G098",
-      "first": "B"
+      "id": "P047",
+      "session": "T4",
+      "first": 319,
+      "slots": "C-DBA",
+      "excitation_rad": 0.017247667
     },
     {
-      "f": 177,
-      "pair": "P088",
-      "record": "G128",
-      "first": "B"
+      "id": "P048",
+      "session": "T3",
+      "first": 407,
+      "slots": "D-ABC",
+      "excitation_rad": 0.014514655
     },
     {
-      "f": 180,
-      "pair": "P060",
-      "record": "G012",
-      "first": "A"
+      "id": "P049",
+      "session": "T4",
+      "first": 463,
+      "slots": "AC-DB",
+      "excitation_rad": 0.006177929
     },
     {
-      "f": 183,
-      "pair": "P015",
-      "record": "G227",
-      "first": "B"
+      "id": "P050",
+      "session": "T2",
+      "first": 531,
+      "slots": "AD-CB",
+      "excitation_rad": 0.023656456
     },
     {
-      "f": 186,
-      "pair": "P112",
-      "record": "G038",
-      "first": "A"
+      "id": "P051",
+      "session": "T1",
+      "first": 92,
+      "slots": "DB-AC",
+      "excitation_rad": 0.011524203
     },
     {
-      "f": 189,
-      "pair": "P107",
-      "record": "G106",
-      "first": "A"
+      "id": "P052",
+      "session": "T3",
+      "first": 371,
+      "slots": "A-DCB",
+      "excitation_rad": 0.022796286
     },
     {
-      "f": 192,
-      "pair": "P127",
-      "record": "G132",
-      "first": "A"
+      "id": "P053",
+      "session": "T1",
+      "first": 308,
+      "slots": "CD-AB",
+      "excitation_rad": 0.009195338
     },
     {
-      "f": 195,
-      "pair": "P196",
-      "record": "G155",
-      "first": "A"
+      "id": "P054",
+      "session": "T3",
+      "first": 727,
+      "slots": "ADB-C",
+      "excitation_rad": 0.010592425
     },
     {
-      "f": 198,
-      "pair": "P010",
-      "record": "G021",
-      "first": "B"
+      "id": "P055",
+      "session": "T4",
+      "first": 355,
+      "slots": "DAC-B",
+      "excitation_rad": 0.003193711
     },
     {
-      "f": 201,
-      "pair": "P215",
-      "record": "G049",
-      "first": "A"
+      "id": "P056",
+      "session": "T3",
+      "first": 872,
+      "slots": "B-DAC",
+      "excitation_rad": 0.006294185
     },
     {
-      "f": 204,
-      "pair": "P104",
-      "record": "G028",
-      "first": "B"
+      "id": "P057",
+      "session": "T3",
+      "first": 143,
+      "slots": "D-ACB",
+      "excitation_rad": 0.009761768
     },
     {
-      "f": 207,
-      "pair": "P089",
-      "record": "G174",
-      "first": "B"
+      "id": "P058",
+      "session": "T3",
+      "first": 280,
+      "slots": "C-DBA",
+      "excitation_rad": 0.041036394
     },
     {
-      "f": 210,
-      "pair": "P110",
-      "record": "G176",
-      "first": "B"
+      "id": "P059",
+      "session": "T2",
+      "first": 453,
+      "slots": "DAC-B",
+      "excitation_rad": 0.015497498
     },
     {
-      "f": 213,
-      "pair": "P120",
-      "record": "G189",
-      "first": "B"
+      "id": "P060",
+      "session": "T4",
+      "first": 103,
+      "slots": "ACB-D",
+      "excitation_rad": 0.006312693
     },
     {
-      "f": 216,
-      "pair": "P035",
-      "record": "G111",
-      "first": "A"
+      "id": "P061",
+      "session": "T1",
+      "first": 670,
+      "slots": "A-DBC",
+      "excitation_rad": 0.010535819
     },
     {
-      "f": 219,
-      "pair": "P197",
-      "record": "G081",
-      "first": "B"
+      "id": "P062",
+      "session": "T2",
+      "first": 405,
+      "slots": "BAC-D",
+      "excitation_rad": 0.011793322
     },
     {
-      "f": 222,
-      "pair": "P013",
-      "record": "G027",
-      "first": "A"
+      "id": "P063",
+      "session": "T2",
+      "first": 663,
+      "slots": "CAD-B",
+      "excitation_rad": 0.008565066
     },
     {
-      "f": 225,
-      "pair": "P019",
-      "record": "G154",
-      "first": "B"
+      "id": "P064",
+      "session": "T2",
+      "first": 565,
+      "slots": "A-DCB",
+      "excitation_rad": 0.013740988
     },
     {
-      "f": 228,
-      "pair": "P204",
-      "record": "G070",
-      "first": "A"
+      "id": "P065",
+      "session": "T3",
+      "first": 454,
+      "slots": "ACD-B",
+      "excitation_rad": 0.013619698
     },
     {
-      "f": 231,
-      "pair": "P208",
-      "record": "G092",
-      "first": "A"
+      "id": "P066",
+      "session": "T1",
+      "first": 413,
+      "slots": "CD-AB",
+      "excitation_rad": 0.004487638
     },
     {
-      "f": 234,
-      "pair": "P171",
-      "record": "G061",
-      "first": "B"
+      "id": "P067",
+      "session": "T1",
+      "first": 264,
+      "slots": "DBA-C",
+      "excitation_rad": 0.013282855
     },
     {
-      "f": 237,
-      "pair": "P069",
-      "record": "G003",
-      "first": "B"
+      "id": "P068",
+      "session": "T1",
+      "first": 232,
+      "slots": "DCB-A",
+      "excitation_rad": 0.004940318
     },
     {
-      "f": 240,
-      "pair": "P200",
-      "record": "G196",
-      "first": "B"
+      "id": "P069",
+      "session": "T1",
+      "first": 132,
+      "slots": "DCB-A",
+      "excitation_rad": 0.01784812
     },
     {
-      "f": 243,
-      "pair": "P163",
-      "record": "G116",
-      "first": "A"
+      "id": "P070",
+      "session": "T3",
+      "first": 908,
+      "slots": "BDC-A",
+      "excitation_rad": 0.010760853
     },
     {
-      "f": 246,
-      "pair": "P157",
-      "record": "G008",
-      "first": "B"
+      "id": "P071",
+      "session": "T3",
+      "first": 638,
+      "slots": "DB-AC",
+      "excitation_rad": 0.00932539
     },
     {
-      "f": 249,
-      "pair": "P040",
-      "record": "G224",
-      "first": "A"
+      "id": "P072",
+      "session": "T3",
+      "first": 541,
+      "slots": "CDB-A",
+      "excitation_rad": 0.009255463
     },
     {
-      "f": 252,
-      "pair": "P147",
-      "record": "G102",
-      "first": "B"
+      "id": "P073",
+      "session": "T2",
+      "first": 335,
+      "slots": "A-BCD",
+      "excitation_rad": 0.010624007
     },
     {
-      "f": 255,
-      "pair": "P055",
-      "record": "G127",
-      "first": "B"
+      "id": "P074",
+      "session": "T2",
+      "first": 503,
+      "slots": "CA-BD",
+      "excitation_rad": 0.019919749
     },
     {
-      "f": 258,
-      "pair": "P140",
-      "record": "G180",
-      "first": "A"
+      "id": "P075",
+      "session": "T2",
+      "first": 185,
+      "slots": "BC-AD",
+      "excitation_rad": 0.01201566
     },
     {
-      "f": 261,
-      "pair": "P212",
-      "record": "G105",
-      "first": "A"
+      "id": "P076",
+      "session": "T1",
+      "first": 42,
+      "slots": "ABC-D",
+      "excitation_rad": 0.015421194
     },
     {
-      "f": 264,
-      "pair": "P154",
-      "record": "G152",
-      "first": "A"
+      "id": "P077",
+      "session": "T3",
+      "first": 504,
+      "slots": "AB-CD",
+      "excitation_rad": 0.020787631
     },
     {
-      "f": 267,
-      "pair": "P109",
-      "record": "G168",
-      "first": "B"
+      "id": "P078",
+      "session": "T4",
+      "first": 78,
+      "slots": "BAC-D",
+      "excitation_rad": 0.010683941
     },
     {
-      "f": 270,
-      "pair": "P008",
-      "record": "G080",
-      "first": "B"
+      "id": "P079",
+      "session": "T4",
+      "first": 274,
+      "slots": "DAC-B",
+      "excitation_rad": 0.005270606
     },
     {
-      "f": 273,
-      "pair": "P053",
-      "record": "G120",
-      "first": "A"
+      "id": "P080",
+      "session": "T4",
+      "first": 436,
+      "slots": "CBD-A",
+      "excitation_rad": 0.005673071
     },
     {
-      "f": 276,
-      "pair": "P194",
-      "record": "G160",
-      "first": "A"
+      "id": "P081",
+      "session": "T3",
+      "first": 511,
+      "slots": "BAD-C",
+      "excitation_rad": 0.007993132
     },
     {
-      "f": 279,
-      "pair": "P045",
-      "record": "G006",
-      "first": "B"
+      "id": "P082",
+      "session": "T4",
+      "first": 494,
+      "slots": "DA-CB",
+      "excitation_rad": 0.010816924
     },
     {
-      "f": 282,
-      "pair": "P167",
-      "record": "G002",
-      "first": "B"
+      "id": "P083",
+      "session": "T2",
+      "first": 695,
+      "slots": "CBD-A",
+      "excitation_rad": 0.018119597
     },
     {
-      "f": 285,
-      "pair": "P005",
-      "record": "G191",
-      "first": "A"
+      "id": "P084",
+      "session": "T2",
+      "first": 574,
+      "slots": "CBD-A",
+      "excitation_rad": 0.009200153
     },
     {
-      "f": 288,
-      "pair": "P116",
-      "record": "G195",
-      "first": "A"
+      "id": "P085",
+      "session": "T3",
+      "first": 184,
+      "slots": "CDA-B",
+      "excitation_rad": 0.017910314
     },
     {
-      "f": 291,
-      "pair": "P165",
-      "record": "G078",
-      "first": "B"
+      "id": "P086",
+      "session": "T4",
+      "first": 158,
+      "slots": "D-BCA",
+      "excitation_rad": 0.010830985
     },
     {
-      "f": 294,
-      "pair": "P106",
-      "record": "G156",
-      "first": "B"
+      "id": "P087",
+      "session": "T1",
+      "first": 637,
+      "slots": "A-CDB",
+      "excitation_rad": 0.01498193
     },
     {
-      "f": 297,
-      "pair": "P115",
-      "record": "G084",
-      "first": "B"
+      "id": "P088",
+      "session": "T1",
+      "first": 738,
+      "slots": "AC-DB",
+      "excitation_rad": 0.010121509
     },
     {
-      "f": 300,
-      "pair": "P026",
-      "record": "G208",
-      "first": "A"
+      "id": "P089",
+      "session": "T4",
+      "first": 406,
+      "slots": "BAC-D",
+      "excitation_rad": 0.005664011
     },
     {
-      "f": 303,
-      "pair": "P122",
-      "record": "G077",
-      "first": "A"
+      "id": "P090",
+      "session": "T2",
+      "first": 221,
+      "slots": "BDA-C",
+      "excitation_rad": 0.011033032
     },
     {
-      "f": 306,
-      "pair": "P133",
-      "record": "G145",
-      "first": "A"
+      "id": "P091",
+      "session": "T1",
+      "first": 187,
+      "slots": "DBC-A",
+      "excitation_rad": 0.007886422
     },
     {
-      "f": 309,
-      "pair": "P151",
-      "record": "G017",
-      "first": "B"
+      "id": "P092",
+      "session": "T1",
+      "first": 860,
+      "slots": "B-CAD",
+      "excitation_rad": 0.00964854
     },
     {
-      "f": 312,
-      "pair": "P002",
-      "record": "G044",
-      "first": "A"
+      "id": "P093",
+      "session": "T3",
+      "first": 53,
+      "slots": "B-ADC",
+      "excitation_rad": 0.032096307
     },
     {
-      "f": 315,
-      "pair": "P059",
-      "record": "G073",
-      "first": "B"
+      "id": "P094",
+      "session": "T4",
+      "first": 121,
+      "slots": "CA-DB",
+      "excitation_rad": 0.00443708
     },
     {
-      "f": 318,
-      "pair": "P084",
-      "record": "G019",
-      "first": "A"
+      "id": "P095",
+      "session": "T1",
+      "first": 587,
+      "slots": "B-DCA",
+      "excitation_rad": 0.008131811
     },
     {
-      "f": 321,
-      "pair": "P222",
-      "record": "G022",
-      "first": "B"
+      "id": "P096",
+      "session": "T2",
+      "first": 251,
+      "slots": "DB-CA",
+      "excitation_rad": 0.010577823
     },
     {
-      "f": 324,
-      "pair": "P166",
-      "record": "G157",
-      "first": "A"
+      "id": "P097",
+      "session": "T4",
+      "first": 235,
+      "slots": "B-CAD",
+      "excitation_rad": 0.00887588
     },
     {
-      "f": 327,
-      "pair": "P057",
-      "record": "G220",
-      "first": "B"
+      "id": "P098",
+      "session": "T2",
+      "first": 52,
+      "slots": "BA-DC",
+      "excitation_rad": 0.007857125
     },
     {
-      "f": 330,
-      "pair": "P206",
-      "record": "G210",
-      "first": "B"
+      "id": "P099",
+      "session": "T1",
+      "first": 789,
+      "slots": "BAD-C",
+      "excitation_rad": 0.027708691
     },
     {
-      "f": 333,
-      "pair": "P182",
-      "record": "G130",
-      "first": "B"
+      "id": "P100",
+      "session": "T2",
+      "first": 385,
+      "slots": "C-ABD",
+      "excitation_rad": 0.007883791
     },
     {
-      "f": 336,
-      "pair": "P121",
-      "record": "G018",
-      "first": "B"
+      "id": "P101",
+      "session": "T2",
+      "first": 735,
+      "slots": "C-DAB",
+      "excitation_rad": 0.003054993
     },
     {
-      "f": 339,
-      "pair": "P007",
-      "record": "G166",
-      "first": "A"
+      "id": "P102",
+      "session": "T1",
+      "first": 901,
+      "slots": "B-CDA",
+      "excitation_rad": 0.006046059
     },
     {
-      "f": 342,
-      "pair": "P199",
-      "record": "G158",
-      "first": "B"
+      "id": "P103",
+      "session": "T4",
+      "first": 245,
+      "slots": "B-CDA",
+      "excitation_rad": 0.004935989
     },
     {
-      "f": 345,
-      "pair": "P022",
-      "record": "G147",
-      "first": "B"
+      "id": "P104",
+      "session": "T1",
+      "first": 557,
+      "slots": "D-BCA",
+      "excitation_rad": 0.018031795
     },
     {
-      "f": 348,
-      "pair": "P168",
-      "record": "G205",
-      "first": "A"
+      "id": "P105",
+      "session": "T2",
+      "first": 645,
+      "slots": "DC-AB",
+      "excitation_rad": 0.01422942
     },
     {
-      "f": 351,
-      "pair": "P077",
-      "record": "G193",
-      "first": "A"
+      "id": "P106",
+      "session": "T2",
+      "first": 439,
+      "slots": "DAB-C",
+      "excitation_rad": 0.010191579
     },
     {
-      "f": 354,
-      "pair": "P065",
-      "record": "G218",
-      "first": "A"
+      "id": "P107",
+      "session": "T2",
+      "first": 142,
+      "slots": "D-ABC",
+      "excitation_rad": 0.016369065
     },
     {
-      "f": 357,
-      "pair": "P144",
-      "record": "G162",
-      "first": "A"
+      "id": "P108",
+      "session": "T3",
+      "first": 999,
+      "slots": "A-DCB",
+      "excitation_rad": 0.017449404
     },
     {
-      "f": 360,
-      "pair": "P219",
-      "record": "G035",
-      "first": "A"
+      "id": "P109",
+      "session": "T2",
+      "first": 112,
+      "slots": "BA-DC",
+      "excitation_rad": 0.010987585
     },
     {
-      "f": 363,
-      "pair": "P128",
-      "record": "G103",
-      "first": "B"
+      "id": "P110",
+      "session": "T4",
+      "first": 510,
+      "slots": "CBA-D",
+      "excitation_rad": 0.018828695
     },
     {
-      "f": 366,
-      "pair": "P068",
-      "record": "G123",
-      "first": "B"
-    },
-    {
-      "f": 369,
-      "pair": "P158",
-      "record": "G117",
-      "first": "A"
-    },
-    {
-      "f": 372,
-      "pair": "P086",
-      "record": "G134",
-      "first": "B"
-    },
-    {
-      "f": 375,
-      "pair": "P081",
-      "record": "G069",
-      "first": "A"
-    },
-    {
-      "f": 378,
-      "pair": "P024",
-      "record": "G146",
-      "first": "B"
-    },
-    {
-      "f": 381,
-      "pair": "P186",
-      "record": "G083",
-      "first": "B"
-    },
-    {
-      "f": 384,
-      "pair": "P033",
-      "record": "G182",
-      "first": "A"
-    },
-    {
-      "f": 387,
-      "pair": "P082",
-      "record": "G101",
-      "first": "A"
-    },
-    {
-      "f": 390,
-      "pair": "P185",
-      "record": "G036",
-      "first": "A"
-    },
-    {
-      "f": 393,
-      "pair": "P041",
-      "record": "G055",
-      "first": "B"
-    },
-    {
-      "f": 396,
-      "pair": "P071",
-      "record": "G041",
-      "first": "B"
-    },
-    {
-      "f": 399,
-      "pair": "P087",
-      "record": "G065",
-      "first": "A"
-    },
-    {
-      "f": 402,
-      "pair": "P050",
-      "record": "G164",
-      "first": "A"
-    },
-    {
-      "f": 405,
-      "pair": "P174",
-      "record": "G114",
-      "first": "A"
-    },
-    {
-      "f": 408,
-      "pair": "P138",
-      "record": "G108",
-      "first": "A"
-    },
-    {
-      "f": 411,
-      "pair": "P066",
-      "record": "G029",
-      "first": "B"
-    },
-    {
-      "f": 414,
-      "pair": "P100",
-      "record": "G082",
-      "first": "B"
-    },
-    {
-      "f": 417,
-      "pair": "P074",
-      "record": "G142",
-      "first": "A"
-    },
-    {
-      "f": 420,
-      "pair": "P141",
-      "record": "G020",
-      "first": "B"
-    },
-    {
-      "f": 423,
-      "pair": "P020",
-      "record": "G015",
-      "first": "A"
-    },
-    {
-      "f": 426,
-      "pair": "P170",
-      "record": "G179",
-      "first": "A"
-    },
-    {
-      "f": 429,
-      "pair": "P188",
-      "record": "G131",
-      "first": "A"
-    },
-    {
-      "f": 432,
-      "pair": "P025",
-      "record": "G126",
-      "first": "B"
-    },
-    {
-      "f": 435,
-      "pair": "P047",
-      "record": "G057",
-      "first": "B"
-    },
-    {
-      "f": 438,
-      "pair": "P048",
-      "record": "G144",
-      "first": "A"
-    },
-    {
-      "f": 441,
-      "pair": "P193",
-      "record": "G133",
-      "first": "A"
-    },
-    {
-      "f": 444,
-      "pair": "P126",
-      "record": "G187",
-      "first": "A"
-    },
-    {
-      "f": 447,
-      "pair": "P162",
-      "record": "G048",
-      "first": "A"
-    },
-    {
-      "f": 450,
-      "pair": "P226",
-      "record": "G040",
-      "first": "A"
-    },
-    {
-      "f": 453,
-      "pair": "P023",
-      "record": "G086",
-      "first": "A"
-    },
-    {
-      "f": 456,
-      "pair": "P062",
-      "record": "G062",
-      "first": "B"
-    },
-    {
-      "f": 459,
-      "pair": "P037",
-      "record": "G121",
-      "first": "B"
-    },
-    {
-      "f": 462,
-      "pair": "P203",
-      "record": "G045",
-      "first": "B"
-    },
-    {
-      "f": 465,
-      "pair": "P090",
-      "record": "G030",
-      "first": "A"
-    },
-    {
-      "f": 468,
-      "pair": "P004",
-      "record": "G194",
-      "first": "B"
-    },
-    {
-      "f": 471,
-      "pair": "P067",
-      "record": "G170",
-      "first": "A"
-    },
-    {
-      "f": 474,
-      "pair": "P129",
-      "record": "G214",
-      "first": "A"
-    },
-    {
-      "f": 477,
-      "pair": "P198",
-      "record": "G136",
-      "first": "A"
-    },
-    {
-      "f": 480,
-      "pair": "P227",
-      "record": "G188",
-      "first": "A"
-    },
-    {
-      "f": 483,
-      "pair": "P028",
-      "record": "G228",
-      "first": "B"
-    },
-    {
-      "f": 486,
-      "pair": "P030",
-      "record": "G137",
-      "first": "B"
-    },
-    {
-      "f": 489,
-      "pair": "P210",
-      "record": "G178",
-      "first": "A"
-    },
-    {
-      "f": 492,
-      "pair": "P181",
-      "record": "G217",
-      "first": "B"
-    },
-    {
-      "f": 495,
-      "pair": "P190",
-      "record": "G225",
-      "first": "A"
-    },
-    {
-      "f": 498,
-      "pair": "P102",
-      "record": "G066",
-      "first": "A"
-    },
-    {
-      "f": 501,
-      "pair": "P205",
-      "record": "G109",
-      "first": "B"
-    },
-    {
-      "f": 504,
-      "pair": "P189",
-      "record": "G192",
-      "first": "A"
-    },
-    {
-      "f": 507,
-      "pair": "P176",
-      "record": "G043",
-      "first": "B"
-    },
-    {
-      "f": 510,
-      "pair": "P114",
-      "record": "G047",
-      "first": "B"
-    },
-    {
-      "f": 513,
-      "pair": "P029",
-      "record": "G005",
-      "first": "A"
-    },
-    {
-      "f": 516,
-      "pair": "P085",
-      "record": "G100",
-      "first": "A"
-    },
-    {
-      "f": 519,
-      "pair": "P031",
-      "record": "G171",
-      "first": "B"
-    },
-    {
-      "f": 522,
-      "pair": "P172",
-      "record": "G148",
-      "first": "A"
-    },
-    {
-      "f": 525,
-      "pair": "P052",
-      "record": "G076",
-      "first": "A"
-    },
-    {
-      "f": 528,
-      "pair": "P098",
-      "record": "G181",
-      "first": "B"
-    },
-    {
-      "f": 531,
-      "pair": "P009",
-      "record": "G163",
-      "first": "B"
-    },
-    {
-      "f": 534,
-      "pair": "P159",
-      "record": "G037",
-      "first": "B"
-    },
-    {
-      "f": 537,
-      "pair": "P125",
-      "record": "G056",
-      "first": "B"
-    },
-    {
-      "f": 540,
-      "pair": "P096",
-      "record": "G216",
-      "first": "B"
-    },
-    {
-      "f": 543,
-      "pair": "P137",
-      "record": "G090",
-      "first": "A"
-    },
-    {
-      "f": 546,
-      "pair": "P220",
-      "record": "G071",
-      "first": "B"
-    },
-    {
-      "f": 549,
-      "pair": "P001",
-      "record": "G140",
-      "first": "B"
-    },
-    {
-      "f": 552,
-      "pair": "P078",
-      "record": "G023",
-      "first": "B"
-    },
-    {
-      "f": 555,
-      "pair": "P160",
-      "record": "G050",
-      "first": "A"
-    },
-    {
-      "f": 558,
-      "pair": "P006",
-      "record": "G095",
-      "first": "A"
-    },
-    {
-      "f": 561,
-      "pair": "P049",
-      "record": "G110",
-      "first": "B"
-    },
-    {
-      "f": 564,
-      "pair": "P003",
-      "record": "G202",
-      "first": "A"
-    },
-    {
-      "f": 567,
-      "pair": "P036",
-      "record": "G088",
-      "first": "B"
-    },
-    {
-      "f": 570,
-      "pair": "P039",
-      "record": "G064",
-      "first": "A"
-    },
-    {
-      "f": 573,
-      "pair": "P146",
-      "record": "G211",
-      "first": "B"
-    },
-    {
-      "f": 576,
-      "pair": "P108",
-      "record": "G025",
-      "first": "A"
-    },
-    {
-      "f": 579,
-      "pair": "P070",
-      "record": "G072",
-      "first": "A"
-    },
-    {
-      "f": 582,
-      "pair": "P209",
-      "record": "G107",
-      "first": "A"
-    },
-    {
-      "f": 585,
-      "pair": "P136",
-      "record": "G091",
-      "first": "A"
-    },
-    {
-      "f": 588,
-      "pair": "P118",
-      "record": "G058",
-      "first": "A"
-    },
-    {
-      "f": 591,
-      "pair": "P201",
-      "record": "G119",
-      "first": "A"
-    },
-    {
-      "f": 594,
-      "pair": "P139",
-      "record": "G010",
-      "first": "A"
-    },
-    {
-      "f": 597,
-      "pair": "P175",
-      "record": "G150",
-      "first": "B"
-    },
-    {
-      "f": 600,
-      "pair": "P187",
-      "record": "G223",
-      "first": "B"
-    },
-    {
-      "f": 603,
-      "pair": "P130",
-      "record": "G213",
-      "first": "A"
-    },
-    {
-      "f": 606,
-      "pair": "P192",
-      "record": "G161",
-      "first": "A"
-    },
-    {
-      "f": 609,
-      "pair": "P044",
-      "record": "G203",
-      "first": "A"
-    },
-    {
-      "f": 612,
-      "pair": "P119",
-      "record": "G004",
-      "first": "B"
-    },
-    {
-      "f": 615,
-      "pair": "P124",
-      "record": "G054",
-      "first": "A"
-    },
-    {
-      "f": 618,
-      "pair": "P099",
-      "record": "G184",
-      "first": "B"
-    },
-    {
-      "f": 621,
-      "pair": "P083",
-      "record": "G001",
-      "first": "A"
-    },
-    {
-      "f": 624,
-      "pair": "P213",
-      "record": "G200",
-      "first": "A"
-    },
-    {
-      "f": 627,
-      "pair": "P014",
-      "record": "G215",
-      "first": "A"
-    },
-    {
-      "f": 630,
-      "pair": "P180",
-      "record": "G186",
-      "first": "A"
-    },
-    {
-      "f": 633,
-      "pair": "P061",
-      "record": "G143",
-      "first": "B"
-    },
-    {
-      "f": 636,
-      "pair": "P042",
-      "record": "G165",
-      "first": "B"
-    },
-    {
-      "f": 639,
-      "pair": "P079",
-      "record": "G068",
-      "first": "B"
-    },
-    {
-      "f": 642,
-      "pair": "P046",
-      "record": "G206",
-      "first": "A"
-    },
-    {
-      "f": 645,
-      "pair": "P207",
-      "record": "G185",
-      "first": "B"
-    },
-    {
-      "f": 648,
-      "pair": "P103",
-      "record": "G175",
-      "first": "A"
-    },
-    {
-      "f": 651,
-      "pair": "P132",
-      "record": "G124",
-      "first": "B"
-    },
-    {
-      "f": 654,
-      "pair": "P183",
-      "record": "G042",
-      "first": "A"
-    },
-    {
-      "f": 657,
-      "pair": "P080",
-      "record": "G112",
-      "first": "A"
-    },
-    {
-      "f": 660,
-      "pair": "P034",
-      "record": "G094",
-      "first": "B"
-    },
-    {
-      "f": 663,
-      "pair": "P038",
-      "record": "G014",
-      "first": "B"
-    },
-    {
-      "f": 666,
-      "pair": "P092",
-      "record": "G198",
-      "first": "A"
-    },
-    {
-      "f": 669,
-      "pair": "P169",
-      "record": "G031",
-      "first": "B"
-    },
-    {
-      "f": 672,
-      "pair": "P016",
-      "record": "G221",
-      "first": "B"
-    },
-    {
-      "f": 675,
-      "pair": "P075",
-      "record": "G104",
-      "first": "B"
-    },
-    {
-      "f": 678,
-      "pair": "P135",
-      "record": "G024",
-      "first": "B"
-    },
-    {
-      "f": 681,
-      "pair": "P223",
-      "record": "G122",
-      "first": "B"
-    },
-    {
-      "f": 684,
-      "pair": "P064",
-      "record": "G089",
-      "first": "B"
-    },
-    {
-      "f": 687,
-      "pair": "P177",
-      "record": "G087",
-      "first": "A"
-    },
-    {
-      "f": 690,
-      "pair": "P173",
-      "record": "G009",
-      "first": "A"
-    },
-    {
-      "f": 693,
-      "pair": "P111",
-      "record": "G197",
-      "first": "A"
-    },
-    {
-      "f": 696,
-      "pair": "P202",
-      "record": "G125",
-      "first": "B"
-    },
-    {
-      "f": 699,
-      "pair": "P217",
-      "record": "G201",
-      "first": "B"
-    },
-    {
-      "f": 702,
-      "pair": "P218",
-      "record": "G053",
-      "first": "A"
-    },
-    {
-      "f": 705,
-      "pair": "P043",
-      "record": "G167",
-      "first": "B"
-    },
-    {
-      "f": 708,
-      "pair": "P214",
-      "record": "G141",
-      "first": "B"
-    },
-    {
-      "f": 711,
-      "pair": "P063",
-      "record": "G153",
-      "first": "B"
-    },
-    {
-      "f": 714,
-      "pair": "P161",
-      "record": "G063",
-      "first": "A"
-    },
-    {
-      "f": 717,
-      "pair": "P145",
-      "record": "G039",
-      "first": "B"
+      "id": "P111",
+      "session": "T1",
+      "first": 420,
+      "slots": "C-ABD",
+      "excitation_rad": 0.013483596
     }
-  ]
+  ],
+  "clock": {
+    "T1": {
+      "gap_indices": [
+        5436,
+        18469,
+        19460
+      ],
+      "phase_ms": 15,
+      "calibration_pair_starts": [
+        15,
+        30,
+        60,
+        90,
+        105,
+        120,
+        150,
+        180,
+        195,
+        210,
+        225,
+        240,
+        255,
+        270,
+        285,
+        300,
+        315,
+        330,
+        345,
+        360,
+        375,
+        390,
+        405,
+        435,
+        450,
+        465,
+        480,
+        510,
+        525,
+        540,
+        555,
+        570,
+        585,
+        600,
+        615,
+        630,
+        645,
+        660,
+        675,
+        690,
+        705,
+        720,
+        735,
+        750,
+        765,
+        780,
+        795,
+        810,
+        825,
+        840,
+        855,
+        870,
+        885,
+        915,
+        930,
+        945,
+        960
+      ]
+    },
+    "T2": {
+      "gap_indices": [
+        19235
+      ],
+      "phase_ms": 0,
+      "calibration_pair_starts": [
+        15,
+        30,
+        45,
+        60,
+        90,
+        105,
+        120,
+        135,
+        150,
+        165,
+        180,
+        195,
+        210,
+        240,
+        270,
+        285,
+        300,
+        315,
+        330,
+        345,
+        360,
+        375,
+        390,
+        420,
+        435,
+        450,
+        465,
+        480,
+        495,
+        510,
+        525,
+        540,
+        555,
+        570,
+        585,
+        600,
+        615,
+        630,
+        660,
+        675,
+        690,
+        705,
+        720,
+        750,
+        765,
+        780,
+        795,
+        810
+      ]
+    },
+    "T3": {
+      "gap_indices": [
+        18182,
+        29710,
+        30701
+      ],
+      "phase_ms": 1,
+      "calibration_pair_starts": [
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105,
+        120,
+        135,
+        150,
+        165,
+        180,
+        195,
+        210,
+        225,
+        240,
+        255,
+        270,
+        285,
+        300,
+        315,
+        330,
+        345,
+        360,
+        390,
+        405,
+        420,
+        435,
+        450,
+        465,
+        480,
+        495,
+        525,
+        555,
+        570,
+        600,
+        615,
+        630,
+        645,
+        660,
+        675,
+        690,
+        705,
+        720,
+        735,
+        750,
+        765,
+        780,
+        795,
+        810,
+        840,
+        855,
+        870,
+        885,
+        900,
+        915,
+        930,
+        945,
+        960,
+        990,
+        1005,
+        1020,
+        1035,
+        1050,
+        1065,
+        1080,
+        1095,
+        1125,
+        1140,
+        1155,
+        1170
+      ]
+    },
+    "T4": {
+      "gap_indices": [
+        22859
+      ],
+      "phase_ms": -2,
+      "calibration_pair_starts": [
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        135,
+        150,
+        165,
+        180,
+        210,
+        225,
+        240,
+        255,
+        270,
+        285,
+        300,
+        315,
+        330,
+        345,
+        360,
+        375,
+        390,
+        420,
+        450,
+        480,
+        525,
+        540,
+        585,
+        600,
+        630,
+        645,
+        660
+      ]
+    }
+  }
 }

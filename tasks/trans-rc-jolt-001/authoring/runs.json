@@ -1,29 +1,55 @@
 {
   "visual": {
+    "model": "GPT-6.3 Astra",
+    "effort": "xhigh",
+    "answer_file_utc": "2026-12-29T08:37:10.061236+00:00",
+    "web_search": 0,
+    "mode": "Fresh context. Local Python and tools. Offline by instruction. No grading feedback.",
+    "answer_sha256": "58474f964b8fc8023e4fda7b623c0a871701b04e9ac4ba8a6e84fc3ad3dcdc89",
+    "reward": 1,
+    "detail": {
+      "correct": 111,
+      "total": 111
+    },
+    "manifest_sha256": "7abcbd1d7172e97bcdddf2953da058c4db3b9ca2414e453fad542fb4e18b140c",
+    "method": "Matched tracked features against integrated gyro rotations, then fitted four-view tracks with common scene depth and smooth translation. Checked adjacent frame starts, reversed order and alternative missing slots.",
+    "intermediate_hits": {
+      "coarse": 109,
+      "pairwise": 110
+    }
+  },
+  "text": {
+    "model": "GPT-6.3 Astra",
+    "effort": "xhigh",
+    "answer_file_utc": "2026-12-29T08:17:18.295883+00:00",
+    "web_search": 0,
+    "mode": "Fresh context. Local Python and tools. Offline by instruction. No grading feedback.",
+    "answer_sha256": "48d246ee79e2a9d79b833f4155a06761dde19edf2da0a8d81b7dc4346e838cb2",
+    "reward": 0,
+    "detail": {
+      "correct": 0,
+      "total": 111
+    },
+    "instruction_sha256": "c4c317ffc978648139db49c91ddf8a0acc7a394343f07646bc30727bcb9ff22e",
+    "method": "Prompt only. Sampled distinct bursts with a fixed seed and guessed orders and gaps."
+  },
+  "metadata": {
+    "reward": 0,
+    "detail": {
+      "correct": 0,
+      "total": 111
+    },
+    "method": "Use the most active five-frame span of each full block in each continuous log and a fixed order prior. No photos."
+  },
+  "previous_revision": {
+    "commit": "e0ed3f8632dd1023bed0e1ab54128a98a9904750",
     "model": "gpt-6.3-astra",
     "effort": "xhigh",
-    "time": "2026-12-28T15:39:57.142677+00:00",
-    "web_search": 0,
-    "mode": "Fresh context with the task prompt and assets only. Offline by instruction.",
-    "method": "Tracked features in both directions and combined lens distortion, row-wise exposure, gyroscope integration and car translation in a joint assignment. All assignments stable to the reversed tracking and parameter check. Only local files and tools.",
     "reward": 1,
     "detail": {
       "correct": 228,
       "total": 228
-    },
-    "manifest": "3218e64d2d67ddbfb04ea0c164a1eed9babe5f45b51322822e2abd8d753e0317",
-    "input_files_checked": true
-  },
-  "text": {
-    "model": "gpt-6.3-astra",
-    "effort": "xhigh",
-    "web_search": 0,
-    "mode": "An independent run saw the ten frozen instructions only. It inferred IDs, used motion and geometry priors and generated full answers. No input files, keys or feedback were supplied.",
-    "instruction_sha256": "4464c215b91a9e69e507c934ed2c77e1b0bf951e3a95f11ff628e0d9e457bc11",
-    "raw_reward": 0,
-    "raw_detail": {
-      "correct": 1,
-      "total": 228
     }
-  }
+  },
+  "calibration_note": "An earlier trial was stopped before grading when jumps in the source clock were identified. All 444 photos, the instruction and the answers stayed fixed. The four continuous logger files were recalibrated for the completed trial."
 }
