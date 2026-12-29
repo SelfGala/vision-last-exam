@@ -1,0 +1,23 @@
+{
+  "light_0.14": 53,
+  "flat_0.14": 36,
+  "chroma_0.14": 20,
+  "contrast_0.14": 33,
+  "edge_0.14": 14,
+  "uniform_0.14": 40,
+  "light_0.26": 56,
+  "flat_0.26": 41,
+  "chroma_0.26": 20,
+  "contrast_0.26": 35,
+  "edge_0.26": 20,
+  "uniform_0.26": 42,
+  "light_0.38": 54,
+  "flat_0.38": 49,
+  "chroma_0.38": 19,
+  "contrast_0.38": 50,
+  "edge_0.38": 25,
+  "uniform_0.38": 41,
+  "nearest_example": 51,
+  "mean_example": 52,
+  "away_from_known": 14
+}

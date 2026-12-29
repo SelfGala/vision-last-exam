@@ -1,0 +1,57 @@
+{
+  "visual": {
+    "model": "GPT-6.3 Astra",
+    "effort": "xhigh",
+    "attempts": 1,
+    "web_search": 0,
+    "mode": "Fresh context. Only the prompt and released assets. Local Python and image inspection available. No network use by instruction.",
+    "frozen_utc": "2026-12-29T11:39:09.273580+00:00",
+    "manifest_sha256": "35845fa3a49fff73a1794a3e7858a6b8f0c56f684a895216b0ce286f3f20ba91",
+    "answer_file": "visual.json",
+    "answer_sha256": "da67a2dcd88dcffd610525a9a655da1500bedbfd1afc079394b4db264fe40d16",
+    "reward": 1,
+    "detail": {
+      "correct": 132,
+      "total": 132
+    },
+    "method": "Examined enlarged candidate crops and full-photo overlays, enforced the separation rule and cross-checked with local visual classifiers. T083, T121 and T130 were the least certain.",
+    "tools": [
+      "PowerShell",
+      "Python",
+      "OpenCV",
+      "NumPy",
+      "SciPy",
+      "image viewer"
+    ],
+    "item_summary": "132/132 triples and 396/396 taps",
+    "mismatched_keys": [],
+    "gt_sha256": "ad9405c9d81bc846b51a7ba3053fd6b46ae855abdb6c583b2f8bc64a8bdda52e",
+    "evaluator_sha256": "6fa63204e98bf37dc0ad4351ca6ccf5ed33fcf5b480cb52b389213689b5ed0f2"
+  },
+  "text": {
+    "model": "GPT-6.3 Astra",
+    "effort": "xhigh",
+    "attempts": 1,
+    "web_search": 0,
+    "mode": "One fresh context for eight independent prompts with output key ranges. No images or sidecar data. No network use by instruction.",
+    "answer_file": "text.json",
+    "answer_sha256": "2c18f1ce03a6ed64658be714e950676ceeddc48b81dd59408937cc602ded0f8a",
+    "reward": 0,
+    "detail": {
+      "correct": 14,
+      "total": 132
+    },
+    "method": "Sampled permutations of [1, 2, 3] independently."
+  },
+  "sidecar": {
+    "kind": "Deterministic non-image control. Executed on a copy containing JSON sidecars only.",
+    "method": "sidecar.py",
+    "answer_file": "sidecar.json",
+    "answer_sha256": "5db1c6c02043e33946bacda92e08c70c8816dc8eb77222bf88e9a064ee2748b1",
+    "reward": 0,
+    "detail": {
+      "correct": 24,
+      "total": 132
+    }
+  }
+}

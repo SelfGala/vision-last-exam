@@ -1,0 +1,11 @@
+{
+  "kind": "Deterministic non-image control. Executed on a copy containing JSON sidecars only.",
+  "method": "sidecar.py",
+  "answer_file": "sidecar.json",
+  "answer_sha256": "5db1c6c02043e33946bacda92e08c70c8816dc8eb77222bf88e9a064ee2748b1",
+  "reward": 0,
+  "detail": {
+    "correct": 24,
+    "total": 132
+  }
+}

@@ -1,0 +1,9 @@
+StackCounting Dataset
+Corentin Dumery, Noa Etté and Adriano D'Alessandro, 2025
+https://doi.org/10.5281/zenodo.15609540
+Counting Stacked Objects, Dumery et al., ICCV 2025
+
+Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+
+Adapted by SelfGala. Crops come from Stacks-2D-Real. Visible-object annotations are rounded to the nearest pixel, shifted to crop coordinates, grouped and split into two independently ordered coordinate lists. The audit sheets mark the recorded and alternative positions.
