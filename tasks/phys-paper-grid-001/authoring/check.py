@@ -1,75 +1,93 @@
-"""Run with python authoring/check.py. No source data or network required."""
+"""Check submitted inputs, verifier behavior and blind predictions locally."""
+import copy
 import hashlib
 import json
 from pathlib import Path
-from tempfile import TemporaryDirectory
-from decimal import Decimal
-import copy
 import runpy
+from tempfile import TemporaryDirectory
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 ASSETS = ROOT / "environment" / "assets"
-bench = runpy.run_path(str(ROOT/"tests"/"evaluate.py"))
+grade = runpy.run_path(str(ROOT / "tests" / "evaluate.py"))["grade"]
+predict = runpy.run_path(str(HERE / "metadata.py"))["predict"]
 
 
 def load(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def fingerprints():
-    def sha(path):
-        return hashlib.sha256(path.read_bytes()).hexdigest()
-    expected = load(HERE / "manifest.json")
-    actual = {x.relative_to(ASSETS).as_posix():sha(x) for x in ASSETS.rglob("*") if x.is_file()}
-    actual["instruction.md"] = sha(ROOT / "instruction.md")
-    assert actual == expected
-    assert sha(HERE/"manifest.json") == load(HERE/"runs.json")["visual"]["manifest"]
-    return len(actual)-1
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
 def check():
+    manifest = load(HERE / "manifest.json")
+    runs = load(HERE / "runs.json")
+    actual = {"workspace/" + f.relative_to(ASSETS).as_posix(): digest(f)
+              for f in ASSETS.rglob("*") if f.is_file()}
+    # Keep the exact evaluated prompt with the run. The public edit removes two height descriptions.
+    trial = HERE / "trial_prompt.md"
+    actual["instruction.md"] = digest(trial)
+    assert actual == manifest
+    revised = trial.read_text(encoding="utf-8").replace(" from above.", ".").replace(" from below,", ",")
+    assert revised == (ROOT / "instruction.md").read_text(encoding="utf-8")
+    assert runs["visual"]["manifest_sha256"] == digest(HERE / "manifest.json")
+    assert runs["text"]["instruction_sha256"] == actual["instruction.md"]
     gold = load(ROOT / "tests" / "gt.json")
     a = sorted(gold)[0]
-    clone = lambda: copy.deepcopy(gold)
-    base = json.dumps(gold, ensure_ascii=False)
-    cases = [("",0), ("[]",0), ("null",0), ("false",0), ("0",0), ("[",0),
-             ("{}",0), ("{",0), ("not json",0), ("1.0e999",0), (" "*44,0),
-             (base,1), (base+"text",0), (json.dumps(dict(reversed(list(gold.items())))),1)]
+    base = json.dumps(gold)
+    cases = [(s, 0) for s in ("", "[]", "null", "false", "0", "[", "{}", "{",
+                              "not json", "1e999", "  ", base+"text")]
+    cases += [(base, 1), (json.dumps(dict(reversed(list(gold.items())))), 1)]
     for label in [a, " "+a, a+" ", "", "unexpected"]:
-        cases.append(("{"+json.dumps(label)+":"+json.dumps(gold[a])+","+base[1:],0))
-    deleted = clone()
+        cases.append(("{"+json.dumps(label)+":"+json.dumps(gold[a])+","+base[1:], 0))
+    deleted = copy.deepcopy(gold)
     del deleted[a]
-    cases.append((json.dumps(deleted),0))
-    for payload in ["true","null","NaN","Infinity","-Infinity","{}","[]",'"bad"']:
-        bad = "{"+json.dumps(a)+":"+payload+","+json.dumps(deleted)[1:]
-        cases.append((bad,0))
-
-    for eps,ok in [(5,1),(5.000001,0)]:
-        q = clone()
-        q[a][0] = round(q[a][0]+eps,7)
-        cases.append((json.dumps(q),ok))
-    for eps, ok in [(2,1),(2.000001,0)]:
-        q = clone()
-        for p in q.values():
-            p[0] = round(p[0]+eps,7)
-        cases.append((json.dumps(q),ok))
-    q = clone()
-    q[a][0] = False
-    cases.append((json.dumps(q),0))
+    cases.append((json.dumps(deleted), 0))
+    for token in ["true", "null", "NaN", "Infinity", "-Infinity", "{}", "[]", '"wrong"']:
+        cases.append(("{"+json.dumps(a)+":"+token+","+json.dumps(deleted)[1:], 0))
+    for single, limit in ((True, 5), (False, 2)):
+        for delta, expected in ((limit, 1), (limit+.000001, 0)):
+            obj = copy.deepcopy(gold)
+            for key in ([a] if single else gold):
+                obj[key][0] = round(obj[key][0] + delta, 7)
+            cases.append((json.dumps(obj), expected))
+    for invalid in (False, "1", 2001, -2001):
+        obj = copy.deepcopy(gold)
+        obj[a][0] = invalid
+        cases.append((json.dumps(obj), 0))
     with TemporaryDirectory() as folder:
         dest = Path(folder) / "answer.json"
-        for i, (content, expected) in enumerate(cases):
-            dest.write_text(content, encoding="utf-8")
+        for i, (payload, expected) in enumerate(cases):
+            dest.write_text(payload, encoding="utf-8")
             try:
-                got = bench["grade"](dest)[0]
+                got = grade(dest)[0]
             except (ValueError, TypeError, KeyError, ArithmeticError, RecursionError):
                 got = 0
             assert got == expected, (i, expected, got)
-    for key, score in (("visual",1),("text",0)):
-        assert bench["grade"](HERE / (key+".json"))[0] == score
-    print(json.dumps({"input_files":fingerprints(), "verifier_checks":len(cases)+2,
-                      "visual":1, "prompt_only":0}))
+        dest.write_text(json.dumps(predict(ASSETS)), encoding="utf-8")
+        assert grade(dest) == (0, runs["metadata"]["detail"])
+        print("metadata", grade(dest))
+    for key in ("visual", "text"):
+        file = HERE / (key + ".json")
+        assert digest(file) == runs[key]["answer_sha256"]
+        assert grade(file) == (runs[key]["reward"], runs[key]["detail"])
+        print(key, grade(file))
+    from math import dist, sqrt
+    cameras = load(ASSETS / "calibration.json")["projection_matrices"]
+    visual = load(HERE / "visual.json")
+    groups = {1: [], 2: []}
+    for name, point in gold.items():
+        count = 0
+        for camera, width in (("A", 270), ("B", 280)):
+            u, v, w = [sum(a*b for a, b in zip(row, point+[1])) for row in cameras[camera]]
+            count += int(-.5 <= u/w < width-.5 and -.5 <= v/w < 374.5)
+        groups[count].append(dist(point, visual[name]))
+    for n, errors in groups.items():
+        print(n, "view(s):", len(errors), "max", round(max(errors), 5),
+              "RMS", round(sqrt(sum(d*d for d in errors)/len(errors)), 5))
+    print(len(cases), "verifier checks and", len(manifest)-1, "workspace inputs verified.")
 
 
 if __name__ == "__main__":

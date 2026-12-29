@@ -1,43 +1,49 @@
-# Where is the invisible ink when the paper bends?
+# Where does a bend put the ink outside the stereo overlap?
 
-## Where the decision changes
+## One crossing to inspect
 
-Q20_r6_c7 lies well away from the visible ticks. Interpolating between the observed edges gives 8.73 mm error there, with 168 of 180 points inside tolerance and an overall RMS of 2.92 mm. The surface fit keeps both directions of the grid close to the measured material spacing. A plane has a worst error of 46.85 mm. The largest error of the surface fit is 3.35 mm at Q13_r6_c11.
+In Q17, row 6 column 3 projects to (135.62, 194.72) in A. Its projection in B is (296.47, 189.61), beyond the rightmost column 279. Both views show part of the upper and lower borders. Only A shows the left edge. B is shown in its recorded orientation.
 
-Match the printed ticks and rectangle in both views, triangulate the rim and use the reference ink grid to register material coordinates. Fit a smooth surface that preserves measured distances along the sheet. On all 180 withheld points the maximum error is 3.36 mm or less and RMS is 1.21 mm or less, inside the 5 and 2 mm limits. Direct border interpolation misses the middle of Q20 by 8.73 mm.
+| Q17 A | Q17 B |
+| --- | --- |
+| ![Q17 partial view A](../environment/assets/Q17_A.png) | ![Q17 partial view B](../environment/assets/Q17_B.png) |
 
-## Source and labels
+A single-stage surface fit puts this crossing 9.99 mm from the measurement. First fitting the broad bend, then relaxing the bending penalty brings the error to 1.70 mm. The other 19 poses use the same procedure.
 
-The DOT release provides UV images and measured 3D coordinates for P01. Frame 1 fixes the reference. The answers come from nine interior intersections in each of 20 other frames.
+## How the two partial views constrain the sheet
 
-Use frame 1 for calibration, then every 90th frame from 91 through 1711 plus frame 1799. Camera 1 and 3 supply grayscale crops with adjusted projections. Rows 3, 6 and 9 crossed with columns 3, 7 and 11 give the nine targets per frame. The source check reads coordinates/3d and verifies the raw photos and separate UV frame by hash.
+Each camera sees two printed corners. Recover the printed rim and tick centroids, then measure the print-to-ink offset from the calibration pose. Fit the four corners together to initialize a grid. In the overlap, the two projections constrain depth. To carry that shape into the single-view regions, preserve adjacent and diagonal distances on the paper while fitting the visible curves and ticks. The ticks constrain displacement along a border.
 
-[George Mason University Dataverse](https://doi.org/10.13021/ORC2020/XXLVXM) · `10.13021/ORC2020/XXLVXM P01-10.zip v29.0` · CC0-1.0. See `../NOTICE` for credits and `source.json` for the source records.
+| Fit on the same 180 targets | Within 5 mm | Max mm | RMS mm |
+| --- | ---: | ---: | ---: |
+| Rigid plane fitted to the corners | 24 | 56.45 | 22.68 |
+| One-stage surface fit | 176 | 9.99 | 1.40 |
+| Two stages without ticks | 180 | 4.91 | 1.14 |
+| Two stages with ticks | 180 | 2.51 | 0.81 |
+| Alternate border and tick weights | 180 | 2.03 | 0.79 |
 
-## Measurement checks
+The 99 crossings inside just one image have 0.88 mm RMS error. The 81 in both have 0.72 mm RMS error. Visible rim intervals in the reference pose have a median projection of 16.48 px in A and 15.82 px in B for about 13.1 mm of material. The fit meets both original limits with either weighting. Removing ticks also passes, with less margin.
 
-This is another use of DOT. The paired cameras and measured surface geometry are central to the question. Nearly inextensible motion is a model of this particular sheet. The error bounds refer to the sampled locations on the captured bends.
+## Independent measurements
 
-The additional fits include a control given the true rim. See `controls.json`.
+[DOT](https://doi.org/10.13021/ORC2020/XXLVXM), P01 in `P01-10.zip` v29.0. The 180 labels and verifier are byte-identical to the previous revision. Frame 1 supplies the reference pose. Queries use frames 91 through 1711 at stride 90 and frame 1799. Every image uses the same crop for its camera, defined in `source.json`. Shift the projection origin by (115,10) for camera 3 and (32,42) for camera 5. No resizing is applied.
 
-## Independent evaluation
+The source XYZ files determine the answers. The withheld UV view offers a cross-check. Projecting these coordinates through camera 6 gives a median offset of 0.87 pixels to the local fluorescent ridges, with 95% within 1.90 pixels. Visibility uses the pixel footprint from −0.5 to width or height minus 0.5. One projection is within a pixel of the crop edge, 0.336 px outside B for Q04 row 6 column 3.
 
-GPT-6.3 Astra xhigh received the prompt and assets in a fresh context with offline instructions (`web_search = 0`). 180/180 within 5 mm, maximum 2.01 mm and RMS 0.58 mm. The model used the edge ticks, stereo geometry, paper texture and surface distances. Fitting each view with a plane gets only 47 points within 5 mm.
+## Blind evaluation
 
-A separate context received only the ten task prompts. This answer scored 0.
+GPT-6.3 Astra xhigh used local Python in a fresh context with web access disabled by instruction. It fit nearly isometric B-spline surfaces to borders, ticks and the outer paper edge, weighting finer fits more heavily for sharper bends. The final answer passes at 1.951 mm maximum and 0.553 mm RMS. RMS is 0.548 mm on single-view targets and 0.559 mm on overlapping ones.
 
-`runs.json` records the evaluations. `visual.json` and `text.json` are the answers scored by the verifier.
+`trial_prompt.md` preserves the wording used for both blind runs. After checking camera extrinsics I removed the reversed height descriptions “from above” and “from below” from the public prompt. `check.py` verifies that exact edit and all 43 input files.
 
-## Reproduce
+Prompt-only and calibration-only controls fail. The latter repeats the measured reference grid and reaches 50.77 mm RMS. `runs.json` also records the original pass and a full-view development trial with a virtual inspection head.
 
-From the task root use Python 3.11 with NumPy, SciPy and OpenCV.
+## Reproduce from the task directory
 
-```sh
+```bash
 python authoring/check.py
 python authoring/diagnostic.py
-python authoring/reconcile.py "PATH_TO_SOURCE"
+python authoring/reconcile.py /path/to/P01
 ```
 
-The first command checks the frozen inputs and verifier, including both saved predictions. The second reproduces the comparison in `diagnostic.json`. For the last command, set `PATH_TO_SOURCE` to the extracted P01 directory containing coordinates and images. The source check reads the public records independently of the visual solver.
-
-To run the solver, copy `environment/assets` to an empty work directory, set `VLE_WORKSPACE_DIR` to that copy and run `python solution/compute.py`. The solver writes `answer.json` there. The verifier compares it with `tests/gt.json`. 1 for all 180 points in range with maximum 3D error at most 5 mm and RMS error at most 2 mm. Otherwise 0.
+The first two commands use the packaged files. The last checks the original files, both crops and their matrices, all target coordinates and the UV projections.

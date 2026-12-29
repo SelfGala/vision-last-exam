@@ -1,64 +1,54 @@
-"""Reproduce the reviewer control on the distributed inputs.
-
-Run with python authoring/diagnostic.py. Results are printed as JSON.
-"""
-from pathlib import Path
+"""Compare the same partial views under explicit geometric assumptions."""
 import json
 import sys
-import itertools
+from pathlib import Path
 
-import cv2 as cv
 import numpy as np
-from scipy.optimize import linear_sum_assignment
-from scipy.spatial.distance import cdist
 
-base = Path(__file__).resolve().parents[1]
-assets = base / "environment" / "assets"
-sys.path.insert(0, str(base / "solution"))
-import compute
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+sys.path.insert(0, str(ROOT / "solution"))
+import compute as model
 
 
-def read(path):
-    return json.loads(path.read_text(encoding="utf-8"))
+def measure(pred, gold):
+    delta = {k: float(np.linalg.norm(np.array(v)-gold[k])) for k, v in pred.items()}
+    errors = np.array(list(delta.values()))
+    return dict(max_mm=round(float(errors.max()), 5), rms_mm=round(float(np.mean(errors**2)**.5), 5),
+                within_5mm=int((errors <= 5).sum()), worst=max(delta, key=delta.get))
 
 
-gold = read(base / "tests" / "gt.json")
-cv.setNumThreads(1)
-
-
-def metrics(errors):
-    e = np.array(errors)
-    i = np.unravel_index(e.argmax(),e.shape)
-    return {"within":int((e<=5).sum()), "maximum_mm":float(e.max()),
-            "rms_mm":float(np.sqrt(np.mean(e**2))),
-            "worst":f"Q{i[0]+1:02d}_r{3+3*i[1]}_c{3+4*i[2]}"}
-
-
-def report():
-    config = read(assets/"calibration.json")
-    cameras = list(map(np.array,config["projection_matrices"].values()))
-    ref = np.array(config["reference_xyz"])
-    corners = np.array([[0,0],[14,0],[14,12],[0,12]],"f")
-    y, x = np.indices((13,15))
-    grid = np.stack((x,y),2).astype("f")
-    def projected(view):
-        pts = np.array([edge[0] for edge in view],"f")
-        h = cv.getPerspectiveTransform(corners,pts)
-        return cv.perspectiveTransform(grid,h).reshape(-1,2).astype(float)
-    errors = {"planar":[], "border_interpolation":[], "surface":[]}
-    for n in range(1,21):
-        tag = f"Q{n:02d}"
-        detected = compute.read_pair(assets,tag)
-        borders = [[e+1 for e in side] for side in detected]
-        flat = compute.tril(cameras,[projected(view) for view in borders]).reshape(13,15,3)
-        rim = compute.frame(borders,cameras,ref)
-        approx = compute.coons(rim)
-        fit = compute.geometry(detected,cameras,ref)
-        truth = np.array([[gold[f"{tag}_r{r}_c{c}"] for c in (3,7,11)] for r in (3,6,9)])
-        for key, value in zip(errors,[flat,approx,fit]):
-            errors[key].append(np.linalg.norm(value[3:10:3,3:12:4]-truth,axis=-1))
-    return {key:metrics(err) for key,err in errors.items()}
+def compare():
+    v = model.read_views(ROOT / "environment" / "assets")
+    ref, Ps, edges, limits, ticks = v
+    offsets = model.registration(ref, Ps, edges)
+    shift = model.tick_pitch(ref, Ps, offsets, ticks)
+    rest = model.rest_grid(ref)
+    ans = {"rigid_plane": [], "one_stage": []}
+    for i in range(1, 21):
+        init = model.init(edges[:, i], rest, ref, Ps, offsets)
+        ans["rigid_plane"].append(init)
+        ans["one_stage"].append(model.geometry(edges[:, i], Ps, rest, offsets, init, limits,
+                                               [t[i] for t in ticks], shift))
+    ans["no_ticks"] = model.fit(v, wt=0)
+    ans["joint"] = model.fit(v)
+    ans["alternative_weight"] = model.fit(v, b=.27, wt=.30)
+    gold = json.loads((ROOT / "tests" / "gt.json").read_text())
+    summary = {name: measure(model.points(x), gold) for name, x in ans.items()}
+    positions = model.points(ans["joint"])
+    # Evaluate projections separately inside and outside the binocular overlap.
+    multiview = {}
+    examples = {}
+    for name, point in gold.items():
+        pixels = [model.rays(np.array([point]), P)[0][0] for P in Ps]
+        count = sum(-.5 <= x < w-.5 and -.5 <= y < 374.5 for (x, y), w in zip(pixels, [270, 280]))
+        multiview.setdefault(str(int(count)), {})[name] = positions[name]
+    for name in [summary["one_stage"]["worst"], summary["joint"]["worst"]]:
+        examples[name] = {method: round(float(np.linalg.norm(
+            np.array(model.points(x)[name]) - gold[name])), 5) for method, x in ans.items()}
+    return {"fits": summary, "by_views": {k: measure(d, gold) for k, d in multiview.items()},
+            "offsets_px": np.round(offsets, 4).tolist(), "examples_mm": examples}
 
 
 if __name__ == "__main__":
-    print(json.dumps(report(),indent=2))
+    print(json.dumps(compare(), indent=2))

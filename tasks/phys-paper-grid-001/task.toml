@@ -7,7 +7,7 @@ artifacts = [
 [task]
 name = "vle/phys-paper-grid-001"
 version = "0.1.0"
-description = "Locate 180 fluorescent intersections on a flexing sheet of paper from ordinary-light stereo photographs."
+description = "Locate 180 fluorescent intersections on a flexing sheet of paper from partially overlapping upper and lower camera views."
 keywords = ["vle", "surface-reconstruction", "stereo", "paper"]
 
 [metadata]
@@ -21,7 +21,7 @@ source_license = "CC0-1.0"
 face_policy = "strict_zero_face"
 audio_removed = true
 image_count = 42
-image_resolution = "810x773, 425x375"
+image_resolution = "270x375, 280x375"
 reward_rule = "1 for all 180 points in range with maximum 3D error at most 5 mm and RMS error at most 2 mm. Otherwise 0."
 
 [agent]

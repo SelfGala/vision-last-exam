@@ -1,0 +1,20 @@
+{
+  "images": 42,
+  "positions": 180,
+  "within_one_pixel_of_crop_signed_clearance_px": {
+    "Q04_r6_c3_B": -0.3361
+  },
+  "visible_corners_per_image": [
+    2
+  ],
+  "target_projections_0_1_2_views": [
+    0,
+    99,
+    81
+  ],
+  "UV_ridge_distance_pixels_median_p95_max": [
+    0.8725,
+    1.8975,
+    5.7331
+  ]
+}

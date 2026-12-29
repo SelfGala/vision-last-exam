@@ -1,20 +1,74 @@
 {
-  "planar": {
-    "within": 47,
-    "maximum_mm": 46.84792111390141,
-    "rms_mm": 16.006775614742082,
-    "worst": "Q17_r3_c7"
+  "fits": {
+    "rigid_plane": {
+      "max_mm": 56.4456,
+      "rms_mm": 22.68478,
+      "within_5mm": 24,
+      "worst": "Q17_r3_c11"
+    },
+    "one_stage": {
+      "max_mm": 9.99202,
+      "rms_mm": 1.39592,
+      "within_5mm": 176,
+      "worst": "Q17_r6_c3"
+    },
+    "no_ticks": {
+      "max_mm": 4.91275,
+      "rms_mm": 1.13925,
+      "within_5mm": 180,
+      "worst": "Q06_r6_c3"
+    },
+    "joint": {
+      "max_mm": 2.51322,
+      "rms_mm": 0.81285,
+      "within_5mm": 180,
+      "worst": "Q15_r6_c11"
+    },
+    "alternative_weight": {
+      "max_mm": 2.02631,
+      "rms_mm": 0.79364,
+      "within_5mm": 180,
+      "worst": "Q18_r3_c3"
+    }
   },
-  "border_interpolation": {
-    "within": 168,
-    "maximum_mm": 8.727140317218405,
-    "rms_mm": 2.918427446846521,
-    "worst": "Q20_r6_c7"
+  "by_views": {
+    "1": {
+      "max_mm": 2.51322,
+      "rms_mm": 0.8785,
+      "within_5mm": 99,
+      "worst": "Q15_r6_c11"
+    },
+    "2": {
+      "max_mm": 1.4653,
+      "rms_mm": 0.72459,
+      "within_5mm": 81,
+      "worst": "Q13_r6_c7"
+    }
   },
-  "surface": {
-    "within": 180,
-    "maximum_mm": 3.353910821416609,
-    "rms_mm": 1.204527628179952,
-    "worst": "Q13_r6_c11"
+  "offsets_px": [
+    [
+      0.8694,
+      0.6611
+    ],
+    [
+      -0.1297,
+      -0.6396
+    ]
+  ],
+  "examples_mm": {
+    "Q17_r6_c3": {
+      "rigid_plane": 46.67841,
+      "one_stage": 9.99202,
+      "no_ticks": 1.6618,
+      "joint": 1.70104,
+      "alternative_weight": 1.69621
+    },
+    "Q15_r6_c11": {
+      "rigid_plane": 11.22988,
+      "one_stage": 2.89524,
+      "no_ticks": 1.89657,
+      "joint": 2.51322,
+      "alternative_weight": 1.12169
+    }
   }
 }
