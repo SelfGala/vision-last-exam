@@ -1,0 +1,50 @@
+{
+  "visual": {
+    "model": "GPT-6.3 Astra",
+    "reasoning_effort": "high",
+    "harness": "Codex agent with local Python",
+    "code_execution": true,
+    "network": "Offline by instruction. No network access reported. Network isolation was not independently enforced.",
+    "web_search": 0,
+    "context": "Fresh, one attempt, instruction and released images only",
+    "trial_created_utc": "2026-12-30T05:41:31.825687+00:00",
+    "instruction_sha256": "bf1b0896d8cc1bdf9d4ea7a85f7e7ef0a4c27fb5f4f889e1ec0a70695f5c7626",
+    "asset_digests": "input_hashes.json",
+    "method": "The trial registered the surveys, estimated dispersion and focused the return. Its proposed centre was 26 mm from the measured impact.",
+    "reward": 0,
+    "radial_error_mm": 26.0,
+    "answer_sha256_lf": "e20f20e57cf9fe0fc8db30d3b568e359d1ceab6f702613f8a2175743be172eed"
+  },
+  "prompt": {
+    "model": "GPT-6.3 Astra",
+    "reasoning_effort": "high",
+    "harness": "Codex agent with local Python",
+    "code_execution": true,
+    "network": "Offline by instruction. No network access reported. Network isolation was not independently enforced.",
+    "web_search": 0,
+    "context": "Fresh prompt-only trial. Five separate prompts in one context, no images or file lists.",
+    "instruction_sha256": "dece6fa838d946eb7d24871b4d696f0bd7427990c1ee75e8f51ed749ffd07a1f",
+    "reward": 0,
+    "radial_error_mm": 182.4828759089466,
+    "answer_sha256_lf": "ab19b36b90369d1618aee267f5e05fe31f265f23b6d2970c1f6c70a9d0383a36"
+  },
+  "metadata": {
+    "method": "Use the midpoint of the centre-to-edge segment pointing down, beyond the crop.",
+    "reward": 0,
+    "radial_error_mm": 137.56816492197603,
+    "answer_sha256_lf": "53921f71f3b9df1bc8e8f3102f50d29ffcd2abaca3f39f420cfc27c36e0755d1"
+  },
+  "oracle": {
+    "method": "solution/solve.sh, only workspace inputs",
+    "reward": 1,
+    "radial_error_mm": 22.30811815226479,
+    "answer_sha256_lf": "aa4dd26decded7805f3d97762108a697d668b4a0a075b31454a063091207b96d"
+  },
+  "empty_answer": 0,
+  "revision_notes": {
+    "wording": {
+      "before": "The laser only scanned the central window supplied here.",
+      "after": "You see only the central window of the laser scan."
+    }
+  }
+}
