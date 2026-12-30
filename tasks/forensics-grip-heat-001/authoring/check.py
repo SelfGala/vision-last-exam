@@ -1,4 +1,6 @@
 """Run with python authoring/check.py. No source data or network required."""
+import argparse
+import math
 import hashlib
 import json
 from pathlib import Path
@@ -28,7 +30,7 @@ def fingerprints():
     return len(actual)-1
 
 
-def check():
+def check(per_tip=False):
     gold = load(ROOT / "tests" / "gt.json")
     a = sorted(gold)[0]
     clone = lambda: copy.deepcopy(gold)
@@ -73,9 +75,40 @@ def check():
             assert got == expected, (i, expected, got)
     for key, score in (("visual",1),("text",0)):
         assert bench["grade"](HERE / (key+".json"))[0] == score
-    print(json.dumps({"input_files":fingerprints(), "verifier_checks":len(cases)+2,
-                      "visual":1, "prompt_only":0}))
+    inputs = fingerprints()
+    run = load(HERE / "runs.json")["isolated"]
+    assert hashlib.sha256((HERE / "manifest.json").read_bytes()).hexdigest() == run["manifest_sha256"]
+    path = HERE / "isolated.json"
+    assert hashlib.sha256(path.read_bytes()).hexdigest() == run["answer_sha256"]
+    reward, detail = bench["grade"](path)
+    pred = bench["load"](path)
+    truth = bench["load"](ROOT / "tests" / "gt.json")
+    assert reward == run["reward"] and pred["set"] == run["predicted_set"]
+    assert (pred["set"] == truth["set"]) == run["correct_set"]
+    digits = ("thumb", "index", "middle", "ring", "little")
+    errors = []
+    if per_tip:
+        print("object,digit,euclidean_error_mm,within_20mm")
+    for obj, target in truth.items():
+        if obj == "set":
+            continue
+        for finger, point, ref in zip(digits, pred[obj], target, strict=True):
+            squared = sum((x - y)**2 for x, y in zip(point, ref, strict=True))
+            errors.append(squared)
+            if per_tip:
+                print(f"{obj},{finger},{math.sqrt(squared):.6f},{int(squared <= 20**2)}")
+    assert len(errors) == run["total"] == 20
+    assert sum(e <= 20**2 for e in errors) == run["within_20mm"]
+    assert math.sqrt(max(errors)) == run["max_error_mm"]
+    assert math.sqrt(sum(errors) / len(errors)) == run["rms_error_mm"]
+    if run["correct_set"]:
+        assert detail["max"] == run["max_error_mm"] and detail["rms"] == run["rms_error_mm"]
+    if not per_tip:
+        print(json.dumps({"input_files": inputs, "verifier_checks": len(cases) + 3,
+                          "visual": 1, "prompt_only": 0, "isolated": reward}))
 
 
 if __name__ == "__main__":
-    check()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--per-tip", action="store_true", help="Print isolated-run errors as CSV")
+    check(per_tip=parser.parse_args().per_tip)

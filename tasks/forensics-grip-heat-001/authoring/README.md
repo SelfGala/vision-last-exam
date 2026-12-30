@@ -18,13 +18,24 @@ Take all 33 sets with valid single right-hand records for these four objects and
 
 The thirty-three sets are alternatives for one four-object case. The task asks about the recorded pose among these candidates. Reprojection error, thermal spread and the offset from a warm patch to a joint all matter to the spatial tolerances.
 
-## Independent evaluation
+## Isolated rerun
 
-GPT-6.3 Astra xhigh received the prompt and assets in a fresh context with offline instructions (`web_search = 0`). Correct set and 20/20 within bounds, maximum 8.83 mm and RMS 5.39 mm. The model reconstructed the surfaces, searched 33 pose sets and refined contact using finger radii and penetration costs.
+The [new prediction](isolated.json) selects the recorded set **S23**. All 20 fingertips are within 20 mm of the tracked joint centers. The largest Euclidean error is 8.41 mm for the index finger on the phone and the RMS across all 20 is 4.49 mm (`reward = 1`). The model reconstructed the thermal surfaces, fitted all 33 sets and refined each grip against the contact patches.
 
-A separate context received only the ten task prompts. This answer scored 0. Restoring the guessed object keys leaves the wrong set.
+| Error (mm) | Thumb | Index | Middle | Ring | Little |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Cup | 4.33 | 3.01 | 3.03 | 2.95 | 2.93 |
+| Wine glass | 4.37 | 3.89 | 3.53 | 3.68 | 4.29 |
+| Phone | 4.26 | 8.41 | 5.71 | 6.56 | 6.54 |
+| Hammer | 1.89 | 0.93 | 3.48 | 4.72 | 4.95 |
 
-`runs.json` records the evaluations. `visual.json` and `text.json` are the answers scored by the verifier. `iterations.json` records all 5 tested versions of this idea, each with one successful visual run.
+Run `python authoring/check.py --per-tip` for the 20 errors as CSV. The verifier applies the 20 mm maximum and 12 mm RMS limits before rounding.
+
+The rerun used a fresh GPT-6.3 Astra xhigh session in Codex CLI with Python enabled. The agent received `instruction.md` and the released assets. Windows MXC blocked outbound traffic from the shell and its child processes (`sandbox_workspace_write.network_access=false`). Web search was disabled and `approval_policy="never"` prevented escalation.
+
+Before opening the inputs, the first Python command checked `CODEX_SANDBOX_NETWORK_DISABLED=1` and attempted a TCP connection to `1.1.1.1:443`. Windows denied it with `WSAEACCES` (10013). [runs.json](runs.json) records the launch flags, probe output, input manifest and answer hash.
+
+The [original run](visual.json) also selected S23 and passed with a maximum error of 8.83 mm and RMS of 5.39 mm. Only the command that saved the completed answer ran outside the original sandbox. The [prompt-only answer](text.json) scored 0 and still chose the wrong set after restoring the object keys. [iterations.json](iterations.json) lists the five input versions tested during development.
 
 ## Reproduce
 
@@ -36,6 +47,6 @@ python authoring/diagnostic.py
 python authoring/reconcile.py "PATH_TO_SOURCE"
 ```
 
-The first command checks the frozen inputs and verifier, including both saved predictions. The second reproduces the comparison in `diagnostic.json`. For the last command, set `PATH_TO_SOURCE` to the directory containing grasps.zip and contact_maps.zip. The source check reads the public records independently of the visual solver.
+The first command checks the frozen inputs and verifier, including the original, isolated and prompt-only predictions. The second reproduces the comparison in `diagnostic.json`. For the last command, set `PATH_TO_SOURCE` to the directory containing grasps.zip and contact_maps.zip. The source check reads the public records independently of the visual solver.
 
 To run the solver, copy `environment/assets` to an empty work directory, set `VLE_WORKSPACE_DIR` to that copy and run `python solution/compute.py`. The solver writes `answer.json` there. The verifier compares it with `tests/gt.json`. 1 if the set ID is correct, each of 20 fingertip errors is at most 20 mm and their RMS is at most 12 mm. Otherwise 0.
