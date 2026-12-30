@@ -26,7 +26,17 @@ The [ELTE-TCM-46k release](https://huggingface.co/datasets/alirezafalah/ELTE-TCM
 
 Each image is a 576 × 448 colour crop of a 2600 × 2128 photograph, reduced fourfold. The crop heights were drawn independently of the angles and kept from the fixed-column pilot. Crop centres follow the 1.14496° shaft tilt from `applied_per_tool_rotations.json`. [source.json](source.json) gives the exact windows, archived paths and hashes. See the [authors' description of the imaging setup](https://doi.org/10.21203/rs.3.rs-11941554/v1).
 
-GPT-6.3 Astra xhigh recovered all 392 recorded angles in a fresh offline run. It used whitened texture correlations, crop displacement correction and robust least squares. The fixed-column pilot also passed. The prompt-only and metadata-only controls reached 3/392 and 2/392.
+## Isolated rerun
+
+The [new prediction](isolated.json) matches all 392 recorded angles exactly. Maximum and RMS circular error are both 0.00° (`reward = 1`). The seven calibration views are excluded. The model used overlapping crops to estimate the displacement of surface marks over a full turn, corrected for the spindle tilt and checked the resulting order with local patch matches.
+
+The rerun used a fresh GPT-6.3 Astra xhigh session in Codex CLI with Python enabled. The agent received `instruction.md` and the released assets. Windows MXC blocked outbound traffic from the shell and its child processes (`sandbox_workspace_write.network_access=false`). Web search was disabled and `approval_policy="never"` prevented escalation.
+
+Before opening the inputs, the first Python command checked `CODEX_SANDBOX_NETWORK_DISABLED=1` and attempted a TCP connection to `1.1.1.1:443`. Windows denied it with `WSAEACCES` (10013). [runs.json](runs.json) records the launch flags, probe output, input manifest and answer hash.
+
+Run `python authoring/check.py --per-view` for one CSV row per query with the predicted angle, recorded angle, circular error and pass flag.
+
+The [original run](visual.json) also recovered 392/392 exactly. Some of its analysis commands ran outside the sandbox to write local files. The fixed-column pilot passed separately. Prompt-only and metadata-only controls reached 3/392 and 2/392.
 
 ## Reproduction
 
