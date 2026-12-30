@@ -1,0 +1,13 @@
+Vladyslav Andriiashen, FOD CT Data: air pockets in avocado and stone in modelling clay.
+Zenodo. https://doi.org/10.5281/zenodo.6901633
+Creative Commons Attribution 4.0 International.
+https://creativecommons.org/licenses/by/4.0/
+
+The 24 images use every fifteenth published log projection from the Test
+scan s01_d10. They retain the full field of view and have a reversible
+intensity scale with a quantization step of 0.000025. Filenames give only
+the angle. The reference atlas is a cropped squared distance transform of
+class 4 in the published CT segmentation. Its z axis follows detector rows.
+The calibration summary uses the separate Training scan s08_d06.
+The review figure overlays computed lines on the 0 degree view and plots
+their clearance profiles. See authoring/source.json for the original paths.

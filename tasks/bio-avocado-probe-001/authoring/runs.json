@@ -1,0 +1,60 @@
+{
+  "visual": {
+    "model": "GPT-6.3 Astra",
+    "reasoning_effort": "high",
+    "harness": "Codex agent with local Python",
+    "code_execution": true,
+    "network": "Offline by instruction. No network access reported. Network isolation was not independently enforced.",
+    "web_search": 0,
+    "context": "Fresh, one attempt, instruction and released images only",
+    "trial_created_utc": "2026-12-30T04:49:10.403560+00:00",
+    "instruction_sha256": "5ee728c7849a747c430b8156dcfd77bc863271712701b2e45dc095135e2d3135",
+    "asset_digests": "input_hashes.json",
+    "method": "The trial backprojected the X-rays and searched for a straight line. Its length passed. The first endpoint entered solid tissue.",
+    "reward": 0,
+    "length_mm": 18.800800922977313,
+    "optimal_mm": 18.180382124675415,
+    "min_clearance_mm": 0.0,
+    "below_allowance": 30,
+    "length_ok": true,
+    "answer_sha256_lf": "f7b42cb75f8e6eee21931b8d884ef2072103283ee521f7ec7dc295cfe75a65d4"
+  },
+  "prompt": {
+    "model": "GPT-6.3 Astra",
+    "reasoning_effort": "high",
+    "harness": "Codex agent with local Python",
+    "code_execution": true,
+    "network": "Offline by instruction. No network access reported. Network isolation was not independently enforced.",
+    "web_search": 0,
+    "context": "Fresh prompt-only trial. Five separate prompts in one context, no images or file lists.",
+    "instruction_sha256": "5ee728c7849a747c430b8156dcfd77bc863271712701b2e45dc095135e2d3135",
+    "reward": 0,
+    "length_mm": 19.844165124,
+    "optimal_mm": 18.180382124675415,
+    "min_clearance_mm": 0.0,
+    "below_allowance": 513,
+    "length_ok": false,
+    "answer_sha256_lf": "7f0d6b88efcf0efc4a70c3088cbaddd8fde9a6f0c14e16a4240a164efff437e8"
+  },
+  "metadata": {
+    "method": "Use the stated grid centre in x,y and an 80-step vertical span. No X-rays are opened.",
+    "reward": 0,
+    "length_mm": 18.247508160000002,
+    "optimal_mm": 18.180382124675415,
+    "min_clearance_mm": 0.0,
+    "below_allowance": 513,
+    "length_ok": true,
+    "answer_sha256_lf": "19786ce0aab32cd44c3948b812f1bc68856d68e19a0fdc37782a2777ac771cca"
+  },
+  "oracle": {
+    "method": "solution/solve.sh, only workspace inputs",
+    "reward": 1,
+    "length_mm": 18.338518740338852,
+    "optimal_mm": 18.180382124675415,
+    "min_clearance_mm": 0.8723039267721661,
+    "below_allowance": 0,
+    "length_ok": true,
+    "answer_sha256_lf": "198a10b6958e50767e74e62d7583b57aeeef0ba4fd7955c858230e9d8ee82f6e"
+  },
+  "empty_answer": 0
+}
