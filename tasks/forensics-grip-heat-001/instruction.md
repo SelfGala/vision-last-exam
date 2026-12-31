@@ -13,4 +13,12 @@ In /workspace each object directory has six orthographic views of the surface. F
 
 Write /workspace/answer.json as a single JSON object with exactly five keys. Set "set" to one of the recorded set IDs. For each of the four object directory names give a list of five [x,y,z] positions in millimeters, ordered thumb, index, middle, ring, little. Each coordinate must be a finite number from -300 to 300. The coordinate axes are those of the corresponding object views.
 
-Reward is 1 if the set ID is correct, all 20 Euclidean fingertip errors are at most 20 mm and their root mean square is at most 12 mm. Both bounds are inclusive. Otherwise reward is 0.
+The five reported tips for each object must describe the same rigid grip as the selected hand. Use the centers of the recorded terminal joints, including the offset of each joint from the object. Report coordinates to the nearest millimeter or finer.
+
+Reward is 1 if the set ID is correct and all three checks pass. All bounds are inclusive.
+
+* Position. Across the 20 tips the largest Euclidean distance to a recorded center must be at most 20 mm and the root mean square (RMS) distance at most 12 mm.
+* Hand shape. For each object compare all ten distances between pairs of reported tips with the corresponding distances between recorded joint centers. Each distance may differ by at most 1.75 mm. The distances can be obtained from the selected hand in hands.json up to coordinate rounding.
+* Surface separation. For each object take the Euclidean distance from each reported tip to the nearest valid 3D sample in the union of that object's six original depth views. The RMS of these five distances must be at least 1 mm. Individual tips can be closer.
+
+All other answers score 0.

@@ -85,5 +85,18 @@
       "status": "wrong set"
     },
     "normalized_reward": 0
+  },
+  "scoring_replay": {
+    "prior_revision": "6ec20d49d4d53a3672feae73c18979d9141fcf6c",
+    "prior_instruction_sha256": "72cb16e3b6909e35d91d02ef881f1df7572de371a5d8d95c557ab859729308f3",
+    "prior_manifest_sha256": "7ded17320b2f44a2041176b9ead3989ac4db4941427b9cb6f1a5a23445d8b00e",
+    "current_manifest_sha256": "4ed8f74704e7518aa84728febd4157ae6c0d319e1bc45b9002ec9efcd2fee73f",
+    "media_files_unchanged": 52,
+    "current_grader_sha256": "37ff8068c43817263f7e6bbd55650b853296236d702520e72468190fe3ad1124",
+    "method": "Regraded both saved predictions with the shape and surface checks. The revised instructions retain the same 52 assets and response format.",
+    "evidence": "projection.json",
+    "visual_reward": 1,
+    "isolated_reward": 1,
+    "prompt_only_reward": 0
   }
 }

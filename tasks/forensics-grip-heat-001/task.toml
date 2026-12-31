@@ -7,7 +7,7 @@ artifacts = [
 [task]
 name = "vle/forensics-grip-heat-001"
 version = "0.1.0"
-description = "Find a set of matching hand shapes and place all 20 fingertips on four objects using thermal contact maps."
+description = "Find a set of matching hand shapes and recover all 20 terminal joint centers for four objects using thermal contact maps."
 keywords = ["vle", "thermal-contact", "inverse-kinematics", "registration"]
 
 [metadata]
@@ -22,7 +22,7 @@ face_policy = "strict_zero_face"
 audio_removed = true
 image_count = 48
 image_resolution = "256x256"
-reward_rule = "1 if the set ID is correct, each of 20 fingertip errors is at most 20 mm and their RMS is at most 12 mm. Otherwise 0."
+reward_rule = "Correct set, maximum tip error <= 20 mm, RMS <= 12 mm, every tip-pair distance error <= 1.75 mm and each grip RMS distance to the sampled surface >= 1 mm."
 
 [agent]
 timeout_sec = 7200

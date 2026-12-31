@@ -26,7 +26,15 @@ def fingerprints():
     actual = {x.relative_to(ASSETS).as_posix():sha(x) for x in ASSETS.rglob("*") if x.is_file()}
     actual["instruction.md"] = sha(ROOT / "instruction.md")
     assert actual == expected
-    assert sha(HERE/"manifest.json") == load(HERE/"runs.json")["visual"]["manifest"]
+    runs = load(HERE/"runs.json")
+    replay = runs["scoring_replay"]
+    assert sha(HERE/"manifest.json") == replay["current_manifest_sha256"]
+    assert sha(ROOT/"tests"/"evaluate.py") == replay["current_grader_sha256"]
+    assert {k: v for k, v in actual.items() if k.endswith("_z.png")} == load(ROOT/"tests"/"depth_hashes.json")
+    previous = dict(expected, **{"instruction.md": replay["prior_instruction_sha256"]})
+    old = hashlib.sha256((json.dumps(previous, indent=2) + "\n").encode()).hexdigest()
+    assert old == replay["prior_manifest_sha256"] == runs["visual"]["manifest"]
+    assert old == runs["isolated"]["manifest_sha256"]
     return len(actual)-1
 
 
@@ -52,7 +60,8 @@ def check(per_tip=False):
     cases.append((json.dumps(swap),0))
     for eps, ok in [(20,1),(20.000001,0)]:
         q = clone()
-        q[a][0][0] = round(q[a][0][0]+eps, 7)
+        for point in q[a]:
+            point[0] = round(point[0]+eps, 7)
         cases.append((json.dumps(q),ok))
     for eps, ok in [(12,1),(12.000001,0)]:
         q = clone()
@@ -75,9 +84,25 @@ def check(per_tip=False):
             assert got == expected, (i, expected, got)
     for key, score in (("visual",1),("text",0)):
         assert bench["grade"](HERE / (key+".json"))[0] == score
+    # Low position error alone is insufficient if one finger changes the grip.
+    q = clone()
+    q[a][0] = [round(x + 4, 6) for x in q[a][0]]
+    moved = json.loads(json.dumps(q), parse_float=Decimal, parse_int=Decimal)
+    saved = bench["load"](ROOT / "tests" / "gt.json")
+    score, info = bench["compare"](moved, saved, ASSETS)
+    assert score == 0 and info["location_ok"] and not info["shape_ok"] and info["surface_ok"]
+    import numpy as np
+    samples = np.array([[0, 0, 0]], dtype=int)
+    for x, ok in [("1", True), ("0.999999", False)]:
+        assert bench["surface_test"](samples, [[Decimal(x), 0, 0]] * 5) is ok
+    zero = [[Decimal(0)] * 3 for _ in range(5)]
+    for x, ok in [("1.75", True), ("1.750001", False)]:
+        tips = [[Decimal(x), 0, 0], *zero[1:]]
+        assert (bench["pair_error"](tips, zero) <= Decimal("1.75")) is ok
     inputs = fingerprints()
+    replay = runpy.run_path(str(HERE / "surface_regression.py"))["run"]()
+    assert replay == load(HERE / "projection.json")
     run = load(HERE / "runs.json")["isolated"]
-    assert hashlib.sha256((HERE / "manifest.json").read_bytes()).hexdigest() == run["manifest_sha256"]
     path = HERE / "isolated.json"
     assert hashlib.sha256(path.read_bytes()).hexdigest() == run["answer_sha256"]
     reward, detail = bench["grade"](path)
@@ -104,7 +129,7 @@ def check(per_tip=False):
     if run["correct_set"]:
         assert detail["max"] == run["max_error_mm"] and detail["rms"] == run["rms_error_mm"]
     if not per_tip:
-        print(json.dumps({"input_files": inputs, "verifier_checks": len(cases) + 3,
+        print(json.dumps({"input_files": inputs, "schema_and_location_cases": len(cases), "surface_regressions": len(replay),
                           "visual": 1, "prompt_only": 0, "isolated": reward}))
 
 
