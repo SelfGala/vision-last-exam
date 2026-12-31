@@ -1,4 +1,4 @@
-"""Reassemble two simultaneously recorded water strips and the XYZ command for each ride."""
+"""Reassemble two interleaved water strips and the XYZ command for each ride."""
 import json
 import os
 from pathlib import Path
@@ -13,8 +13,8 @@ def load(folder):
     def read_side(side):
         paths = sorted((folder / "strips").glob(side + "*.png"))
         sheets = np.array([cv.imread(str(f)) for f in paths])
-        clips = sheets.reshape(len(paths), 3, 124, 8, 30, 3).transpose(0, 1, 3, 2, 4, 5)
-        return [p.stem for p in paths], clips.reshape(len(paths), 24, 124, 30, 3)
+        clips = sheets.reshape(len(paths), 2, 124, 6, 30, 3).transpose(0, 1, 3, 2, 4, 5)
+        return [p.stem for p in paths], clips.reshape(len(paths), 12, 124, 30, 3)
 
     left, l = read_side("L")
     right, r = read_side("R")
@@ -32,43 +32,74 @@ def measure(strips, level=110):
 
 def mode(track, damping=.012, omega=18.9, vertical=True):
     # Integrate the two horizontal components. Vertical drive changes the restoring force.
-    ts=np.arange(156)*1001/24000
-    dt=.002
-    t=np.arange(0.,max(ts[-1],track[-1,0])+.003,dt)
-    acc=np.stack([np.interp(t,track[:,0],a,right=0.) for a in track[:,1:].T],axis=1)
-    pos=np.zeros((len(t),2))
-    vel=np.zeros(2)
-    for j,(ax,ay,az) in enumerate(acc[:-1]):
-        load=1.+(az/9.81 if vertical else 0.)
-        drive=(42/9.81)*np.array([ax,ay])
-        vel-=dt*(2*damping*omega*vel+omega**2*(load*pos[j]+drive))
-        pos[j+1]=pos[j]+dt*vel
-    return np.stack([np.interp(ts,t,z) for z in pos.T],-1)
+    # This covers every command followed by a full second of free motion.
+    ts = np.arange(156) * 1001 / 24000
+    dt = .002
+    t = np.arange(0., max(ts[-1], track[-1, 0]) + .003, dt)
+    acc = np.stack([np.interp(t, track[:, 0], a, right=0.) for a in track[:, 1:].T], axis=1)
+    pos = np.zeros((len(t), 2))
+    vel = np.zeros(2)
+    for j, (ax, ay, az) in enumerate(acc[:-1]):
+        load = 1. + (az / 9.81 if vertical else 0.)
+        drive = (42 / 9.81) * np.array([ax, ay])
+        vel -= dt * (2*damping*omega*vel + omega**2 * (load*pos[j] + drive))
+        pos[j+1] = pos[j] + dt*vel
+    return np.stack([np.interp(ts, t, z) for z in pos.T], -1)
+
 
 def predict(tracks, damping=.012, omega=18.9, vertical=True):
     signals = np.array([mode(t, damping, omega, vertical) for t in tracks])
     return np.lib.stride_tricks.sliding_window_view(signals, 24, axis=1)
 
 
-def residuals(y, wave, radius=.5, clip=True):
-    # Surface at each half-radius station: signed transverse tilt plus
-    # the higher of the front and back rims along its viewing chord.
-    depth = abs(wave[:, :, 0]) * np.sqrt(1 - radius**2)
-    tilt = radius * wave[:, :, 1]
-    left, right = depth - tilt, depth + tilt
-    if clip:
-        left = np.clip(left, -10, 34)
-        right = np.clip(right, -10, 34)
-    return y[0][:, None, None, :] - left, y[1][:, None, None, :] - right
+def project(wave, u):
+    """Upper envelope along a viewing chord at signed transverse radius u."""
+    return np.sqrt(1 - u*u) * np.abs(wave[:, :, 0]) + u * wave[:, :, 1]
 
 
-def costs(y, wave, radius=.5, clip=True, both=True):
-    a, b = residuals(y, wave, radius, clip)
-    # Both observations must agree at the SAME unknown starting frame.
-    slope = np.log1p(((b[None] - a[:, None]) / 3)**2)
-    if both:
-        slope += np.log1p(((b[None] + a[:, None]) / 6)**2)
-    return slope.mean(-1).min(-1)
+def observed(images, level=110):
+    # Full height and rise across the centres of the first and last ten columns.
+    a = measure(images[..., :10, :], level)
+    b = measure(images[..., 20:, :], level)
+    valid = (a > -9.5) & (b > -9.5) & (a < 33) & (b < 33)
+    return measure(images, level), np.where(valid, b - a, np.nan)
+
+
+def window_errors(obs, wave, bank):
+    """Residuals for one strip, candidate command, clock offset and visible frame."""
+    h, rise = obs
+    u = (-.5, .5)[bank]
+    dx = 10 / 144  # Ten resized pixels as a fraction of the cylinder radius.
+    part = wave[..., bank::2]
+    expected = np.clip(project(part, u), -10, 34)
+    delta = project(part, u + dx) - project(part, u - dx)
+    height_error = h[bank, :, None, None, :] - expected
+    rise_error = rise[bank, :, None, None, :] - delta
+    # A difference of two edge readings has about twice the error variance.
+    loss = np.log1p((rise_error / np.sqrt(2))**2)
+    return height_error, np.nan_to_num(loss).mean(-1)
+
+
+def adjacent(left, right):
+    # The model was already evaluated at the actual time of each exposure.
+    # Compare errors at neighbouring ticks, allowing for common height bias.
+    a, b = left[:, None], right[None]
+    return (np.log1p(((b - a) / 3)**2) + np.log1p(((b + a) / 6)**2)).sum(-1)
+
+
+def losses(obs, wave):
+    assert wave.ndim == 4 and wave.shape[2:] == (2, 24)
+    left, l_rise = window_errors(obs, wave, 0)
+    right, r_rise = window_errors(obs, wave, 1)
+    # 12 L-to-R and 11 R-to-L transitions, each spanning one camera tick.
+    forward = adjacent(left, right)
+    backward = adjacent(left[..., 1:], right[..., :-1])
+    return (forward + backward) / 23, l_rise[:, None] + r_rise[None]
+
+
+def costs(obs, wave):
+    heights, slopes = losses(obs, wave)
+    return (heights + slopes).min(-1)
 
 
 def match(cost, forbidden=None):
@@ -94,7 +125,7 @@ def answer(ids, selected):
 
 def solve(folder):
     *ids, images, tracks = load(folder)
-    selected, _ = match(costs(measure(images), predict(tracks)))
+    selected, _ = match(costs(observed(images), predict(tracks)))
     return answer(ids, selected)
 
 

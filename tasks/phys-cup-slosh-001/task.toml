@@ -7,7 +7,7 @@ artifacts = [
 [task]
 name = "vle/phys-cup-slosh-001"
 version = "0.1.0"
-description = "Reassemble two cropped water recordings and a robot command for each of 15 trips."
+description = "Reassemble two interleaved views of water and a robot command for each of 15 trips."
 keywords = ["vle", "fluid-dynamics", "robotics", "sloshing"]
 
 [metadata]
@@ -21,7 +21,7 @@ source_license = "CC-BY-4.0"
 face_policy = "strict_zero_face"
 audio_removed = true
 image_count = 30
-image_resolution = "240x372"
+image_resolution = "180x248"
 reward_rule = "1 for all 30 strip assignments with each command used once per side. Otherwise 0."
 
 [agent]

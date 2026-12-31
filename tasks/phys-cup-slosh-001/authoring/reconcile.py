@@ -43,10 +43,12 @@ for record in source["takes"]:
             frames.append(cv.resize(image,(480,270),interpolation=cv.INTER_AREA))
     stream.release()
     for side, col in [("L",186), ("R",330)]:
-        tiles = np.array(frames)[:,32:156,col:col+30]
-        sheet = tiles.reshape(3,8,124,30,3).transpose(0,2,1,3,4).reshape(372,240,3)
+        ix = list(range("LR".index(side), 24, 2))
+        assert source["relative_frames"][side] == ix
+        tiles = np.array(frames)[ix, 32:156, col:col+30]
+        sheet = tiles.reshape(2,6,124,30,3).transpose(0,2,1,3,4).reshape(248,180,3)
         path = assets / "strips" / (record[side]+".png")
         assert np.array_equal(sheet, cv.imread(str(path))), path.name
         pairs[record[side]] = record["M"]
 assert len(stems)==15 and len(pairs)==30 and pairs==gold
-print("All 15 video/command joins, 720 unsegmented colour windows and 30 labels verified.")
+print(f"All {len(stems)} video/command joins, {len(pairs)*len(ix)} unsegmented colour windows and {len(pairs)} labels verified.")
