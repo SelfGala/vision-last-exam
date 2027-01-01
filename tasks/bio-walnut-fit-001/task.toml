@@ -7,7 +7,7 @@ artifacts = [
 [task]
 name = "vle/bio-walnut-fit-001"
 version = "0.1.0"
-description = "Restore the shell identity and in-plane orientation of 84 virtual kernel halves from 42 real CT specimens."
+description = "Reassemble 84 loose walnut halves using three CT sections and a rotationally averaged density profile per shell."
 keywords = ["vle", "food", "CT", "packing", "geometry"]
 
 [metadata]
@@ -20,9 +20,9 @@ source_id = "2686726,2686971,2687387,2687635,2687897,2688112"
 source_license = "CC-BY-4.0"
 face_policy = "strict_zero_face"
 audio_removed = true
-image_count = 126
-image_resolution = "753x251"
-reward_rule = "1 if all 84 shell IDs are correct and circular angle errors are at most 10 degrees each. Otherwise 0."
+image_count = 127
+image_resolution = "126 x 753x251, 1 x 179x42"
+reward_rule = "1 if all 84 shell IDs and turnover flags are correct and all circular angle errors are at most 10 degrees. Otherwise 0."
 
 [agent]
 timeout_sec = 7200

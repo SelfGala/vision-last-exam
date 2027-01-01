@@ -32,21 +32,24 @@ def load(path):
 
 
 def compare(pred, gold):
-    matches = 0
+    shells = 0
+    faces = 0
     errors = []
     for key, target in gold.items():
-        pair = pred[key]
-        if (type(pair) is not list or len(pair) != 2 or type(pair[0]) is not str
-            or type(pair[1]) is not Decimal or not (0 <= pair[1] < 360)):
-            return 0, {"status":"invalid placement"}
-        if pair[0] == target[0]:
-            matches += 1
-            delta = abs(pair[1] - target[1])
+        choice = pred[key]
+        if (type(choice) is not list or len(choice) != 3 or type(choice[0]) is not str
+            or type(choice[1]) is not Decimal or choice[1] not in (0, 1)
+            or type(choice[2]) is not Decimal or not (0 <= choice[2] < 360)):
+            return 0, {"status": "invalid placement"}
+        shells += choice[0] == target[0]
+        faces += choice[1] == target[1]
+        if choice[:2] == target[:2]:
+            delta = abs(choice[2] - target[2])
             errors.append(min(delta, 360 - delta))
     hits = sum(e <= 10 for e in errors)
-    return int(hits == len(gold)), {"correct":hits, "total":len(gold),
-        "shells":matches, "max_deg_on_matched":float(max(errors)) if errors else None}
-
+    return int(hits == len(gold)), {"correct": hits, "total": len(gold),
+        "shells": shells, "faces": faces, "shell_and_face": len(errors),
+        "max_deg_on_matched": float(max(errors)) if errors else None}
 
 def grade(path):
     pred = load(path)

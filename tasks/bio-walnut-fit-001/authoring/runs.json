@@ -1,33 +1,144 @@
 {
   "visual": {
-    "model": "gpt-6.3-astra",
+    "model": "GPT-6.3 Astra",
     "effort": "xhigh",
-    "time": "2026-12-28T16:05:08.680129+00:00",
+    "harness": "codex-cli 0.180.0-alpha.5.1 on Windows",
+    "fresh_context": true,
+    "code_execution": true,
     "web_search": 0,
-    "mode": "Fresh context with the task prompt and assets only. Offline by instruction.",
-    "method": "Joint fit of all three sections with cut-edge checks and reversed orientations. S17 and S26 had the largest local overlaps. The solver reported using no external data or web.",
+    "start_utc": "2027-01-01T01:46:26+00:00",
+    "end_utc": "2027-01-01T01:56:05+00:00",
+    "manifest_sha256": "54c710b6b7c1a62c1bf0825d652185677cf09d14ba9dcf20d47876aefb247ae0",
+    "input_files_checked": 128,
+    "inputs_unchanged": true,
+    "verifier_sha256": "6231cdd40b3a4e43d3c6426ec198bba0455220a81aca18002b9825aa20dae926",
+    "answer_sha256": "57ddeb1ef4d0d462528bbaa4742c33ca7058c01147a57f1ade989ea53aeb2941",
+    "network": "Windows MXC, outbound networking disabled for commands and their children. Web search, memory, app tools, subagents and escalation disabled.",
+    "cli_args": [
+      "--ignore-user-config",
+      "--no-read-memories",
+      "--no-subagents",
+      "--web-search",
+      "disabled",
+      "--sandbox",
+      "workspace-write",
+      "-c",
+      "windows.sandbox=\"mxc\"",
+      "-c",
+      "approval_policy=\"never\"",
+      "-c",
+      "sandbox_workspace_write.network_access=false",
+      "-c",
+      "features.apps=false",
+      "--ephemeral",
+      "--json",
+      "--skip-git-repo-check",
+      "--model",
+      "gpt-6.3-astra",
+      "--effort",
+      "xhigh"
+    ],
+    "probe_before_inputs": {
+      "python": "import os,socket; assert os.getenv('CODEX_SANDBOX_NETWORK_DISABLED')=='1'; s=socket.socket(); s.settimeout(3); e=s.connect_ex(('1.1.1.1',443)); s.close(); print('ISOLATION',os.getenv('CODEX_SANDBOX_NETWORK_DISABLED'),e); assert e==10013",
+      "exit_code": 0,
+      "stdout": "ISOLATION 1 10013",
+      "result": "WSAEACCES (10013), TCP connection denied."
+    },
+    "user_turns": 1,
+    "tool_calls": {
+      "exec": 44,
+      "view_image": 27
+    },
+    "token_usage": {
+      "input_tokens": 2662048,
+      "cached_input_tokens": 2541777,
+      "output_tokens": 20629
+    },
     "reward": 1,
     "detail": {
       "correct": 84,
       "total": 84,
       "shells": 84,
-      "max_deg_on_matched": 2.851089
+      "faces": 84,
+      "shell_and_face": 84,
+      "max_deg_on_matched": 2.673118
     },
-    "manifest": "50336917a1be6d9a77f22f199b64cd5d4b790f8e7f9324c1b39c4e5300ef66ca",
-    "input_files_checked": true
+    "misses": [],
+    "reassigned_shells": {},
+    "flag_errors": [],
+    "rejected_by_angle_only": [],
+    "frozen_utc": "2027-01-01T01:46:26+00:00",
+    "fully_correct_shells": 42,
+    "capacity_satisfied": true,
+    "answer_file": "visual.json",
+    "method": "The model matched the radial totals, cut edges and CT partitions. It cross-checked S26 and S31 against the remaining sections and radial measurements where local overlaps persisted."
   },
   "text": {
-    "model": "gpt-6.3-astra",
-    "effort": "xhigh",
+    "method": "ID ranges and the two-per-shell constraint only. Alternating directions and no turnover.",
     "web_search": 0,
-    "mode": "An independent run saw the ten frozen instructions only. It inferred IDs, used motion and geometry priors and generated full answers. No input files, keys or feedback were supplied.",
-    "instruction_sha256": "5ca90ecf2334c96c2a51ce854d80d66ac3d6d77df76bbe239309dcd0bf399d0d",
-    "raw_reward": 0,
-    "raw_detail": {
+    "answer_file": "text.json",
+    "answer_sha256": "043e1c3e526022dc79e561f7c2590752c019b8e6943be83983d0fb61eac74ec3",
+    "reward": 0,
+    "detail": {
       "correct": 0,
       "total": 84,
-      "shells": 2,
-      "max_deg_on_matched": 132.407229
+      "shells": 3,
+      "faces": 44,
+      "shell_and_face": 3,
+      "max_deg_on_matched": 178.390617
     }
-  }
+  },
+  "metadata": {
+    "method": "Pair successive PNG sizes with shells sorted by PNG size. Use no pixel samples.",
+    "web_search": 0,
+    "answer_file": "metadata.json",
+    "answer_sha256": "fadcdd683446aa42fda5b0813f0fc515a9f1a0d7e28e92bbc2b773a54991f8db",
+    "reward": 0,
+    "detail": {
+      "correct": 0,
+      "total": 84,
+      "shells": 1,
+      "faces": 44,
+      "shell_and_face": 1,
+      "max_deg_on_matched": 164.242765
+    }
+  },
+  "previous": {
+    "visual": {
+      "model": "gpt-6.3-astra",
+      "effort": "xhigh",
+      "time": "2026-12-28T16:05:08.680129+00:00",
+      "web_search": 0,
+      "mode": "Fresh context with the task prompt and assets only. Offline by instruction.",
+      "method": "Joint fit of all three sections with cut-edge checks and reversed orientations. S17 and S26 had the largest local overlaps. The solver reported using no external data or web.",
+      "reward": 1,
+      "detail": {
+        "correct": 84,
+        "total": 84,
+        "shells": 84,
+        "max_deg_on_matched": 2.851089
+      },
+      "manifest": "50336917a1be6d9a77f22f199b64cd5d4b790f8e7f9324c1b39c4e5300ef66ca",
+      "input_files_checked": true,
+      "answer_file": "visual.json",
+      "answer_sha256": "42543de9f9401be45c5b1787be014708dd8ac47454d1f88381f8ac4d9f174d33"
+    },
+    "isolated": {
+      "answer_file": "isolated.json",
+      "answer_sha256": "f2c037bf2a480b812aaef0da4eeb9a62db14e9de562cae8ebc3daaeb99263bd4",
+      "reward": 1,
+      "detail": {
+        "correct": 84,
+        "total": 84,
+        "shells": 84,
+        "max_deg_on_matched": 2.074174
+      },
+      "effort": "xhigh",
+      "web_search": 0,
+      "model": "GPT-6.3 Astra",
+      "manifest_sha256": "50336917a1be6d9a77f22f199b64cd5d4b790f8e7f9324c1b39c4e5300ef66ca",
+      "full_record": "history/isolated-run.json"
+    }
+  },
+  "directional_pilot": "history/column/run.json"
 }

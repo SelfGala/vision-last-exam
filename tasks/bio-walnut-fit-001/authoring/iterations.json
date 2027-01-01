@@ -13,7 +13,9 @@
       "max_deg_on_matched": 0.409838
     },
     "version": 1,
-    "submitted_inputs": false
+    "submitted_inputs": false,
+    "inputs": "Pilot with an aligned, interpolated grayscale cut.",
+    "isolation": "Offline by instruction"
   },
   {
     "time": "2026-12-28T16:05:08.680129+00:00",
@@ -29,6 +31,75 @@
       "max_deg_on_matched": 2.851089
     },
     "version": 2,
+    "submitted_inputs": false,
+    "inputs": "Aligned binary cuts on the initial PR.",
+    "isolation": "Offline by instruction"
+  },
+  {
+    "time": "2027-01-01T01:01:48+00:00",
+    "manifest": "50336917a1be6d9a77f22f199b64cd5d4b790f8e7f9324c1b39c4e5300ef66ca",
+    "model": "GPT-6.3 Astra",
+    "effort": "xhigh",
+    "web_search": 0,
+    "code_execution": true,
+    "isolation": "Windows MXC, command networking disabled and probe rejected (10013).",
+    "answer_file": "history/isolated.json",
+    "answer_sha256": "f2c037bf2a480b812aaef0da4eeb9a62db14e9de562cae8ebc3daaeb99263bd4",
+    "reward": 1,
+    "detail": {
+      "correct": 84,
+      "total": 84,
+      "shells": 84,
+      "max_deg_on_matched": 2.074174
+    },
+    "version": 2,
+    "inputs": "Isolated replay of the initial PR.",
+    "submitted_inputs": false
+  },
+  {
+    "time": "2027-01-01T01:35:45+00:00",
+    "manifest": "7dcee9764197e4b73a2b1b199849f8e5dd9dd2c9cae2da7a8b386cb8f3b88555",
+    "model": "GPT-6.3 Astra",
+    "effort": "xhigh",
+    "web_search": 0,
+    "code_execution": true,
+    "isolation": "Windows MXC, command networking disabled and probe rejected (10013).",
+    "answer_file": "history/column/prediction.json",
+    "answer_sha256": "11d9dd3a48afa7395279530f37e4e34ab0877e1f390858f8ee19db071d082645",
+    "reward": 1,
+    "detail": {
+      "correct": 84,
+      "total": 84,
+      "shells": 84,
+      "faces": 84,
+      "shell_and_face": 84,
+      "max_deg_on_matched": 1.978749
+    },
+    "version": 3,
+    "inputs": "Free poses with an intact column profile at the middle section.",
+    "submitted_inputs": false
+  },
+  {
+    "time": "2027-01-01T01:46:26+00:00",
+    "manifest": "54c710b6b7c1a62c1bf0825d652185677cf09d14ba9dcf20d47876aefb247ae0",
+    "model": "GPT-6.3 Astra",
+    "effort": "xhigh",
+    "web_search": 0,
+    "code_execution": true,
+    "isolation": "Windows MXC, command networking disabled and probe rejected (10013).",
+    "answer_file": "visual.json",
+    "answer_sha256": "57ddeb1ef4d0d462528bbaa4742c33ca7058c01147a57f1ade989ea53aeb2941",
+    "reward": 1,
+    "detail": {
+      "correct": 84,
+      "total": 84,
+      "shells": 84,
+      "faces": 84,
+      "shell_and_face": 84,
+      "max_deg_on_matched": 2.673118
+    },
+    "version": 4,
+    "inputs": "Free poses with a radial total over three sections, no angular or height labels.",
     "submitted_inputs": true
   }
 ]

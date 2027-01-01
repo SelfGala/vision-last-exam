@@ -7,7 +7,7 @@ https://zenodo.org/records/2687635
 https://zenodo.org/records/2687897
 https://zenodo.org/records/2688112
 
-Took three sections from each of two acquisitions per specimen. Isolated shells and kernels. Digitally divided each kernel at a plane, removed a narrow strip, centered and rotated masks, then binarized and shuffled the files.
+Extracted walls and kernels from three sections in two FDK acquisitions. Made a planar digital cut through each kernel and removed a narrow strip. Centered, rotated and selectively turned over the measured volumes, retaining grayscale attenuation. Summed the intact foreground of the three position-1 sections by radius before splitting, with no angular or section labels. Shuffled the shell and piece identifiers.
 
 CC-BY-4.0
 https://creativecommons.org/licenses/by/4.0/

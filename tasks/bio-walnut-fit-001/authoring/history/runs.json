@@ -1,0 +1,33 @@
+{
+  "visual": {
+    "model": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "time": "2026-12-28T16:05:08.680129+00:00",
+    "web_search": 0,
+    "mode": "Fresh context with the task prompt and assets only. Offline by instruction.",
+    "method": "Joint fit of all three sections with cut-edge checks and reversed orientations. S17 and S26 had the largest local overlaps. The solver reported using no external data or web.",
+    "reward": 1,
+    "detail": {
+      "correct": 84,
+      "total": 84,
+      "shells": 84,
+      "max_deg_on_matched": 2.851089
+    },
+    "manifest": "50336917a1be6d9a77f22f199b64cd5d4b790f8e7f9324c1b39c4e5300ef66ca",
+    "input_files_checked": true
+  },
+  "text": {
+    "model": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "web_search": 0,
+    "mode": "An independent run saw the ten frozen instructions only. It inferred IDs, used motion and geometry priors and generated full answers. No input files, keys or feedback were supplied.",
+    "instruction_sha256": "5ca90ecf2334c96c2a51ce854d80d66ac3d6d77df76bbe239309dcd0bf399d0d",
+    "raw_reward": 0,
+    "raw_detail": {
+      "correct": 0,
+      "total": 84,
+      "shells": 2,
+      "max_deg_on_matched": 132.407229
+    }
+  }
+}

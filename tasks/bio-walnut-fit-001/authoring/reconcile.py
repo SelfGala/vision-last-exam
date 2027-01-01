@@ -84,42 +84,98 @@ def matrix(angle):
     return np.array([[c,-s],[s,c]])
 
 
-def compare(volume, rot, origin, label, family, threshold):
-    panels = cv.GaussianBlur(volume.astype("f").transpose(1,2,0),(11,11),1.25)
-    transform = np.column_stack([rot*.5,125-origin*.5])
-    view = cv.warpAffine(panels,transform,(251,251),flags=cv.INTER_LINEAR)
-    img = np.hstack(list(view.transpose(2,0,1)))
-    expected = cv.imread(str(assets/family/(label+".png")),0)
-    assert np.array_equal(np.rint(img*255)>=threshold, expected>0), label
+def annular_sum(distances, values, bins=179):
+    """Accumulate a locally linear radial profile at one-pixel radial intervals."""
+    lo = np.floor(distances).astype(int).ravel()
+    t = distances.ravel()-lo
+    gray = values.ravel().astype(float)
+    return (np.bincount(lo, gray*(1.-t), minlength=bins) +
+            np.bincount(lo+1, gray*t, minlength=bins))
+
+
+
+def radial_record(page):
+    # One total per 0.2 mm annulus, with neither angle nor section index retained.
+    # Use linear sharing across adjacent radii to avoid empty-bin artifacts.
+    axis = np.arange(251, dtype=float) - 125.
+    radius = np.hypot(axis[:,None],axis)
+    total = np.stack(np.hsplit(page, 3)).sum(0).astype(float)
+    curve = np.rint(annular_sum(radius,total) / 16.)
+    assert 0 <= curve.min() <= curve.max() < 65536
+    return curve.astype("uint16")
+
+def record(path, index):
+    wall, core = segments(path)
+    v = cv.GaussianBlur(cv.imread(str(path), cv.IMREAD_UNCHANGED), (5,5), .94)
+    return (wall, core)[index], v
+
+
+def render(image, occupied, orientation, origin, turned=False):
+    # Sample the same measured material and its support in a single coordinate
+    # system. A physical turnover exchanges both the y and the z directions.
+    from scipy.ndimage import affine_transform, gaussian_filter
+    pixel_map = 2.0 * orientation.T[::-1, ::-1]
+    start = origin[::-1] - pixel_map @ np.array([125., 125.])
+    def sample(v):
+        return affine_transform(gaussian_filter(v.astype("f"), 1.15),
+                                pixel_map, offset=start, output_shape=(251, 251),
+                                order=3, mode="constant")
+    levels = range(2,-1,-1) if turned else range(3)
+    row = []
+    for level in levels:
+        data = sample(image[level] * occupied[level])
+        row.append(np.clip(np.rint(3600 * data), 0, 255).astype("uint8"))
+    return np.hstack(row)
 
 
 def check():
     truth = {}
+    profiles = {}
     for info in src["files"]:
         n = info["specimen"]
         folder = raw/f"Walnut{n}"/"Reconstructions"
         if not folder.is_dir():
             folder = raw/f"W{n}"/f"Walnut{n}"/"Reconstructions"
-        for fn,digest in info["inputs"].items():
-            assert sha(folder/fn)==digest
+        for fn, digest in info["inputs"].items():
+            assert sha(folder/fn) == digest
         def planes(pos):
-            return np.stack([segments(folder/f"fdk_pos{pos}_{z:06d}.tiff")[int(pos==3)]
-                             for z in (200,250,300)])
-        shell, kernel = planes(1), planes(3)
+            parts = [record(folder/f"fdk_pos{pos}_{z:06d}.tiff", int(pos==3))
+                     for z in (200,250,300)]
+            return tuple(map(np.stack, zip(*parts)))
+        def compare(view, family, label):
+            dest = assets/family/(label+".png")
+            expected = cv.imread(str(dest), 0)
+            assert expected is not None and expected.shape == view.shape
+            assert np.abs(view.astype(int)-expected).max() <= 1, label
+            for v in np.hsplit(view,3):
+                assert not v[[0,-1]].any() and not v[:,[0,-1]].any()
+        (shell, wall), (kernel, tissue) = planes(1), planes(3)
         spin = src["plan"]["clockwise"][n-1]
-        orig = center(shell)
-        compare(shell,matrix(spin),matrix(spin)@orig,info["shell"],"shells",80)
-        side, angle, offset = split(kernel)
-        rot = matrix(-angle)
-        x0 = (rot @ (center(kernel)-orig))[0]+offset
+        compare(render(wall, shell, matrix(spin), center(shell)), "shells", info["shell"])
+        # The radial check uses intact position-1 tissue, not the two
+        # transformed position-3 fragments shown to the solver.
+        intact = np.stack([np.logical_or(*segments(folder/f"fdk_pos1_{z:06d}.tiff"))
+                           for z in (200,250,300)])
+        profiles[info["shell"]] = radial_record(render(wall, intact, matrix(spin), center(shell)))
+        side, angle, _ = split(kernel)
         for sign, label in zip((1,-1), info["pieces"]):
-            part = kernel & (side*sign>4)
-            z, y, x = np.nonzero(part)
-            y0 = (rot @ (np.array([x.mean(),y.mean()])-orig))[1]
-            compare(part,sign*rot,sign*(rot@orig+[x0,y0]),label,"pieces",128)
-            truth[label] = [info["shell"],round((angle+spin+(180 if sign<0 else 0))%360,6)]
+            part = kernel & (side*sign > 4)
+            _, y, x = np.nonzero(part)
+            origin = np.array([x.mean(), y.mean()])
+            turn, phi = src["plan"]["display"][label]
+            f = np.diag([1, 1-2*turn])
+            display = matrix(phi) @ f @ (sign * matrix(-angle))
+            compare(render(tissue, part, display, origin, turn), "pieces", label)
+            yaw = (spin + angle + (180 if sign < 0 else 0) - (1-2*turn)*phi) % 360
+            yaw = round(yaw, 6) % 360
+            assert np.allclose(matrix(yaw) @ f @ display, matrix(spin), atol=1.e-7)
+            truth[label] = [info["shell"], turn, yaw]
+    expected = cv.imread(str(assets/"profiles.png"), cv.IMREAD_UNCHANGED)
+    rays = np.stack([profiles[key] for key in sorted(profiles)])
+    assert expected.dtype == np.uint16 and rays.shape == expected.shape == (42,179)
+    assert np.abs(rays.astype(int)-expected).max() <= 1
     assert truth == recorded
-    print("252 source sections, 126 masks, 84 parent IDs and orientations agree.")
+    print("252 CT sections, 126 triptychs, 42 radial records and 84 parent, face and angle labels agree.")
 
 
 if __name__ == "__main__":

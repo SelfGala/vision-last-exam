@@ -1,0 +1,68 @@
+{
+  "model": "GPT-6.3 Astra",
+  "effort": "xhigh",
+  "harness": "codex-cli 0.180.0-alpha.5.1 on Windows",
+  "fresh_context": true,
+  "code_execution": true,
+  "web_search": 0,
+  "start_utc": "2027-01-01T01:01:48+00:00",
+  "end_utc": "2027-01-01T01:17:13+00:00",
+  "input_revision": "22c1a14edcac88a6a374b68a72c524b71da736bb",
+  "manifest_sha256": "50336917a1be6d9a77f22f199b64cd5d4b790f8e7f9324c1b39c4e5300ef66ca",
+  "input_files_checked": 127,
+  "inputs_unchanged": true,
+  "verifier_sha256": "aa0beab3f3e6b4ba3c171259ad2bcfb61a5783de553d4cdc0210ba14407342be",
+  "answer_sha256": "f2c037bf2a480b812aaef0da4eeb9a62db14e9de562cae8ebc3daaeb99263bd4",
+  "network": "Windows MXC, outbound networking disabled for commands and their children. Web search, memory, app tools, subagents and escalation disabled.",
+  "cli_args": [
+    "--ignore-user-config",
+    "--no-read-memories",
+    "--no-subagents",
+    "--web-search",
+    "disabled",
+    "--sandbox",
+    "workspace-write",
+    "-c",
+    "windows.sandbox=\"mxc\"",
+    "-c",
+    "approval_policy=\"never\"",
+    "-c",
+    "sandbox_workspace_write.network_access=false",
+    "-c",
+    "features.apps=false",
+    "--ephemeral",
+    "--json",
+    "--skip-git-repo-check",
+    "--model",
+    "gpt-6.3-astra",
+    "--effort",
+    "xhigh"
+  ],
+  "probe_before_inputs": {
+    "python": "import os,socket; assert os.getenv('CODEX_SANDBOX_NETWORK_DISABLED')=='1'; s=socket.socket(); s.settimeout(3); e=s.connect_ex(('1.1.1.1',443)); s.close(); print('ISOLATION',os.getenv('CODEX_SANDBOX_NETWORK_DISABLED'),e); assert e==10013",
+    "exit_code": 0,
+    "stdout": "ISOLATION 1 10013",
+    "result": "WSAEACCES (10013), TCP connection denied."
+  },
+  "user_turns": 1,
+  "tool_calls": {
+    "exec": 69,
+    "view_image": 33
+  },
+  "token_usage": {
+    "input_tokens": 6122347,
+    "cached_input_tokens": 5963107,
+    "output_tokens": 34903
+  },
+  "reward": 1,
+  "detail": {
+    "correct": 84,
+    "total": 84,
+    "shells": 84,
+    "max_deg_on_matched": 2.074174
+  },
+  "misses": [],
+  "capacity_satisfied": true,
+  "answer_file": "isolated.json",
+  "method": "Cut-edge analysis, geometric fitting across three sections and global assignment."
+}

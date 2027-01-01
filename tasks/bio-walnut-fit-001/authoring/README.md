@@ -1,41 +1,72 @@
-# Can you put 84 walnut halves back in their own shells?
+# Which way does a loose walnut half go back in?
 
-## Where the decision changes
+## Why five shells change together
 
-Independent best-shell choices recover 23 of 84 pieces. Respecting capacity alone gives 69. Picking the best pair for each shell independently gives the right two halves for only 16 shells. The reference constrains the halves to lie on opposite sides of a shared cut plane and assigns every half once. With the delivered masks, the minimum unused reduced cost is 0.92377 and the smallest increase for rotating a chosen pair outside the allowed angle is 7.4568 cost units.
+Look at [S31](../environment/assets/shells/S31.png). With [K52](../environment/assets/pieces/K52.png) already in place, [K82](../environment/assets/pieces/K82.png) fits better than [K61](../environment/assets/pieces/K61.png) on both the collision and radial terms. Yet [S01](../environment/assets/shells/S01.png) needs K82. Following that displacement through the other shells changes five pairs.
 
-Each triptych shows the shell walls and internal partitions at three heights, or the corresponding sections of one kernel half. Rotate and translate the halves together about a shared cut plane, penalizing clashes with the shell, its partitions and the exterior. Each shell takes one pair and every piece must be used once. A dual check gives a unique cover among 146,412 triples on the 3° grid, with all 84 orientations within 2.58° of their recorded angles under a 10° gate.
+| Shell | Minimum total collision | Minimum joint cost |
+| --- | --- | --- |
+| S31 | K52 + K82 | K52 + K61 |
+| S01 | K54 + K66 | K66 + K82 |
+| S24 | K19 + K72 | K54 + K72 |
+| S03 | K32 + K35 | K19 + K32 |
+| S23 | K57 + K61 | K35 + K57 |
 
-## Source and labels
+Across these five shells the collision cost increases from 22.44 to 29.20, but the radial mismatch drops from 1,195.65 to 339.90. After scaling each term by its median over all candidate triples, the total falls from **1.590 to 1.109**. The [diagnostic](diagnostic.json) lists the pairs and component sums.
 
-Two CT acquisitions of every one of the 42 CWI specimens supply the shell and kernel masks. The specimen IDs and the recorded digital split and rotation transforms give the answers.
+## From the images to an assembly
 
-Use all 42 specimens and the parallel reconstructed slices 200, 250 and 300, at a source pitch of 0.1 mm. Extract walls and internal septa from FDK position 1 and edible tissue from position 3. Search a plane through the kernel that cuts little tissue while balancing the sides. Digitally omit a strip about 0.8 mm wide, put both cut faces on the vertical midline and recenter each piece vertically. Rotate the shell as a unit. The delivery pitch is 0.2 mm. Shell occupancy is thresholded at 80/255 and kernel occupancy at 128/255.
+Each [kernel image](../environment/assets/pieces/K52.png) has three registered sections. Look for a common supporting line along the exposed cut at all three heights. The [solver](../solution/compute.py) interpolates threshold crossings and measures straight boundary support near that line. It puts the kerf midpoint 2 px beyond the cut edge.
 
-[Zenodo](https://doi.org/10.1038/s41597-019-0235-y) · `2686726,2686971,2687387,2687635,2687897,2688112` · CC-BY-4.0. See `../NOTICE` for credits and `source.json` for the source records.
+For each shell and pair, try both faces of each piece. Turning a piece over flips each panel vertically and exchanges the two outer panels. The two inward normals must point in opposite directions and the signed offsets of the cut plane must be opposite. Each half can slide along the plane. A 3° search minimizes intersection with walls, partitions and the exterior across the three sections on a 0.4 mm grid.
 
-## Measurement checks
+Now check the fit against [profiles.png](../environment/assets/profiles.png). It records the intact tissue summed over all three heights at each radius from the shell centre. The radial sum removes the absolute rotation angle and the section order. It still constrains which pieces can share the observed distribution of material at a given offset. Compare the reassembled wall and both halves to that row by mean squared error. Divide each cost by its median across the 146,412 proposed triples, add the two terms and select one pair per shell with every piece used once.
 
-The first grayscale version retained interpolation cues. That blind solver read grid orientation and cut edges. The current files are one-bit masks with new IDs. Repeating the geometric fit with 2°, 3° and 4° search steps recovers every shell. The uniqueness check applies to the stated discrete fit. The source transforms independently specify the continuous target.
+## What is identifiable
 
-## Independent evaluation
+| Decision rule | Result |
+| --- | ---: |
+| Best shell per piece | 20/84 shell IDs |
+| Two slots per shell, no shared cut | 65/84 shell IDs |
+| Best pair per shell, ignoring reuse | 39/42 pairs |
+| Global cover by collisions alone | 79/84 placements |
+| Global cover by radial mismatch at the fitted poses | 82/84 placements |
+| Global cover by both terms | 84/84 placements |
 
-GPT-6.3 Astra xhigh received the prompt and assets in a fresh context with offline instructions (`web_search = 0`). 84/84, worst angle error 2.85°. The model compared the three sections, checked cut-edge patterns and tested reversed orientations. Allowing two independent pieces per shell gets 69/84.
+The two single-term covers fail differently. Collision alone displaces five pieces. Scoring the geometric poses by the radial term alone exchanges K61 and K83. Halving the radial weight changes six assignments (78/84). Equal and double weights both give 84/84.
 
-A separate context received only the ten task prompts. This answer scored 0.
+The [certificate](diagnostic.json) assigns a price to each shell and each half. For every selected triple the three prices sum to its joint cost. All unused triples cost at least 0.0201 more than their price sums at equal weight. Any other complete cover uses all the same prices and at least one unused triple, so it costs strictly more. The equal and double weight certificates share the same cover and interpolate over that entire interval.
 
-`runs.json` records the evaluations. `visual.json` and `text.json` are the answers scored by the verifier. `iterations.json` records all 2 tested versions of this idea, each with one successful visual run.
+For each selected triple, [diagnostic.py](diagnostic.py) also checks every sampled orientation, cut offset and face after minimizing the slide along the cut. Forcing a wrong face raises the collision cost by at least 2.55. Keeping the correct faces but missing either orientation by more than 10° raises it by at least 5.56. These margins refer to the discrete geometric search.
 
-## Reproduce
+The shortest of the 84 maximum section spans is 88.14 px on [K55](../environment/assets/pieces/K55.png). Moving each end by one pixel gives an angular scale of about 1.30°. The half-step of the angular search is 1.5°. The original 10° tolerance also accommodates differences between CT acquisitions and uncertainty in the cut direction. The largest observed angular error is 3.902°.
 
-From the task root use Python 3.11 with NumPy, SciPy and OpenCV.
+## Source records
+
+All 42 walnuts in the [CWI collection](https://doi.org/10.1038/s41597-019-0235-y) are used. The six Zenodo records and CC BY 4.0 attribution are in [NOTICE](../NOTICE). [source.json](source.json) gives the recorded specimen IDs, hashes for all 252 source slices and the display transforms. The shell identity comes from the specimen ID. Face and angle come from inverting the recorded transform for each piece.
+
+Use FDK positions 1 and 3 at indices 200, 250 and 300, spaced 5 mm apart. Position 1 supplies the wall and the radial record of the intact foreground. Position 3 supplies the kernel. Choose a plane that crosses little tissue while keeping the halves roughly balanced. Omit a strip about 0.8 mm across. Centre each half independently, apply the recorded turnover and spin, and shuffle the IDs. The grayscale triptychs retain measured attenuation at 0.2 mm per pixel. The [source check](reconcile.py) rebuilds the images, profiles and labels from the original files.
+
+## Blind evaluation
+
+In a fresh session GPT-6.3 Astra xhigh placed 84/84 halves correctly, including all shell IDs and face choices. The largest angular error was 2.67° (reward 1). It used the cut edges, partitions and radial totals together, checking other sections where the fit in S26 and S31 still showed local overlap.
+
+The model had local Python. Windows MXC blocked outbound access for tool processes and their children (`sandbox_workspace_write.network_access=false`). Web search and escalation were disabled. A Python TCP probe returned `WSAEACCES` (10013) before the model read the inputs.
+
+The [frozen record](frozen.json) binds the input manifest, verifier, labels and [image reconstruction](reconstruction.json) to this trial. [Run records](runs.json) give the command settings, blocked connection probe and scores. The [predictions](visual.json) are the submitted JSON. A deterministic control using only the ID ranges gets 3 shell IDs right. Ordering by PNG byte count gets one. Neither places a piece correctly.
+
+[Earlier trials](iterations.json) include a grayscale pilot, the previous submission with aligned cuts and an intermediate free-pose version with a directional column profile. All four earlier runs passed. The column profile preserved information about the direction of the cut, and the additional full reconstruction was unusually smooth on S42. The current radial record uses the same two FDK acquisitions for all specimens. It preserves the original three heights, 42 specimens and 10° gate.
+
+## Reproduction
+
+From the task directory, use Python 3.11 with NumPy, SciPy and OpenCV.
 
 ```sh
 python authoring/check.py
 python authoring/diagnostic.py
-python authoring/reconcile.py "PATH_TO_SOURCE"
+python authoring/reconcile.py PATH_TO_SOURCE
 ```
 
-The first command checks the frozen inputs and verifier, including both saved predictions. The second reproduces the comparison in `diagnostic.json`. For the last command, set `PATH_TO_SOURCE` to the common parent of the extracted Walnut1 through Walnut42 directories. The source check reads the public records independently of the visual solver.
+The first command checks the distributed files, verifier boundaries, saved answers and earlier predictions. The second rebuilds the fits, ablations and certificate from the PNGs before opening the labels to grade them. Only the last command needs the original Walnut1 through Walnut42 directories. It also accepts a parent containing W1/Walnut1 through W42/Walnut42.
 
-To run the solver, copy `environment/assets` to an empty work directory, set `VLE_WORKSPACE_DIR` to that copy and run `python solution/compute.py`. The solver writes `answer.json` there. The verifier compares it with `tests/gt.json`. 1 if all 84 shell IDs are correct and circular angle errors are at most 10 degrees each. Otherwise 0.
+For the image-only solution, copy `environment/assets` to an empty directory, set `VLE_WORKSPACE_DIR` to that directory and run `python solution/compute.py`. The script writes `answer.json` in the copy.

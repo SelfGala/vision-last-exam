@@ -24,7 +24,7 @@ def fingerprints():
     actual = {x.relative_to(ASSETS).as_posix():sha(x) for x in ASSETS.rglob("*") if x.is_file()}
     actual["instruction.md"] = sha(ROOT / "instruction.md")
     assert actual == expected
-    assert sha(HERE/"manifest.json") == load(HERE/"runs.json")["visual"]["manifest"]
+    assert sha(HERE/"manifest.json") == load(HERE/"runs.json")["visual"]["manifest_sha256"]
     return len(actual)-1
 
 
@@ -46,9 +46,12 @@ def check():
         cases.append((bad,0))
 
     for delta, ok in [(10,1),(10.000001,0),(-10,1),(-10.000001,0)]:
-        q = {k:[v[0],round((v[1]+delta)%360,6)] for k,v in gold.items()}
+        q = {k:[v[0],v[1],round((v[2]+delta)%360,6)] for k,v in gold.items()}
         cases.append((json.dumps(q),ok))
-    for value in (["S00",0],[gold[a][0],True],[gold[a][0],360],gold[a]+[1]):
+    shell, flip, yaw = gold[a]
+    for value in (["S00", flip, yaw], [shell, 1-flip, yaw], [shell, 2, yaw],
+                  [shell, bool(flip), yaw], [shell, flip, True], [shell, flip, 360],
+                  [shell, flip, -.01], [shell, str(flip), yaw], [shell, yaw], gold[a]+[1]):
         q = clone()
         q[a] = value
         cases.append((json.dumps(q),0))
@@ -61,11 +64,63 @@ def check():
             except (ValueError, TypeError, KeyError, ArithmeticError, RecursionError):
                 got = 0
             assert got == expected, (i, expected, got)
-    for key, score in (("visual",1),("text",0)):
-        assert bench["grade"](HERE / (key+".json"))[0] == score
-    print(json.dumps({"input_files":fingerprints(), "verifier_checks":len(cases)+2,
-                      "visual":1, "prompt_only":0}))
+    print(json.dumps({"input_files":fingerprints(), "verifier_checks":len(cases)}))
+
+
+def check_trials():
+    runs = load(HERE / "runs.json")
+    controls = runpy.run_path(str(HERE / "nonvisual.py"))
+    controls["verify_headers"](ASSETS)
+    assert controls["prompt_only"]() == load(HERE / "text.json")
+    assert controls["byte_size"](ASSETS) == load(HERE / "metadata.json")
+    assert runs["visual"]["manifest_sha256"] == hashlib.sha256(
+        (HERE / "manifest.json").read_bytes()).hexdigest()
+    assert runs["visual"]["verifier_sha256"] == hashlib.sha256(
+        (ROOT / "tests" / "evaluate.py").read_bytes()).hexdigest()
+    results = {}
+    for key in ("visual", "text", "metadata"):
+        row = runs[key]
+        path = HERE / row["answer_file"]
+        assert hashlib.sha256(path.read_bytes()).hexdigest() == row["answer_sha256"]
+        reward, detail = bench["grade"](path)
+        assert reward == row["reward"] and detail == row["detail"]
+        results[key] = {"reward": reward, **detail}
+    assert results["text"]["reward"] == results["metadata"]["reward"] == 0
+
+    # Keep the submitted version 2 and its two predictions independently replayable.
+    old = HERE / "history"
+    legacy = runpy.run_path(str(old / "evaluate.py"))
+    for key, record in runs["previous"].items():
+        path = old / record["answer_file"]
+        assert hashlib.sha256(path.read_bytes()).hexdigest() == record["answer_sha256"]
+        reward, detail = legacy["grade"](path)
+        assert reward == record["reward"] and detail == record["detail"]
+        results["previous_" + key] = {"reward": reward, **detail}
+    column = old / "column"
+    pilot = load(column / "run.json")
+    answer = column / pilot["answer_file"]
+    assert hashlib.sha256(answer.read_bytes()).hexdigest() == pilot["answer_sha256"]
+    assert hashlib.sha256((column / "manifest.json").read_bytes()).hexdigest() == pilot["manifest_sha256"]
+    earlier = load(column / "manifest.json")
+    current = load(HERE / "manifest.json")
+    assert set(current) == set(earlier)
+    assert sorted(k for k in current if current[k] != earlier[k]) == ["instruction.md", "profiles.png"]
+    for k in ("instruction.md", "profiles.png"):
+        assert hashlib.sha256((column / k).read_bytes()).hexdigest() == earlier[k]
+    reward, detail = bench["grade"](answer)
+    assert reward == pilot["reward"] and detail == pilot["detail"]
+    results["column_profile"] = {"reward": reward, **detail}
+    locked = load(HERE / "frozen.json")
+    names = {"prompt": ROOT/"instruction.md", "manifest": HERE/"manifest.json",
+             "verifier": ROOT/"tests"/"evaluate.py", "truth": ROOT/"tests"/"gt.json",
+             "source": HERE/"source.json", "evidence": HERE/locked["evidence_file"]}
+    assert all(hashlib.sha256(path.read_bytes()).hexdigest() == locked[k] for k,path in names.items())
+    reward, detail = bench["grade"](names["evidence"])
+    assert reward == 1 and detail == locked["detail"]
+    results["reconstruction"] = {"reward": reward, **detail}
+    return results
 
 
 if __name__ == "__main__":
     check()
+    print(json.dumps(check_trials(), indent=2))

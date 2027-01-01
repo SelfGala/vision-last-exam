@@ -1,0 +1,19 @@
+{
+  "time": "2027-01-01T01:46:26+00:00",
+  "manifest": "54c710b6b7c1a62c1bf0825d652185677cf09d14ba9dcf20d47876aefb247ae0",
+  "prompt": "2ba3101aab8e33d93b134cec387840311a1685c2f2943379218f0cdcbdc9b663",
+  "source": "dce54bda772e995921acd9a9dc3760fa24087dadbc35d18dedc1aa0e62b1f3d3",
+  "truth": "8ff03e0240e0f17242f7d60e9bfc921ebcaebdd864d2f947c34137e1adf29cbf",
+  "verifier": "6231cdd40b3a4e43d3c6426ec198bba0455220a81aca18002b9825aa20dae926",
+  "evidence": "e5ac19561d8e104ece0c4dbb23f9fb3d7f7fa6b460cd5450870b46876a91715f",
+  "reward": 1,
+  "detail": {
+    "correct": 84,
+    "total": 84,
+    "shells": 84,
+    "faces": 84,
+    "shell_and_face": 84,
+    "max_deg_on_matched": 3.902042
+  },
+  "evidence_file": "reconstruction.json"
+}
