@@ -101,5 +101,28 @@
     "version": 4,
     "inputs": "Free poses with a radial total over three sections, no angular or height labels.",
     "submitted_inputs": true
+  },
+  {
+    "time": "2027-01-01T03:33:26+00:00",
+    "manifest": "54c710b6b7c1a62c1bf0825d652185677cf09d14ba9dcf20d47876aefb247ae0",
+    "model": "GPT-6.3 Astra",
+    "effort": "high",
+    "web_search": 0,
+    "code_execution": true,
+    "isolation": "Windows MXC, command networking disabled and probe rejected (10013).",
+    "answer_file": "high.json",
+    "answer_sha256": "20d02b04d34f75222167ff62acc5a236b100f65ea5dda3123361e685c885d59d",
+    "reward": 1,
+    "detail": {
+      "correct": 84,
+      "total": 84,
+      "shells": 84,
+      "faces": 84,
+      "shell_and_face": 84,
+      "max_deg_on_matched": 2.618118
+    },
+    "version": 4,
+    "inputs": "Free poses with a radial total over three sections, no angular or height labels.",
+    "submitted_inputs": true
   }
 ]

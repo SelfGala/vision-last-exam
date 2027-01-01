@@ -71,7 +71,93 @@
     "fully_correct_shells": 42,
     "capacity_satisfied": true,
     "answer_file": "visual.json",
-    "method": "The model matched the radial totals, cut edges and CT partitions. It cross-checked S26 and S31 against the remaining sections and radial measurements where local overlaps persisted."
+    "method": "The model matched the radial totals, cut edges and CT partitions. It cross-checked S26 and S31 against the remaining sections and radial measurements where local overlaps persisted.",
+    "rms_deg_on_matched": 0.657951,
+    "worst_piece_ids": [
+      "K53"
+    ],
+    "session_seconds": 579,
+    "harness_prompt_sha256": "82fd6f9bbfaf0593e104fb21e49e8071086604d8eba40e080e6ed54d7d88cd31"
+  },
+  "high": {
+    "model": "GPT-6.3 Astra",
+    "effort": "high",
+    "harness": "codex-cli 0.180.0-alpha.5.1 on Windows",
+    "fresh_context": true,
+    "code_execution": true,
+    "web_search": 0,
+    "start_utc": "2027-01-01T03:33:26+00:00",
+    "end_utc": "2027-01-01T03:39:03+00:00",
+    "manifest_sha256": "54c710b6b7c1a62c1bf0825d652185677cf09d14ba9dcf20d47876aefb247ae0",
+    "input_files_checked": 128,
+    "inputs_unchanged": true,
+    "verifier_sha256": "6231cdd40b3a4e43d3c6426ec198bba0455220a81aca18002b9825aa20dae926",
+    "answer_sha256": "20d02b04d34f75222167ff62acc5a236b100f65ea5dda3123361e685c885d59d",
+    "network": "Windows MXC, outbound networking disabled for commands and their children. Web search, memory, app tools, subagents and escalation disabled.",
+    "cli_args": [
+      "--ignore-user-config",
+      "--no-read-memories",
+      "--no-subagents",
+      "--web-search",
+      "disabled",
+      "--sandbox",
+      "workspace-write",
+      "-c",
+      "windows.sandbox=\"mxc\"",
+      "-c",
+      "approval_policy=\"never\"",
+      "-c",
+      "sandbox_workspace_write.network_access=false",
+      "-c",
+      "features.apps=false",
+      "--ephemeral",
+      "--json",
+      "--skip-git-repo-check",
+      "--model",
+      "gpt-6.3-astra",
+      "--effort",
+      "high"
+    ],
+    "probe_before_inputs": {
+      "python": "import os,socket; assert os.getenv('CODEX_SANDBOX_NETWORK_DISABLED')=='1'; s=socket.socket(); s.settimeout(3); e=s.connect_ex(('1.1.1.1',443)); s.close(); print('ISOLATION',os.getenv('CODEX_SANDBOX_NETWORK_DISABLED'),e); assert e==10013",
+      "exit_code": 0,
+      "stdout": "ISOLATION 1 10013",
+      "result": "WSAEACCES (10013), TCP connection denied."
+    },
+    "user_turns": 1,
+    "tool_calls": {
+      "exec": 28,
+      "view_image": 18
+    },
+    "token_usage": {
+      "input_tokens": 1382367,
+      "cached_input_tokens": 1300420,
+      "output_tokens": 11427
+    },
+    "reward": 1,
+    "detail": {
+      "correct": 84,
+      "total": 84,
+      "shells": 84,
+      "faces": 84,
+      "shell_and_face": 84,
+      "max_deg_on_matched": 2.618118
+    },
+    "misses": [],
+    "reassigned_shells": {},
+    "flag_errors": [],
+    "rejected_by_angle_only": [],
+    "frozen_utc": "2027-01-01T01:46:26+00:00",
+    "fully_correct_shells": 42,
+    "capacity_satisfied": true,
+    "answer_file": "high.json",
+    "method": "The model matched radial profiles, cut geometry and CT partitions.",
+    "rms_deg_on_matched": 0.80235,
+    "worst_piece_ids": [
+      "K71"
+    ],
+    "session_seconds": 337,
+    "harness_prompt_sha256": "82fd6f9bbfaf0593e104fb21e49e8071086604d8eba40e080e6ed54d7d88cd31"
   },
   "text": {
     "method": "ID ranges and the two-per-shell constraint only. Alternating directions and no turnover.",

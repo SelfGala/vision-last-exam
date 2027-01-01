@@ -49,11 +49,16 @@ Use FDK positions 1 and 3 at indices 200, 250 and 300, spaced 5 mm apart. Positi
 
 ## Blind evaluation
 
-In a fresh session GPT-6.3 Astra xhigh placed 84/84 halves correctly, including all shell IDs and face choices. The largest angular error was 2.67° (reward 1). It used the cut edges, partitions and radial totals together, checking other sections where the fit in S26 and S31 still showed local overlap.
+Two fresh Codex CLI sessions ran GPT-6.3 Astra on the same [inputs](manifest.json), once at each effort level. Each session had local Python and image tools. Windows MXC blocked outbound access for commands and their child processes (`sandbox_workspace_write.network_access=false`). Web search and escalation were disabled. Before reading the inputs, each session ran a Python TCP probe and received `WSAEACCES` (10013).
 
-The model had local Python. Windows MXC blocked outbound access for tool processes and their children (`sandbox_workspace_write.network_access=false`). Web search and escalation were disabled. A Python TCP probe returned `WSAEACCES` (10013) before the model read the inputs.
+| Effort and raw answer | Placements | Complete walnuts | Maximum error | RMS error | Reward |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [High](high.json) | 84/84 | 42/42 | 2.62° (K71) | 0.80° | 1 |
+| [xhigh](visual.json) | 84/84 | 42/42 | 2.67° (K53) | 0.66° | 1 |
 
-The [frozen record](frozen.json) binds the input manifest, verifier, labels and [image reconstruction](reconstruction.json) to this trial. [Run records](runs.json) give the command settings, blocked connection probe and scores. The [predictions](visual.json) are the submitted JSON. A deterministic control using only the ID ranges gets 3 shell IDs right. Ordering by PNG byte count gets one. Neither places a piece correctly.
+Both runs recovered all shell IDs and turnover flags. Both used the radial totals, cut geometry and CT partitions. The xhigh run checked other sections where S26 and S31 showed local overlap. Both recovered the five pairs in the opening example. RMS summarizes the angular errors. The verifier applies the 10° limit to each half.
+
+The [run records](runs.json) include command settings, isolation probes, input and answer hashes, timing and tool counts. The [frozen record](frozen.json) identifies the manifest, verifier, labels and [image reconstruction](reconstruction.json) used for both trials. A control using only the ID ranges gets three shell IDs right. Ordering by PNG byte count gets one. Neither places a piece correctly.
 
 [Earlier trials](iterations.json) include a grayscale pilot, the previous submission with aligned cuts and an intermediate free-pose version with a directional column profile. All four earlier runs passed. The column profile preserved information about the direction of the cut, and the additional full reconstruction was unusually smooth on S42. The current radial record uses the same two FDK acquisitions for all specimens. It preserves the original three heights, 42 specimens and 10° gate.
 

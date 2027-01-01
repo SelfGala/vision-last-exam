@@ -67,24 +67,47 @@ def check():
     print(json.dumps({"input_files":fingerprints(), "verifier_checks":len(cases)}))
 
 
+def check_visual(row, current, path):
+    assert row["manifest_sha256"] == hashlib.sha256((HERE / "manifest.json").read_bytes()).hexdigest()
+    assert row["verifier_sha256"] == hashlib.sha256((ROOT / "tests" / "evaluate.py").read_bytes()).hexdigest()
+    record, = [item for item in current if item["answer_file"] == path.name]
+    assert record["manifest"] == row["manifest_sha256"]
+    for field in ("effort", "answer_sha256", "reward", "detail"):
+        assert record[field] == row[field]
+
+    gold = bench["load"](ROOT / "tests" / "gt.json")
+    pred = bench["load"](path)
+    errors = {}
+    for piece, (shell, face, angle) in gold.items():
+        if pred[piece][:2] == [shell, face]:
+            delta = abs(pred[piece][2] - angle)
+            errors[piece] = min(delta, 360 - delta)
+    rms = (sum(x*x for x in errors.values()) / len(errors)).sqrt()
+    assert abs(float(rms) - row["rms_deg_on_matched"]) <= 0.0000005
+    assert sorted(k for k, v in errors.items() if v == max(errors.values())) == row["worst_piece_ids"]
+    failed = {gold[k][0] for k in gold if k not in errors or errors[k] > 10}
+    assert len({g[0] for g in gold.values()} - failed) == row["fully_correct_shells"]
+
+
 def check_trials():
     runs = load(HERE / "runs.json")
     controls = runpy.run_path(str(HERE / "nonvisual.py"))
     controls["verify_headers"](ASSETS)
     assert controls["prompt_only"]() == load(HERE / "text.json")
     assert controls["byte_size"](ASSETS) == load(HERE / "metadata.json")
-    assert runs["visual"]["manifest_sha256"] == hashlib.sha256(
-        (HERE / "manifest.json").read_bytes()).hexdigest()
-    assert runs["visual"]["verifier_sha256"] == hashlib.sha256(
-        (ROOT / "tests" / "evaluate.py").read_bytes()).hexdigest()
     results = {}
-    for key in ("visual", "text", "metadata"):
+    current = [row for row in load(HERE / "iterations.json") if row["submitted_inputs"]]
+    assert len(current) == 2
+    for key in ("visual", "high", "text", "metadata"):
         row = runs[key]
         path = HERE / row["answer_file"]
         assert hashlib.sha256(path.read_bytes()).hexdigest() == row["answer_sha256"]
         reward, detail = bench["grade"](path)
         assert reward == row["reward"] and detail == row["detail"]
         results[key] = {"reward": reward, **detail}
+        if key in ("visual", "high"):
+            check_visual(row, current, path)
+    assert runs["visual"]["harness_prompt_sha256"] == runs["high"]["harness_prompt_sha256"]
     assert results["text"]["reward"] == results["metadata"]["reward"] == 0
 
     # Keep the submitted version 2 and its two predictions independently replayable.
