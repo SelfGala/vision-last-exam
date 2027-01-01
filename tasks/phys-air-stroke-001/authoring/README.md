@@ -1,0 +1,54 @@
+# A sweep across the palm
+
+A listener on the midline sees the focus twice on every round trip. A listener on one side sees a single visit. Those two clocks are easy to confuse in the presence of a wake. Figure 7D and the accompanying [human hand results](https://pmc.ncbi.nlm.nih.gov/articles/PMC9977172/) describe a crossing every 8 ms and a complete cycle every 16 ms.
+
+## Independent key
+
+[Reardon and colleagues](https://doi.org/10.5281/zenodo.7686561) recorded an ultrasound focus travelling on a zigzag over the same hand. The file names label the drive conditions in the deposit README. A is 4 m/s from fingertip towards wrist. B is 2 m/s in the other direction. The transverse velocity is ±2.5 m/s across a 20 mm path. One cycle travels 40 mm transversely, giving 2.5 / 0.040 = 62.5 Hz. The goal is to infer the programmed scan, so propagation of a shear wave ahead of or behind the focus is a source of error.
+
+These are two runs of the same device sharing one transverse drive. They are the two files examined in development, in acquisition conditions with opposite directions and different longitudinal speeds. Both were retained. Each contributes the first 180 ms after the reference onset, including all 298 sites and both repetitions. No other hand scans were ranked by reconstruction error.
+
+## What the laser measures
+
+In each source file a 125 kHz scan at each site has a reference channel and a normal velocity channel. Align each trace to the first reference sample above −0.09 V. At B site 70 (zero-based), the second repetition has a flat reference. The onset index for that one trace falls back to zero. Removing that site from B leaves the recovered values unchanged at the displayed precision.
+
+Average the two repetitions, low-pass and decimate by 25. Project the scanner locations on the best-fit plane of the hand and round each position to the nearest mm. All 298 map to distinct pixels. The PNGs store only the measured velocities and the fixed sampling pattern. No trigger channel, pressure command, time annotations or coordinate sidecars are supplied.
+
+## Recovering the stroke
+
+1. Band-pass the velocity traces and divide by each site's median absolute signal. Saturate large excursions to keep a small number of dropouts from dominating the result.
+2. Accumulate arrival votes in t − x/v. Each run shows a coherent sloping ridge. Fit the oblique centre line to the active locations within the travelling strip. Its slope converts column velocity to speed along the hand.
+3. Keep the sign of the transverse distance of each site. Compute its activity-weighted first moment within the strip. Multiplying the two amplitude spectra favours a common repetition rate. Require the two cycles across the hand specified in the question. Slower drift includes differences in sampling density between wrist and fingers.
+
+The public images give **−4.345 m/s, +2.131 m/s and 61.5 Hz**. The next joint peak at 109 Hz is 75.3% of the strongest. At 125 Hz the joint response is just 17.9%. At the two candidate frequencies the signed signal favours 62.5 over 125 by factors of 1.82 in A and 2.98 in B. The strongest raw energy peaks above 12 Hz are 17 and 14 Hz. A global FFT of unsigned activity misses the crossing distinction.
+
+### Simple time and frequency estimates
+
+[shortcuts.py](shortcuts.py) uses the first crossing of a fraction of each site’s maximum to fit arrival time against distance. It estimates the common frequency from the product of the two pooled activity spectra. The [36 settings](shortcuts.json) cover amplitude or power, three smoothing widths, three threshold fractions and two low-frequency cutoffs. None recovers both speeds, and neither the peak nor half its frequency meets the common frequency tolerance.
+
+## Resolution and repeatability
+
+The two reference speeds cover the 215 mm projected length in about 54 and 108 ms. The sampling pitch along the irregular mesh is about 7.4 mm on average to the nearest neighbour. A shift of one site at each end of an effective 160 mm track and a 1 ms shift at its endpoints give a speed uncertainty on the order of 0.4–0.5 m/s for the fast pass. One time step is 0.2 ms. The frequency allowance covers half a Fourier bin over an 80 ms useful interval on the slower sweep (6.25 Hz). Zero padding only interpolates the peaks.
+
+The six single-parameter changes in [controls.json](controls.json) vary frequency band, strip width or station weighting. All meet both tolerances, with 60.0–62.5 Hz recovered. With B site 70 removed, the two single-repetition estimates are (−4.292, 2.134, 60.5) and (−4.415, 2.133, 40.5). The second repetition on its own loses the common frequency. The supplied maps average both, as in the full reconstruction.
+
+## Reproduction
+
+Run from the task directory with Python, NumPy, SciPy and Pillow. Source reconstruction also uses h5py.
+
+~~~sh
+python authoring/rebuild.py SOURCE_DIR output
+python authoring/repeats.py SOURCE_DIR
+python authoring/diagnose.py
+python authoring/shortcuts.py
+VLE_WORKSPACE_DIR=output python solution/compute.py
+VLE_WORKSPACE_DIR=output VLE_LOG_DIR=report python tests/evaluate.py
+~~~
+
+The rebuild verifies the two deposit checksums. The diagnostic uses only the ten published sheets.
+
+## Blind evaluation
+
+The two independent visual runs reported (−4.15, 2.06, 125) and (−4.2, 2.1, 125) on identical inputs. Each recovered both speeds and doubled the cycle frequency. The alternating direction of consecutive passes through the midline separates the cycle from its second harmonic. The independent prompt-only attempt reported (1.5, −1.5, 100), missing all three. All three earned zero. With no auxiliary files the nonvisual agent sees the same information as the prompt-only agent.
+
+Each GPT-6.3 Astra High attempt used a fresh context with local code execution, disabled web search and a Windows MXC workspace sandbox with outbound networking disabled. The agent verified the sandbox flag and WSAEACCES (10013) on an outbound connection probe before reading the task. [runs.json](runs.json) records these checks, hashes, timing and grade for each attempt.
