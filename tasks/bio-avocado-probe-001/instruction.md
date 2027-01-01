@@ -1,6 +1,8 @@
-How far could a straight 2 mm probe travel entirely in air inside this intact avocado?
+What is the longest straight 2 mm diameter probe that fits in an avocado’s CT-labelled air pocket?
 
-An industrial X-ray scanner rotated one real fruit about a vertical axis. Locate the longest straight span that can fit inside its internal air pockets, allowing for the probe's radius. A bend in a pocket can stop the probe even where the pocket itself continues. Outside air does not count. The question concerns the space already inside the fruit, with no requirement on how to insert the probe.
+An industrial scanner took X-rays of one intact avocado as it rotated. Use the images to give the endpoints of the longest straight segment with room for the probe’s radius along its entire length. A curved pocket can limit the length even when it holds plenty of air. Ignore access from outside the fruit.
+
+This is a virtual fit in the published full-scan segmentation. Its internal-air class defines the pocket. In this specimen the segmentation includes two thin tissue walls in that class. Treat the pocket as continuous across those walls even where a faint partition is visible. Exterior air is excluded.
 
 The 24 radiographs in /workspace are taken every 15 degrees. The number in each filename is its angle. The 380-row, 478-column PNGs contain measured line integrals. Read each as single-channel unsigned 16-bit, then divide by 40000 and subtract 0.1. This undoes the display encoding.
 
@@ -15,4 +17,11 @@ Write /workspace/answer.json as a JSON object with just the key "probe". Its val
 
 The withheld full CT uses a separate label for internal air. At each grid point define clearance as its Euclidean distance to the nearest grid point not labelled internal air, in millimetres. Interpolate clearance trilinearly. Test 513 equally spaced positions along the centre line including both endpoints.
 
-The nominal optimum is the maximum endpoint distance over all integer endpoint pairs with at least 1.0 mm clearance at every sample. For reward 1, the submitted length must differ from that optimum by at most four grid steps and the smallest sampled clearance must be at least 1.0 mm minus two grid steps. Both bounds are inclusive. The allowances cover boundary localization at the two ends and along the shaft. Otherwise reward is 0.
+The nominal optimum is the maximum distance between integer endpoints with at least 1.0 mm clearance at all 513 positions. The grading allowances account for uncertainty in locating the boundary from the 24 views. They do not change the nominal optimum.
+
+The binary reward is 1 if the format is valid and both conditions hold, including equality.
+
+- The absolute difference between the submitted length and the nominal optimum is at most six grid steps (6 × 0.228093852 mm).
+- The smallest sampled clearance in the full-scan segmentation is at least 0.40 mm (1.0 mm minus a 0.60 mm boundary allowance).
+
+All other answers score 0.

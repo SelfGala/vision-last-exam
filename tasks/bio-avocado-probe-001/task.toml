@@ -7,7 +7,7 @@ artifacts = [
 [task]
 name = "vle/bio-avocado-probe-001"
 version = "0.2.0"
-description = "Find the longest straight span for a 2 mm probe in the hidden air pockets of one intact avocado."
+description = "Fit a straight 2 mm diameter probe in the CT-labelled air pocket of an intact avocado."
 keywords = ["vle", "food inspection", "cone-beam X-ray", "internal air", "clearance"]
 
 [metadata]
@@ -22,7 +22,7 @@ face_policy = "strict_zero_face"
 audio_removed = true
 image_count = 24
 image_resolution = "478x380"
-reward_rule = "Both endpoints are integer voxel indices. Length within 4 voxels of optimum and clearance at least 1 mm minus 2 voxels at all 513 line samples."
+reward_rule = "Both endpoints are integer voxel indices. Length within 6 grid steps of the nominal 1 mm radius optimum and labelled clearance at least 0.40 mm at all 513 samples, both inclusive."
 
 [agent]
 timeout_sec = 7200

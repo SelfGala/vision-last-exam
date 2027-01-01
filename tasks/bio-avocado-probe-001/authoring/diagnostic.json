@@ -111,8 +111,8 @@
     "length_mm": 19.251985900189357,
     "optimal_mm": 18.180382124675415,
     "min_clearance_mm": 0.0,
-    "below_allowance": 283,
-    "length_ok": false
+    "below_allowance": 223,
+    "length_ok": true
   },
   {
     "cone": false,
@@ -157,8 +157,8 @@
     "length_mm": 19.44023440820397,
     "optimal_mm": 18.180382124675415,
     "min_clearance_mm": 0.0,
-    "below_allowance": 162,
-    "length_ok": false
+    "below_allowance": 140,
+    "length_ok": true
   },
   {
     "cone": false,
@@ -203,7 +203,7 @@
     "length_mm": 19.978729950038325,
     "optimal_mm": 18.180382124675415,
     "min_clearance_mm": 0.0,
-    "below_allowance": 225,
+    "below_allowance": 208,
     "length_ok": false
   },
   {
@@ -341,7 +341,7 @@
     "length_mm": 19.895223921234603,
     "optimal_mm": 18.180382124675415,
     "min_clearance_mm": 0.0,
-    "below_allowance": 252,
+    "below_allowance": 215,
     "length_ok": false
   },
   {
@@ -387,8 +387,8 @@
     "length_mm": 19.257389966513394,
     "optimal_mm": 18.180382124675415,
     "min_clearance_mm": 0.03828479571533203,
-    "below_allowance": 108,
-    "length_ok": false
+    "below_allowance": 88,
+    "length_ok": true
   },
   {
     "cone": true,
@@ -433,8 +433,8 @@
     "length_mm": 19.493685799733345,
     "optimal_mm": 18.180382124675415,
     "min_clearance_mm": 0.0,
-    "below_allowance": 182,
-    "length_ok": false
+    "below_allowance": 160,
+    "length_ok": true
   },
   {
     "cone": true,

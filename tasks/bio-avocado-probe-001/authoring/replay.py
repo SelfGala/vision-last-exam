@@ -13,7 +13,7 @@ from scipy import ndimage as ndi
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(ROOT / "solution"))
-import solver
+import coarse as solver
 
 
 def labels(path):

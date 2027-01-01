@@ -1,46 +1,83 @@
-# Will the probe fit?
+# A straight probe in a CT-labelled air pocket
 
-A line can have the right length and still run through flesh. In the 0° view below, the red line looks plausible. At its first endpoint the full CT gives zero clearance.
+The answer is one line through one connected region. A long cavity can curve around the seed, so its length or principal axis alone does not determine whether a straight shaft fits.
 
-![Measured projection and distances to the nearest solid along three proposed lines](evidence.png)
+## What the label measures
 
-## The withheld measurement
+[Andriiashen’s FOD data](https://doi.org/10.5281/zenodo.6901633) give the projection images and a full-scan segmentation. This is the first test fruit by ID on its last recorded day, `s01_d10`. Of the original 1,440 views, 360 are archived. The task uses every fifteenth archived view, starting at zero. [source.json](source.json) lists the 24 files.
 
-[Andriiashen's FOD CT scans](https://doi.org/10.5281/zenodo.6901633) include projections and full-scan tissue labels. I used the first test specimen by ID and its last recorded day, s01_d10. The scanner recorded 1,440 projections. The archive contains every fourth one. The task uses one in fifteen of those 360 views at regular 15° intervals. [source.json](source.json) identifies them.
+The reference is the published internal-air class (4). The two thin partitions below have measurable attenuation. The class map joins the air on either side. The prompt explicitly keeps both partitions in the labelled pocket. The nominal line therefore describes a virtual fit in that map.
 
-The published labels distinguish peel, flesh, seed and internal air. Class 4 contains 648,807 voxels, matching the archive's volume table. Reversing the slice axis puts the labels in detector order. The squared Euclidean distance to any other class is stored losslessly in [the verifier atlas](../tests/clearance.npz). Exterior voxels have distance zero. Only the rectangular box containing the fruit needs storage.
+![Reconstruction from all archived angles and the corresponding label section](septa.png)
 
-A native voxel is 57.023463 µm before fourfold binning. The effective pitch is 0.228093852 mm. At the released scale a surface can straddle two adjacent samples. The two-voxel radial allowance is 0.45619 mm. A two-voxel shift at each end can move the length by up to four grid steps, or 0.91238 mm. The score uses these fixed bounds on the measured CT grid. The spacing between consecutive line samples at the optimum is 0.03551 mm.
+[septa.py](septa.py) backprojects all 360 archived views into the plane of the reference segment and the transverse direction closest to the scanner axis. Its centre-line profile has peaks at zero-based sample indices 19 and 125. Nearest-neighbour lookup in the segmentation gives class 4 at every position along that line. The verifier interpolates distances, as specified below. Only this diagnostic uses the additional views.
 
-## Finding the optimum
+## Measurement and uniqueness
 
-There are 45,149 eligible endpoints with at least 1 mm clearance. [certify.py](certify.py) searches the original integer grid, retaining ties. The only maximizing pair, up to order, is **(272, 235, 357) and (240, 290, 309)**. Its squared distance is 6,353 grid units squared, its length is **18.18038 mm**, and the minimum interpolated clearance is 1.02322 mm.
+Reversing the slice order aligns the labels with detector rows. The class contains 648,807 voxels, matching the source volume table. Each step is 0.228093852 mm after fourfold binning. [replay.py](replay.py) checks the 24 images, the label counts and every squared distance stored in [clearance.npz](../tests/clearance.npz).
 
-Three bounds make the search manageable. A feasible sample has at least one cell corner of clearance at least the radius R. The corner-to-corner distance is at most √3 grid steps and distance to a fixed set is 1-Lipschitz, so all corners have clearance at least R − √3 in grid units. Adjacent samples move by less than one cell per axis, even across the whole grid. The two endpoints must therefore lie in one 26-connected component at this lower threshold. A preliminary coarse search gives a lower bound on length. The final pass checks every remaining pair whose distance can meet that bound, testing midpoints first and stopping on a failed sample.
+At integer grid centres, clearance is distance to the nearest centre outside class 4. Between centres the grader interpolates the distances after taking square roots. At a nominal radius of 1 mm, 45,149 grid points are eligible as endpoints. The full scan has one maximizing pair up to reversal, **(272, 235, 357) and (240, 290, 309)**. Its squared length is 6,353 grid units squared. The length is **18.18038 mm**, with minimum clearance **1.02322 mm** across 513 positions.
 
-## Evidence in the 24 views
+[certify.py](certify.py) keeps every possible tie. If an interpolated sample reaches radius R, at least one cell corner reaches R. Distance to a fixed set is 1-Lipschitz, so all corners of that cell reach at least R − √3 in grid units. Consecutive samples move less than one voxel per axis even for the longest possible diagonal. The endpoints must therefore belong to the same 26-connected component at that lower threshold. A preliminary search supplies a lower bound. The final pass checks every pair that can equal or exceed it.
 
-The low-density region near the bottom of the fruit moves across the detector with angle. The projected rind marks the boundary to the exterior. [solver.py](../solution/solver.py) applies a smoothed ramp filter, projects each voxel into every detector and builds a three-dimensional field over the full detector grid at two-voxel spacing. Every low-attenuation component inside the rind remains eligible. It estimates the rind, separates low-attenuation regions inside it and measures distance to their boundaries. Searching for a full straight run with enough radius at all 513 positions recovers a line 18.339 mm long with 0.872 mm minimum clearance.
+## Boundary scatter and grading
 
-The material calibration uses a different fruit, Training/s08_d06. Applying the same reconstruction to 24 angles gives a median 0.005673 per voxel for flesh and seed. On neighbouring samples of internal air and soft material, the median of their midpoint intensities is 0.004996. These measurements set the scale in the prompt.
+The radial allowance comes from three separate **Training** scans. We kept the original attenuation calibration scan and added the first two other specimen IDs with day-9 training data, excluding the test ID. The same cone geometry, angular stride, physical smoothing and 0.0050 cutoff are used throughout. On s08_d06, soft material has a median attenuation of 0.005673 per voxel and neighbouring air and tissue labels have median midpoint intensity 0.004996.
 
-[controls.py](controls.py) compares the main axis of the largest eroded component against a search over feasible straight lines. With five attenuation cutoffs and both parallel and cone projections, the main-axis heuristic passes 0/10. The line search passes 4/10, at 0.00476 and 0.00500 in both geometries. Accounting for the bend in the pocket matters more here than cone correction. [All candidate lines and scores](diagnostic.json) are included.
+[calibrate.py](calibrate.py) compares the full-scan clearance with the 24-view estimate at centres in the first voxel-wide band inside the 1 mm limit. The estimate subtracts half a pitch from the reconstructed distance to the nearest non-air centre, clipped at zero. We compute the 90th percentile of the absolute error within each scan.
+
+| Training scan | Centres in the band | Absolute error, 90th percentile |
+| --- | ---: | ---: |
+| s02_d09 | 28,760 | 0.599 mm |
+| s04_d09 | 196,237 | 0.861 mm |
+| s08_d06 | 1,405 | 0.371 mm |
+
+Taking the median of the three percentiles gives each fruit equal weight. The result, 0.59853 mm, rounds outward to **0.60 mm**. This is a typical per-fruit scale. The table shows the variation across fruit. The score requires at least **0.40 mm** clearance at every sample. For length we budget one boundary displacement at each end and round the sum outward to a whole number of grid steps. That gives **6 steps (1.36856 mm)**. The original eight reconstructions span **1.34538 mm** in length. [calibration.json](calibration.json) records the measurements independently of the test line. Neither allowance enters the optimization of the reference label.
+
+## Reconstructing the line
+
+[solver.py](../solution/solver.py) reads only the 24 workspace images. A smoothed ramp filter and cone-beam backprojection put all voxel centres on the native lattice. The rind separates internal low-attenuation regions from the exterior. The solver checks candidate segments at all 513 positions. Among feasible spans within one boundary allowance of the longest recovered span, it prefers the highest mean clearance. This favours sustained interior support over a marginal gain at a noisy endpoint.
+
+[phase_check.py](phase_check.py) repeats the eight sampling starts at 0.0050 in (z up, y, x) order. The original two-step reconstruction passes only 3/8. Seven lines meet the old length tolerance, but five lines fail the old clearance test and two touch a non-air label. Changing the tolerances alone recovers one additional pass.
+
+| Reconstruction and selection | Original score | Revised score |
+| --- | ---: | ---: |
+| Original two-step lattice and original search | 3/8 | 4/8 |
+| A single two-step lattice interpolated to full size before fitting | 0/8 | 6/8 |
+| Native backprojection, restricting both endpoints to each parity in turn | 8/8 | 8/8 |
+| Native backprojection, unrestricted endpoints (submitted solver) | 1/1 | 1/1 |
+
+In the interpolation control, two lines still touch non-air labels. The submitted solver computes every native value directly from the radiographs. It has no stride-two starting phase. In the endpoint test we keep that full field fixed and allow endpoints on just one of the eight sublattices at a time. The lengths range from 17.885 to 18.259 mm and minimum clearances from 0.757 to 0.940 mm. These are numerical sensitivity checks on one fruit.
+
+The unrestricted solver returns a line of 18.404 mm with 0.757 mm minimum clearance. At the same resolution, taking the longest apparent line without the support comparison gives zero clearance at one endpoint. [phases.json](phases.json) contains the lines, individual scores and spreads. In a separate [control](diagnostic.json), taking the principal axis of the largest eroded component fails all ten combinations of projection model and threshold.
+
+![Clearance profiles from the full-scan label volume](evidence.png)
 
 ## Blind evaluation
 
-GPT-6.3 Astra High had the prompt, images and local code tools in a fresh context with web search disabled by instruction. Its [answer](visual.json) was 18.801 mm long, within the length tolerance. It failed the clearance test at 30 of 513 positions, including the first endpoint. These samples evaluate one physical span. A camera-only control using a centred 80-step vertical line also passes the length test but misses internal air at every position.
+We locked the new prompt and verifier before a fresh GPT-6.3 Astra High run. Codex CLI ran with local code execution, web search disabled and outbound tool access blocked in Windows MXC. Before reading any input, a TCP probe returned WSAEACCES (10013). The [run records](runs.json) include the sandbox flags, input hashes, tool counts and token usage.
+
+| Input and method | Length | Minimum clearance | Samples below 0.40 mm | Current reward |
+| --- | ---: | ---: | ---: | ---: |
+| [Revised prompt and images](visual.json) | 18.476 mm | 0.822 mm | 0 | 1 |
+| [Prompt only](prompt.json) | 24.406 mm | 0.000 mm | 469 | 0 |
+| [Geometry only](metadata.json) | 18.248 mm | 0.000 mm | 513 | 0 |
+| [Prior visual answer replayed](previous_visual.json) | 18.801 mm | 0.000 mm | 24 | 0 |
+
+The new High run took 559 s. It reconstructed the volume, searched straight segments and compared candidate clearances across six reconstructions. Its answer passes both grading rules. The earlier run at `beed47a` used the original prompt, with offline instructions only. Its answer met the length bound but failed at the first endpoint, with 30 samples below the previous limit. The two runs used the same radiographs.
 
 ## Reproduction
 
-From the task directory with NumPy, SciPy and OpenCV installed, run the following. The first command expects the directory containing the extracted Avocado folder. The remaining checks use files in this package.
+Run from the task directory with Python, NumPy, SciPy and OpenCV. The first command verifies input hashes and regrades all saved lines.
 
-    python authoring/replay.py /path/to/extracted/archive
+    python authoring/regrade.py
     python authoring/certify.py
+    python authoring/phase_check.py
     python authoring/controls.py
     python authoring/evidence.py
 
-The image solver reads the workspace alone. The certificate, overlay and grading routines use the withheld atlas.
+For the source checks, pass the directory containing the extracted `Avocado/` folder.
 
-## Trial records
-
-[Run records](runs.json) include the tool-enabled visual answer, a prompt-only answer, the file metadata control and the image-only reference. [Input hashes](input_hashes.json) identify the exact images. Run `python authoring/regrade.py` from the task directory to verify the files and score the four answers.
+    python authoring/replay.py /path/to/archive
+    python authoring/calibrate.py /path/to/archive
+    python authoring/septa.py /path/to/archive

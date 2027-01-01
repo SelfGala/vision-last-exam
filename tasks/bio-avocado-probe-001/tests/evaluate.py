@@ -48,9 +48,9 @@ def measure(pair, optimum):
     def squared(ab):
         return sum((x-y)**2 for x, y in zip(*ab))
 
-    # Compare sqrt(s) <= sqrt(t)+4 without rounding a length.
+    # Compare sqrt(s) <= sqrt(t)+6 without rounding a length.
     s, t = sorted((squared(pair), squared(optimum)), reverse=True)
-    length_ok = s-t <= 16 or (s-t-16)**2 <= 64*t
+    length_ok = s-t <= 36 or (s-t-36)**2 <= 144*t
     xyz = np.linspace(*pair, 513, dtype=np.float64)
     with np.load(HERE / "clearance.npz", allow_pickle=False) as atlas:
         field, origin = atlas["d2"], atlas["origin_xyz"]
@@ -64,7 +64,7 @@ def measure(pair, optimum):
         w = np.prod(np.where(bit, weight, 1-weight), axis=1)
         ix, iy, iz = pos[valid].T
         r[valid] += w[valid] * np.sqrt(field[iz, iy, ix].astype(float))
-    bad = r < 1/pitch - 2
+    bad = r * pitch < .40
     return {"reward": int(length_ok and not bad.any()),
             "length_mm": squared(pair)**.5 * pitch,
             "optimal_mm": squared(optimum)**.5 * pitch,

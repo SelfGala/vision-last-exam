@@ -1,4 +1,4 @@
-"""Run on released images. Compare fitting an ellipse to actually traversing the air region."""
+"""Original two-step controls with the revised verifier. Compare fitting an ellipse to actually traversing the air region."""
 import json
 from pathlib import Path
 import sys
@@ -9,7 +9,7 @@ from scipy import ndimage as ndi
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path[:0] = [str(ROOT / "solution"), str(ROOT / "tests")]
-import solver as s
+import coarse as s
 from evaluate import measure
 
 
