@@ -37,6 +37,12 @@ Only the top left result is scored. The second gauge checks the spatial derivati
 
 The contrast edges behave differently. With the modal model the falling events alone give 32.6% and pooling both polarities gives 25.7%. The rising events have lower residual scatter, about 0.55 mm versus 1.05 mm on the falling edge. The rising-edge solution stays inside tolerance without robust reweighting and across all reported cutoffs and span exclusions. This is important when comparing solutions that treat every reported event as the same moving point.
 
+### Which edge would an observer choose?
+
+Withhold every fourth sensor column, cycle the omitted residue through 0–3 and fit each polarity to the remaining columns. In Test 2b the held-column median displacement errors are 0.400–0.429 mm for rising events and 0.711–0.745 mm for falling events. In Test 1b they are 0.765–0.791 and 1.027–1.064 mm. The lower-error polarity is the same in all eight comparisons. This choice uses only the camera.
+
+Carry the best of the 75 generic settings (rising events, cubic, 240 mm half-width) across both gauges on both records. With the same 25% criterion, it misses all four readings (36.74% and 37.24% on Test 2b, 89.24% and 26.48% on Test 1b). The modal fit passes all four. [Polarity and station comparisons](polarity.json)
+
 ## Blind evaluation
 
 Two fresh GPT-6.3 Astra High sessions used identical files, local Python tools and no search or external network access. Windows MXC denied the outbound socket probe with 10013. Neither session received feedback from the verifier. The two errors are 37.42% and 32.69%. Both recovered a substantial fundamental but underestimated the faster contribution and gave its imaginary component the opposite sign. The prompt-only and prompt-plus-calibration sessions also scored zero. `runs.json` contains settings, input hashes, isolation results, tool counts and links to the four saved answers.
@@ -49,6 +55,12 @@ From the task directory, set SOURCE to the extracted directory containing the fo
 python authoring/rebuild.py "$SOURCE" /tmp/beam-check
 python authoring/controls.py
 python authoring/transfer.py "$SOURCE"
+python authoring/polarity.py
+python authoring/polarity.py "$SOURCE"
 ```
 
-The builder writes a fresh assets directory, measured key and clock sensitivity table. The controls read the released PNGs and the saved model answers. Compare PNGs by decoded pixels across Pillow versions.
+The builder writes a fresh assets directory, measured key and clock sensitivity table. The controls read the released PNGs and the saved model answers. The first polarity command uses just the released film. The second adds Test 1b and checks the optical estimates against both measured gauges. Compare PNGs by decoded pixels across Pillow versions.
+
+## Replay the archived grades
+
+From the task directory, run `python authoring/regrade.py` with Python 3.11. It verifies the question, each run's input set and all four answer files against [runs.json](runs.json), then invokes the shipped grader and compares every metric.
