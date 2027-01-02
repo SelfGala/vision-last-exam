@@ -52,6 +52,19 @@ We used the same ascending curvature rule on the two tone bursts, keeping the fi
 
 The winning direction reverses between the chirp and the 100 kHz acquisition. At the nominal radius with the 9–14 reference, the ascending rule gives the correct chirp order and its exact reverse on the 100 kHz recording. The 50 kHz observation alone leaves the two middle ranks fragile even with the wave model. [All windows](transfer.json) include the four measured ratios for direct inspection.
 
+### Does the ranking depend on the part of the wave that is measured?
+
+Compare the two operators on identical disks and reference annuli. Sharpness sums squared Laplacian magnitude. The wave estimate instead compares the complex Laplacian with the velocity at the same frequency, retaining their relative sign. Each divides by local velocity power. [bands.py](bands.py) uses Parseval weighting so the whole-record sharpness calculation reproduces [shortcuts.py](shortcuts.py).
+
+| Time interval | Full spectrum, sharpness ascending | Full spectrum, sharpness descending | 15–100 kHz, sharpness descending | 15–100 kHz, signed wave fit descending |
+|---|---:|---:|---:|---:|
+| All frames | 7/15 | 0/15 | 8/15 | 9/15 |
+| First 200 µs | 5/15 | 0/15 | 9/15 | 9/15 |
+| Tapered first half | 8/15 | 0/15 | 8/15 | 9/15 |
+| Tapered second half | 0/15 | 8/15 | 11/15 | 9/15 |
+
+On the full spectrum the successful sharpness direction reverses between halves. Within the lower band, ordinary descending sharpness is competitive. The 15 settings here cover radii 3–7 and three annuli, extending beyond the nine near the measured radius above. [Orders for every setting](bands.json)
+
 ## Evaluation
 
 Two independent image runs both returned A, D, C, B. Each placed no site at its correct rank and recovered one of the six pairwise comparisons. The repeat used identical sheets, instructions and scoring. The prompt-only answer D, B, A, C also failed. There are no auxiliary files. The file checksums, predictions, command counts and network settings are recorded in [runs.json](runs.json). Before the agent began solving, the Windows MXC sandbox reported network isolation and rejected an outbound socket with WSAEACCES (10013). Local Python and image analysis remained available.
@@ -66,9 +79,14 @@ Run these commands from this directory. Rebuilding the sheets also needs h5py.
 python rebuild.py /path/to/zenodo /tmp/ply
 python diagnose.py /tmp/ply
 python shortcuts.py
+python bands.py
 python transfer.py /tmp/ply
 VLE_WORKSPACE_DIR=/tmp/ply python ../solution/compute.py
 VLE_WORKSPACE_DIR=/tmp/ply VLE_LOG_DIR=/tmp/check python ../tests/evaluate.py
 ```
 
 The deposited [controls](controls.json) include the other excitations. With no argument, `diagnose.py` uses just the four supplied sheets. See the [study](https://doi.org/10.1016/j.ymssp.2025.112696) for the experimental context.
+
+## Replay the archived grades
+
+From the task directory, run `python authoring/regrade.py` with Python 3.11. It verifies the question, each run's input set and all three answer files against [runs.json](runs.json), then invokes the shipped grader and compares every metric.
