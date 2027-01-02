@@ -59,6 +59,19 @@ The primary comparison for the second impact uses the state immediately before i
 
 To replay, extract `OGW_CFRP_Stringer_Wavefield_SecondImpact.zip` into the same parent directory and run `python authoring/held_out.py SOURCE_DIR` from the task root. The [source manifest](second_source.json) fixes the solver hash, sampling files and velocity prefix. [All estimates](held_out.json) are recorded before rounding.
 
+### What would count as a new first strike?
+
+The [archive inventory](archive_inventory.json) lists all 18 velocity fields from the [three ZIP files](https://zenodo.org/records/5105861). Each survey contains five bursts (16.5, 50, 100, 200 and 300 kHz) and a 20–500 kHz chirp on the same panel. Changing the excitation repeats a damage state. Only A → B starts with an intact panel and ends after a single strike, and I knew that location when choosing the readout.
+
+For a separate intact panel scanned before and after its first strike, [pair_check.py](pair_check.py) applies the fixed solver without reading strike coordinates. Use the same OGW 100 kHz acquisition, scan grid and contiguous HDF5 layout, with `coordinates.h5` and `time.h5` beside each velocity file. Record the printed SHA-256 before obtaining the strike coordinates from the experiment log. Compare it with the hash returned at scoring.
+
+```sh
+python authoring/pair_check.py predict BEFORE/data_z.h5 AFTER/data_z.h5 prediction.json
+python authoring/pair_check.py score prediction.json X_MM Y_MM
+```
+
+The score uses the same inclusive 25 mm radius. An independent first strike remains untested.
+
 ## Blind trials on the released task
 
 The new trials use the current instruction and all 28 original PNGs, with the same 25 mm disk. Both GPT-6.3 Astra runs had Python enabled in fresh Codex CLI sessions. Windows MXC disabled outbound network access, web search was off and the first command returned `ISOLATION 1 10013` before opening any input.
