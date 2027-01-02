@@ -6,8 +6,8 @@ artifacts = [
 
 [task]
 name = "vle/ind-flank-cards-001"
-version = "0.1.0"
-description = "Reattach inspection readings to real turning inserts using two distinct measures of flank wear."
+version = "0.2.0"
+description = "Reattach inspection readings to real turning inserts using width, area and traced perimeter in one narrow wear band."
 keywords = ["vle", "metrology", "machining", "wear", "inspection"]
 
 [metadata]
@@ -20,9 +20,9 @@ source_id = "10.5281/zenodo.19239342"
 source_license = "CC-BY-4.0"
 face_policy = "strict_zero_face"
 audio_removed = true
-image_count = 90
+image_count = 37
 image_resolution = "690x650"
-reward_rule = "Every photograph must be paired to its own inspection card, with no reuse."
+reward_rule = "Match the 21 photographs to their 21 inspection cards exactly, with no reuse."
 
 [agent]
 timeout_sec = 7200

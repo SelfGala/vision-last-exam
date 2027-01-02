@@ -1,64 +1,52 @@
-# Flank wear under reflected light
+# One tray, one wear band
 
-## Two bright corners
+The earlier nine trays kept near neighbours apart. Of the 210 pairs in the present tray, 101 would have been separated by that rule. Joining two cards whenever their widths differ by less than 0.20 mm **and** their areas by less than 0.17 mm² connects all 21 cards. Each card now competes for the same photographs.
 
-[Compare T03-X01 and T03-X06](comparison.jpg). The small reflection on the right appears in both photographs. On X01 a dark triangular land reaches much farther down the flank. The operator measured maximum widths of 0.57 mm on X01 and 0.28 mm on X06. The recorded areas are 0.07 and 0.03 mm². Those pairs identify C05 and C02 in tray T03.
+## Where to look
 
-The eight examples show which boundary the operator used on a CNMG insert, including the exclusion of the 0.4 mm nose. Estimate the deepest perpendicular extent and the area enclosed between the unworn edge and the scraped boundary. Use the tray constraint to resolve a doubtful width with the footprint. At the given scales the stated minimum separation corresponds to at least 36 px in width or about 5,500 px² in area.
+Compare the corner at the upper right with the marked examples. Follow the working edge up to the start of the rounded nose, trace the exposed flank below it and use the image scale to convert distances and enclosed area. A specular streak can continue onto the nose.
 
-## From microscope records to inspection cards
+![The six photographs affected by at least one visual error, with the operator's strokes on the right](overlap.png)
 
-[The source](https://doi.org/10.5281/zenodo.19239342) pairs specimen identifiers in the measurement CSV with three views of each measured flank. The unmarked image supplies the task photograph. The other two show the [operator’s measurement marks](marks). From the task root, run `python authoring/inspect_wear.py OUTPUT_DIR` to draw them over each released image.
+The labels above are measurements from the archived strokes. In each pair the view on the left is the unmarked task crop at native scale.
 
-All 82 complete triplets are present. Series 11 and 38 plus insert 17A supply the eight calibration pairs. The remaining 74 are placed in nine trays. Order the records by the number of close neighbours in measurement space. Place each record in the shortest compatible tray, opening another as needed. Two cards conflict if their widths differ by less than 0.20 mm and their areas by less than 0.17 mm². The [oracle](../solution/compute.py) joins the independent records to the unique measured pairs within the specified trays.
+* **X04 and X05.** Their perpendicular spans are effectively equal after scale correction. The left boundary on X04 steps inward and then runs almost vertically. On X05 it tapers to a point. The enclosed areas measure 0.206 and 0.180 mm². The bright strip to the right of the trace on X05 is outside the measured land.
+* **X13 and X15.** The area readings are identical on the cards. The downward extent is different by about 17 pixels at the same magnification. A wide bright patch extends to the right of the measurement line on X13.
+* **X14 and X21.** Follow the notch at mid-height on X14. X21 has a broader continuous upper region. Integrating the marked regions gives 0.502 and 0.585 mm². The C readout of 6.43 mm on X21 is unusually long for the visible outline. The width and area alone distinguish this pair.
 
-Run `python authoring/replay.py ZENODO_DIR` with `images.zip` and `Measurements and classification.csv` to verify the [source hashes](source.json), measurements, crops, strokes and separations. It uses NumPy and OpenCV.
+## Measurement records
 
-## Classical controls
+[Nika Brili’s microscope archive](https://doi.org/10.5281/zenodo.19239342) has 82 inserts with a complete image triplet. This tray includes every complete triplet with reported VBmax in [0.80, 1.20) mm, between two and three 0.4 mm nose radii. The eight calibration inserts are unchanged. The photographs and cards were shuffled independently before testing.
 
-Run `python authoring/controls.py` with NumPy, OpenCV and SciPy. The [106 settings](diagnostic.json) include component and intensity measurements followed by one-to-one assignment. Height alone peaks at 37/74 and area alone at 42/74. Using both reaches 52/74. Ridge regression trained on the eight examples reaches 44/74. All controls match cards within the supplied trays.
+The table supplies width and area. The C field comes from the [original microscope readouts](perimeters.png), in the third source image listed for each insert in [source.json](source.json). The recorded readings describe an operator trace, including any irregularities along the boundary. The raw photographs shown to the agent have no query marks or readings.
 
-### What goes wrong on tray T03
+The grading key joins records by original insert ID. The oracle resolves the shuffled card IDs from those measurements. For a separate precision check, [ruler.py](ruler.py) measures the span between the caliper bars and the area inside the polygon from the [held-back strokes](strokes). It reads neither the printed measurements on the images nor the perimeter column. It minimizes squared discrepancy in hundredths of mm and mm², multiplying the area residual by a weight before squaring. For weights 0.25, 0.5, 1, 2 and 4 the assignment is unique and [matches 21/21](ruler.json). At equal weight, the optimum costs 14.009 and the next assignment costs 16.964. The audit finds that alternative by forbidding each chosen edge in turn. This tests the resolution of the marks. The visual task is to recover the boundaries from the bare metal.
 
-At 180 pixels per millimetre, the recorded widths on X01 and X06 span about 103 and 50 pixels. In the [marked views](comparison.jpg), trace the green line from the working edge down the dark triangular patch. The bright reflection occupies only a small part of that patch.
+## Blind trials
 
-The highest-scoring joint threshold control uses an intensity of 190 and a 21 × 21 closing kernel. For X01 it estimates 2.061 mm and 0.217 mm², assigning C07. That error displaces two more cards in the same tray.
+Both fresh GPT-6.3 Astra sessions received the identical 37 images, instructions and measurement table. Local Python was enabled. Windows MXC denied outbound connections, search was disabled and the first command in each session returned `ISOLATION 1 10013`. [Run records](runs.json) include the exact settings and hashes.
 
-| Photograph | Assigned by the control | Operator record |
-|---|---|---|
-| X01 | C07 | C05 |
-| X02 | C05 | C04 |
-| X07 | C04 | C07 |
+| Input | Correct | Reward | Assignment errors |
+| --- | ---: | ---: | --- |
+| [High](high.json) | 19/21 | 0 | X04 ↔ X05 |
+| [xhigh](xhigh.json) | 15/21 | 0 | X04 → X05 → X13 → X15 → X04 and X14 ↔ X21 |
+| [High, metadata only](metadata.json) | 1/21 | 0 | Scales and full table, no photographs |
+| [High, prompt only](prompt.json) | Invalid keys | 0 | Guessed the specimen prefix |
 
-The other five T03 assignments agree. To reproduce these three assignments with the same [measurement routine](controls.py), run the following from the task root.
+An arrow points to the true owner of the card the model chose. High made a single swap. The xhigh four-cycle crosses four old trays and includes an exchange between two inserts with equal area and different widths. In the [previous version](https://github.com/vision-last-exam/vision-last-exam/pull/512#pullrequestreview-6585701636), Astra High and xhigh both scored 74/74, and Opus and Fable each scored 72/74. Together they solved 34/36 trays exactly.
 
-```python
-import numpy as np
-from scipy.optimize import linear_sum_assignment
-from authoring.controls import A, D, cv, feature, gold
+## Controls and replay
 
-cards = D["cards"]["T03"]
-ids = sorted(k for k in D["specimens"] if k.startswith("T03-"))
-estimates = []
-for k in ids:
-    image = cv.imread(str(A / "specimens" / (k + ".jpg")))
-    features, _ = feature(image, D["specimens"][k])
-    estimates.append(features["190_21"][:2])
-delta = np.array(estimates)[:, None] - np.array(list(cards.values())) / 100
-rows, cols = linear_sum_assignment((delta ** 2).sum(axis=2))
-for i, j in zip(rows, cols):
-    choice = list(cards)[j]
-    if choice != gold[ids[i]]:
-        print(ids[i], choice, gold[ids[i]])
+The [213 image controls](diagnostic.json) all use the new tray. The best height-plus-area threshold gets 4/21, the best three-measurement component estimate gets 5/21 and the strongest ridge model using the eight calibration photographs gets 6/21. Numeric ID order gets 0/21. The best of 13 valid order, scale and file-size rules gets 3/21.
+
+Run the following from the task directory with Python, NumPy, SciPy and OpenCV.
+
+```sh
+python authoring/regrade.py
+python authoring/controls.py
+python authoring/ruler.py
+python authoring/inspect_wear.py OUTPUT_DIR
+python authoring/comparison.py OUTPUT_FILE.png
 ```
 
-## Blind runs and controls
-
-GPT-6.3 Astra [High](high.json) and [xhigh](visual.json) each recovered **74/74 card assignments** (`reward = 1`). Each received the [instructions](../instruction.md) and released assets in a fresh context with local tools and a no-network instruction. High identified two narrow chips in the third tray as the hardest to judge. The xhigh run measured the two dimensions and assigned the cards jointly in each tray.
-
-| Control | Correct card assignments | Reward |
-|---|---:|---:|
-| [Prompt only](text.json) · Pairing specimens and cards by number | 7/74 | 0 |
-| [Metadata only](sidecar.json) · Ordering photographs by scale and cards by reported dimensions | 7/74 | 0 |
-
-From the task root, `python authoring/regrade.py` checks the [input hashes](manifest.json) and replays the four [saved answers](runs.json) through the verifier.
+With the original `images.zip` and `Measurements and classification.csv` in one folder, run `python authoring/replay.py SOURCE_DIR`. It checks the cohort against all 82 triplets, the source hashes, both table columns, the perimeter readout crops and the released pixels and strokes.

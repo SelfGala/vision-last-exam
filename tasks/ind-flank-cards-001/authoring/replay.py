@@ -1,6 +1,5 @@
 """Verify source records. Supply the directory with the two original Zenodo files."""
 import csv
-import itertools
 import zipfile
 import hashlib
 import json
@@ -56,15 +55,30 @@ def trace(im):
     return keep[:650, 1230:1920]
 
 
+
+def stroke_mask(im):
+    blue, green, red = cv.split(im.astype(np.int16))
+    mask = (green-red > 45) & (green-blue > 45) & (green > 120)
+    blobs = cv.dilate(mask.astype("uint8"), np.ones((8, 24), "uint8"))
+    _, labels, stats, _ = cv.connectedComponentsWithStats(blobs)
+    for idx, (x, y, w, h, count) in enumerate(stats[1:], 1):
+        if 272 <= w < 335 and x < 1340 and 46 <= h <= 62:
+            mask[labels == idx] = False
+    mask[:, :1230] = False
+    mask[635:] = False
+    mask2 = cv.morphologyEx(mask.astype("uint8"), cv.MORPH_CLOSE, np.ones((3, 3), "uint8"))
+    _, labels, stats, _ = cv.connectedComponentsWithStats(mask2)
+    keep = 1 + stats[1:, 4].argmax()
+    return (255 * (mask & (labels == keep))).astype("uint8")[:650, 1230:]
+
+
 def main(folder):
     archive = folder / "images.zip"
     table = folder / "Measurements and classification.csv"
     assert digest(archive) == source["source_archive"]
     assert digest(table) == source["measurements"]
-    trays = load(ASSETS / "trays.json")
-    for deck in trays["cards"].values():
-        for (v0, a0), (v1, a1) in itertools.combinations(deck.values(), 2):
-            assert abs(v0 - v1) >= 20 or abs(a0 - a1) >= 17
+    data = load(ASSETS / "inspection.json")
+    montage = cv.imread(str(HERE / "perimeters.png"))
     with zipfile.ZipFile(archive) as z, table.open(encoding="utf-8-sig") as file:
         rows = csv.reader(file, delimiter=";")
         next(rows)
@@ -75,16 +89,22 @@ def main(folder):
             key, vb, area, _, _ = row
             if all(f"{key} ({i}).jpg" in z.namelist() for i in [1, 2, 3]):
                 dims[key] = [round(float(v.replace(",", ".")) * 100) for v in (vb, area)]
-        assert set(dims) == {d["insert"] for d in source["records"].values()}
-        for name, spec in source["records"].items():
+        cohort = {k for k, (w, a) in dims.items() if 80 <= w < 120}
+        records = source["records"]
+        assert len(dims) == 82 and len(cohort) == 21
+        assert {records[k]["insert"] for k in data["specimens"]} == cohort
+        assert set(records) == set(data["specimens"]) | set(data["examples"])
+        assert not cohort.intersection(records[k]["insert"] for k in data["examples"])
+        for j, (name, spec) in enumerate(records.items()):
             key = spec["insert"]
             assert dims[key] == [spec["max_width_001mm"], spec["area_001mm2"]]
-            is_ref = name in trays["examples"]
+            readings = dims[key] + [spec["perimeter_001mm"]]
+            is_ref = name in data["examples"]
             if is_ref:
-                assert trays["examples"][name] == [spec["scale"], *dims[key]]
+                assert data["examples"][name] == [spec["scale"], *readings]
             else:
-                assert trays["specimens"][name] == spec["scale"]
-                assert oracle[name] == dims[key]
+                assert data["specimens"][name] == spec["scale"]
+                assert oracle[name] == readings
             images = []
             for f in spec["files"]:
                 assert f["name"].startswith(key + " (")
@@ -93,6 +113,11 @@ def main(folder):
                 images.append(cv.imdecode(np.frombuffer(buf, np.uint8), 1))
             b, g, r = cv.split(images[0].astype(np.int16))
             assert not np.any((g > 130) & (g - b > 52) & (g - r > 52))
+            x, y, w, h = spec["C_readout_xywh"]
+            u, v = (j % 3) * 393 + 63, (j // 3) * 75 + 3
+            expected = montage[v:v+h, u:u+w]
+            difference = cv.absdiff(images[2][y:y+h, x:x+w], expected)
+            assert difference.max() <= 3 and difference.mean() < .02
             crop = images[0][:650, 1230:1920].copy()
             place = "examples/" if is_ref else "specimens/"
             check_image(place + name + ".jpg", crop, 96)
@@ -101,7 +126,12 @@ def main(folder):
             if is_ref:
                 crop[roi > 0] = (10, 238, 12)
                 check_image(place + name + "_trace.png", crop)
-        print(len(dims), "complete triplets checked against the measurement table")
+            else:
+                for suffix, shot in zip(("_first", "_both"), images[1:]):
+                    reference = cv.imread(str(HERE / "strokes" / (name + suffix + ".png")), 0)
+                    assert np.array_equal(stroke_mask(shot), reference)
+        print(len(cohort), "queries and", len(data["examples"]), "examples verified")
+        print("Compare the C readings in perimeters.png to perimeter_001mm in source.json.")
 
 
 if __name__ == "__main__":

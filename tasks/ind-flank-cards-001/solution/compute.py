@@ -13,15 +13,15 @@ def load(p):
 
 def run():
     rec = load(HERE / "records.json")
-    data = load(ROOT / "trays.json")
+    data = load(ROOT / "inspection.json")
     result = {}
     for name in data["specimens"]:
-        tray = data["cards"][name.split("-")[0]]
+        tray = data["cards"]
         dims = rec[name]
         hits = [key for key in tray if tray[key] == dims]
         assert len(hits) == 1 and hits[0] not in result.values()
         result[name] = hits[0]
-    assert len(result) == 74
+    assert len(result) == 21
 
     (ROOT / "answer.json").write_text(json.dumps(result) + "\n", encoding="utf-8")
 

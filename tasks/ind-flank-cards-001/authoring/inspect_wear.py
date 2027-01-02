@@ -1,4 +1,4 @@
-"""Inspect any tray using the published pixels and the microscope operator's strokes."""
+"""Inspect the flanks using the published pixels and the microscope operator's strokes."""
 import json
 import sys
 from pathlib import Path
