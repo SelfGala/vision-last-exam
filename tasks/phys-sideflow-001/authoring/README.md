@@ -4,7 +4,7 @@ The pump runs for a cycle in 0.8 s. In the supplied measurement the axial channe
 
 ## Measurements
 
-Use [Pravdivtseva and Bautz](https://doi.org/10.5281/zenodo.14981710), M4, the printed 16-wire replica. Its two velocity ranges differ by a factor of ten. The low range resolves the weak lateral motion. The separate high range measures the much faster axial motion. Both scans cover 20 phases at 40 ms intervals on the same grid. The article and dataset specify the pump delivery independently at 4.2 mL/s.
+Use [Pravdivtseva and Bautz](https://doi.org/10.5281/zenodo.14981710), M4, the printed 16-wire replica. Its two velocity ranges differ by a factor of ten. The low range resolves the weak lateral motion. The separate high range measures the much faster axial motion. Both scans cover 20 phases at 40 ms intervals on the same grid. The deposit specifies the pump setting of 4.2 mL/s for this experiment.
 
 All indices below are zero based. In each REC file use the corresponding XML to restore slice order. The first stored slice is number 54 in the scanner's one-based numbering. Native rows are the section index, native columns are x and sorted slices are z. Use the XML velocity encodings and rescale factors. The high-range magnitude filename includes “80venc”, but the phase XML, the actual rescale slope and the deposit description agree on 50 cm/s.
 
@@ -38,6 +38,20 @@ Two separate GPT-6.3 Astra High sessions returned curves with the correct pulse 
 
 The first result is close. Using the nominal 250 mL/min convention changes the errors to 0.285 and 0.342 mL/s, both still misses. Using the uncalibrated scan mean in place of the pump delivery would give 0.233 and 0.288 mL/s and the first answer would pass. The grading reference uses the pump-calibrated waveform stated in the task.
 
+### Is the error in the pulse or its absolute scale?
+
+After cyclic alignment the squared error splits into squared mean bias plus the variance of the residual. Bias accounts for 90.5% and 94.0% of the two model errors. If the mean were supplied, the residual shape errors alone would be 0.098 and 0.091 mL/s. The task requires absolute volume delivered per unit time.
+
+Use every combination of the four lumen paddings and three axial station ranges already listed in [calibration.json](calibration.json). Recompute the half-pulsation limit separately for each waveform. The [deposit](https://doi.org/10.5281/zenodo.14981710) specifies a 4.2 mL/s pump setting and a 0.8 s period. The 250 mL/min column tests sensitivity to a nearby scale. It is not a second pump measurement.
+
+| Delivery convention | Image reconstruction passes | First High passes | Second High passes |
+|---|---:|---:|---:|
+| Published setting | 12/12 | 0/12 | 0/12 |
+| 250 mL/min | 12/12 | 0/12 | 0/12 |
+| Unscaled axial integrals | 6/12 | 9/12 | 6/12 |
+
+The raw means range from 3.747 to 4.282 mL/s as the mask includes more of the partial-volume rim. Holding the original shape fixed and varying its scale, the upper passing means for the two blind answers are 4.159 and 4.098 mL/s. The score depends on the specified calibration. [All readouts and intervals](delivery.json)
+
 ## Reproduction
 
 From the task directory with NumPy, SciPy and Pillow installed, run
@@ -45,6 +59,11 @@ From the task directory with NumPy, SciPy and Pillow installed, run
 ```sh
 python authoring/rebuild.py /path/to/4D_flow_MRI.zip
 python authoring/controls.py
+python authoring/delivery.py /path/to/4D_flow_MRI.zip
 ```
 
-The first command checks the scanner metadata and every released pixel, rebuilds the answer within 0.00001 mL/s, and checks the source hashes. Only the first phase is read from each magnitude series. The second replays both visual submissions and the prompt-only answer, then reproduces the controls and sensitivity results. Only the first command needs the original archive.
+The first command checks the scanner metadata and every released pixel, rebuilds the answer within 0.00001 mL/s, and checks the source hashes. Only the first phase is read from each magnitude series. The second replays both visual submissions and the prompt-only answer, then reproduces the controls and sensitivity results. The third command reads the axial scan to reproduce the calibration table.
+
+## Replay the archived grades
+
+From the task directory, run `python authoring/regrade.py` with Python 3.11. It verifies the question, each run's input set and all three answer files against [runs.json](runs.json), then invokes the shipped grader and compares every metric.
