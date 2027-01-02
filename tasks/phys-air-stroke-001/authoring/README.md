@@ -46,6 +46,20 @@ The original lateral moment locates the frequency on the released pair but loses
 
 We fixed this check before evaluating the slow pair. Its 66.0 Hz estimate is 3.5 Hz above the controller setting. The first repetition at site 36 in the slow proximal scan has no trigger crossing and uses the same sample-zero fallback. The [full results](transfer.json) retain all three pairs. The reference solver continues to use the signed lateral moment on the released pair.
 
+### What repeats when the beam changes sides?
+
+The lateral moment uses the side of the strip. The symmetric window gives similar weight to both sides, so its response can recur twice during one return trip. On the released maps these measurements give 61.5 and 63.0 Hz respectively after accounting for that factor of two. Both are within 1 Hz of the programmed rate.
+
+We kept the symmetric readout fixed and separated the repeated traces of the six source files. Each row below uses the first repeats together, then the second repeats together. The repeats share the same hand and drive settings.
+
+| Direction pair | Repeat 1, Hz | Repeat 2, Hz | Averaged traces, Hz |
+|---|---:|---:|---:|
+| Released | 63.0 | 62.5 | 63.0 |
+| Reversed | 68.5 | 62.5 | 68.5 |
+| Slow | 66.5 | 62.5 | 66.0 |
+
+All six separate estimates also recover both signed speeds within 0.5 m/s. On the second repeat of the released pair, the original lateral peak falls to 40.5 Hz while the symmetric window gives 62.5 Hz. [Both readouts and speeds](periods.json)
+
 ## Reproduction
 
 Run from the task directory with Python, NumPy, SciPy and Pillow. Source reconstruction also uses h5py.
@@ -64,12 +78,19 @@ For the transfer check, add the 04 Distal, 02 Proximal, 01 Distal and 01 Proxima
 ~~~sh
 python authoring/transfer.py SOURCE_DIR /tmp/palm-records
 python authoring/transfer.py /tmp/palm-records
+python authoring/periods.py
+python authoring/periods.py SOURCE_DIR /tmp/palm-repeats
+python authoring/periods.py /tmp/palm-repeats
 ~~~
 
-The rebuild verifies the two deposit checksums. The diagnostic uses only the ten published sheets.
+The rebuild verifies the two deposit checksums. With no arguments, periods.py compares both readings on the ten published sheets. Its two-argument form extracts individual repeats and its one-argument form analyzes those traces.
 
 ## Blind evaluation
 
 The two independent visual runs reported (−4.15, 2.06, 125) and (−4.2, 2.1, 125) on identical inputs. Each recovered both speeds and doubled the cycle frequency. The alternating direction of consecutive passes through the midline separates the cycle from its second harmonic. The independent prompt-only attempt reported (1.5, −1.5, 100), missing all three. All three earned zero. With no auxiliary files the nonvisual agent sees the same information as the prompt-only agent.
 
 Each GPT-6.3 Astra High attempt used a fresh context with local code execution, disabled web search and a Windows MXC workspace sandbox with outbound networking disabled. The agent verified the sandbox flag and WSAEACCES (10013) on an outbound connection probe before reading the task. [runs.json](runs.json) records these checks, hashes, timing and grade for each attempt.
+
+## Replay the archived grades
+
+From the task directory, run `python authoring/regrade.py` with Python 3.11. It verifies the question, each run's input set and all three answer files against [runs.json](runs.json), then invokes the shipped grader and compares every metric.
