@@ -38,6 +38,21 @@ Six of seven spatial smoothing choices pass at 256 frames. Changing the block to
 
 The scored images contain the first 1,024 frames. Applying the same solver to the remaining 1,024 frames yields 0.328 m RMS against the same survey. The whole 2,048-frame recording gives 0.288 m. The second half alone exceeds the scoring tolerance. The survey line, thresholds and scoring inputs stay fixed for this check. Run [second_half.py](second_half.py) with the source directory to compare the three intervals.
 
+### Stability without committing to one spectral peak
+
+The peak moves between Fourier bins as the block length changes. We checked this after observing the original sensitivity, with the survey, scoring line and 0.30 m limit fixed. Both supplemental methods keep the same 0.125–0.26 Hz band and use all three block lengths (240, 256, 272). Neither fits an offset to the measured depths.
+
+[Common grid](common_grid.py) interpolates each spectrum onto a 1,024-point grid and averages the complex coherences before selecting a peak. [Broadband](broadband.py) estimates depth at each propagating frequency. A bin receives more weight where phase is coherent and where wave number is sensitive to depth. The weight is proportional to the squared dispersion slope divided by a phase-variance proxy. Take a weighted median per pixel, then average the three block-length estimates. This limits the influence of extreme depths near the deep-water asymptote.
+
+| Reconstruction | First 1,024 | Last 1,024 | All 2,048 | Passing 1,024-frame intervals |
+|---|---:|---:|---:|---:|
+| Original single peak | 0.262 m | 0.328 m | 0.288 m | — |
+| Common grid, single peak | 0.229 m | 0.275 m | 0.248 m | 3/9 |
+| Broadband weighted mean | 0.302 m | 0.311 m | 0.299 m | 6/9 |
+| Broadband weighted median | 0.278 m | 0.280 m | 0.289 m | 9/9 |
+
+Intervals begin every 128 frames. They overlap and share the same bed survey. The median method gives 0.263–0.293 m on the specified line. Applying it unchanged to the 20 interleaved stations gives 3/9 passes. Shifting the line 50 m shoreward gives 0/9 and 50 m seaward gives 8/9. These checks locate the region of reliable recovery. [Common-grid results](common_grid.json) · [Broadband results](broadband.json)
+
 ## Blind evaluation
 
 A fresh GPT-6.3 Astra High run fitted dispersion with local tools. It recovered much of the profile shape but underestimated all nine stations before the pier. The mean signed error was −0.326 m, and 8/18 stations lay within 0.30 m. Profile RMS was 0.388 m. A second fresh session with the same frames, instructions and scoring underestimated those same nine stations. Its mean error was −0.352 m, with 7/18 within 0.30 m and 0.410 m profile RMS. Both runs scored 0. A separate prompt-only run had 6/18 within 0.30 m and 0.473 m RMS. There are no auxiliary metadata files. The four PNG sheets have identical dimensions and no text fields.
@@ -52,6 +67,12 @@ From the task root, put the two original MATLAB files in a separate directory. T
 python authoring/rebuild.py /path/to/duck /tmp/duck-rebuild
 python authoring/diagnose.py
 python authoring/second_half.py /path/to/duck
+python authoring/common_grid.py /path/to/duck
+python authoring/broadband.py /path/to/duck
 ~~~
 
-The diagnostic reads the packaged images and the independent key. The reference solver reads the four sheets alone.
+The diagnostic reads the packaged images and the independent key. The reference solver reads the four sheets alone. Without an argument each of the two additional scripts also runs on those sheets alone and prints an answer object. With the original directory supplied, each reconstructs every comparison before reading the survey.
+
+## Replay the archived grades
+
+From the task directory, run `python authoring/regrade.py` with Python 3.11. It verifies the question, each run's input set and all three answer files against [runs.json](runs.json), then invokes the shipped grader and compares every metric.
