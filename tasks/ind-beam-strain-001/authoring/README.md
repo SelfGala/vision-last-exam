@@ -20,6 +20,17 @@ Use the leading edge of the bright strip, where red events report increasing int
 
 The fitted tip amplitudes are about 10.3 mm and 0.46 mm. One pixel near the gauge is about 1.4 mm. A direct second difference on a single frame would bury the smaller mode in quantization noise. After the joint fit the optical error is 11.6%. Even and odd sensor columns give 12.6% and 11.5%. Moving the assumed gauge or length one pixel in either direction gives 10.6–13.1%. Reassigning every event to either endpoint of its 0.5 ms bin has negligible effect on the crest-referenced vector. The 25% norm allowance leaves room for these errors and the clock discrepancy together. Errors of the two blind answers exceed 30% even with the other clock setting.
 
+## Another camera placement and another gauge
+
+The source's strain comparison covers two experiments. We used Test 2b to build the task and reserved Test 1b for a check of the fixed solution. Each test uses the first 0.5 s from the optical script's `tmin` and the clock offset in that script. The Test 1b camera has a different origin. We apply its published coordinate transform, take the same rising events and keep the two mode shapes, frequencies, fit settings and 25% criterion fixed.
+
+| Camera record | Window (s) | SG1 at 234.3 mm | SG2 at 44.2 mm |
+| --- | --- | ---: | ---: |
+| Test 2b | 16.5–17.0 | 11.62% | 13.43% |
+| Test 1b | 6.7–7.2 | 13.12% | 10.68% |
+
+Only the top left result is scored. The second gauge checks the spatial derivative at a different point on the beam. At SG1 the real component of the fast mode changes sign between impacts. The optical estimate follows that change. The complete vectors and hashes of the source files are in [transfer.json](transfer.json).
+
 ## What makes a difference
 
 `controls.json` includes all 75 local polynomial fits. These use the same calibrated coordinates, frequencies and thickness. They differentiate fitted polynomials of degrees two through six across five spatial windows with rising events, falling events or both. The best error is 36.7%. Knowing the frequency peaks does not determine the curvature.
@@ -32,11 +43,12 @@ Two fresh GPT-6.3 Astra High sessions used identical files, local Python tools a
 
 ## Reproduce
 
-From the task directory, set SOURCE to the extracted directory containing the folders `event_data_25032019` and `sensor data`. Use Python 3.11, NumPy, SciPy and Pillow. Only the five source files named in the builder are needed.
+From the task directory, set SOURCE to the extracted directory containing the folders `event_data_25032019` and `sensor data`. Use Python 3.11, NumPy, SciPy and Pillow. The builder uses five files from the original deposit. To check the other recording, include the Test 1b files listed in [transfer.json](transfer.json).
 
 ```bash
 python authoring/rebuild.py "$SOURCE" /tmp/beam-check
 python authoring/controls.py
+python authoring/transfer.py "$SOURCE"
 ```
 
 The builder writes a fresh assets directory, measured key and clock sensitivity table. The controls read the released PNGs and the saved model answers. Compare PNGs by decoded pixels across Pillow versions.
