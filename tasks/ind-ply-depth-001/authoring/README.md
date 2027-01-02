@@ -38,7 +38,19 @@ The same panel was also scanned with five-cycle tone bursts. For an independent 
 
 Rank the four sites by velocity magnitude, first difference in time, or either component of the spatial gradient. For each field use peak, mean, median, RMS and 95th percentile over radii 3, 5, 10 and 50 pixels. None of the 80 descending orders matches the drawing. Two match if reversed. The full disk's velocity RMS puts D first. File sizes increase in alphabetic order.
 
-[shortcuts.py](shortcuts.py) also compares integrated contrast, gradient energy and squared Laplacian over five disk radii. It evaluates each directly and relative to three surrounding annuli. The gradient and curvature tests also divide by the local velocity power. Only the normalized curvature ratio sorted in ascending order succeeds in any region. It gives the correct order for seven of fifteen regions, including all three at radius 3. At the physical insert radius of 5 pixels, two of three annuli swap the middle pair. [shortcuts.json](shortcuts.json) records descending orders, with radius increasing first and annulus changing within each radius.
+[shortcuts.py](shortcuts.py) also compares integrated contrast, gradient energy and squared Laplacian over five disk radii. It evaluates each directly and relative to three surrounding annuli. The gradient and curvature tests also divide by the local velocity power. Among the time-integrated image statistics in this second control, only the normalized curvature ratio sorted in ascending order succeeds in any region. It gives the correct order for seven of fifteen regions, including all three at radius 3. At the physical insert radius of 5 pixels, two of three annuli swap the middle pair. [shortcuts.json](shortcuts.json) records descending orders, with radius increasing first and annulus changing within each radius.
+
+### Does the shortcut transfer?
+
+We used the same ascending curvature rule on the two tone bursts, keeping the five radii and three annuli fixed. The table counts exact orders in each direction. The last column is the order from the original phase-sensitive estimate with the 15–100 kHz band held fixed across all three recordings.
+
+| Excitation | Sharpness, ascending | Sharpness, descending | Fixed band |
+| --- | ---: | ---: | --- |
+| Chirp, released | 7/15 | 0/15 | C B D A |
+| 50 kHz | 0/15 | 0/15 | C D B A |
+| 100 kHz | 0/15 | 8/15 | C B D A |
+
+The winning direction reverses between the chirp and the 100 kHz acquisition. At the nominal radius with the 9–14 reference, the ascending rule gives the correct chirp order and its exact reverse on the 100 kHz recording. The 50 kHz observation alone leaves the two middle ranks fragile even with the wave model. [All windows](transfer.json) include the four measured ratios for direct inspection.
 
 ## Evaluation
 
@@ -54,6 +66,7 @@ Run these commands from this directory. Rebuilding the sheets also needs h5py.
 python rebuild.py /path/to/zenodo /tmp/ply
 python diagnose.py /tmp/ply
 python shortcuts.py
+python transfer.py /tmp/ply
 VLE_WORKSPACE_DIR=/tmp/ply python ../solution/compute.py
 VLE_WORKSPACE_DIR=/tmp/ply VLE_LOG_DIR=/tmp/check python ../tests/evaluate.py
 ```
