@@ -24,6 +24,12 @@ The second contact has less margin. The best fit outside tolerance has 0.606 pix
 
 The brightest and darkest pixel, two residual maxima, normalized local contrast and four Lucas–Kanade trackers seeded with the correct first point all fail even with the same downstream flight fit. The prompt-only run sees all non-image information and misses both onsets. A uniform pair of times sorted within the interval passes with probability 2 × (16/512)², about 0.20%.
 
+### How much does the timing depend on image measurement?
+
+Repeat the whole registration and tracking procedure with three descriptor ratios (0.70, 0.80, 0.85), three local flow widths (21, 31, 41 pixels), and three signed centroid patches (3, 5, 7 pixels across). The 27 crossed fits all place both contacts within 8 s. Their ranges are 214.4–216.0 and 342.4–344.0 s. They share the same exposures.
+
+For each measured track, fix the two breaks to a saved model answer and refit every other motion coefficient. Median residuals are 0.570 pixel per coordinate for the free fit, 0.584 for the first answer and 0.580 for the second. The latter change is small. Dropping an observation from the componentwise median track leaves 14/17 fits inside tolerance, with positions 07, 09 and 10 responsible for the misses. The earlier 15/17 count uses the integer track from the reference solver. [All fits and residuals](crossed.json)
+
 ## Evaluation and reproduction
 
 Two independent GPT-6.3 Astra High sessions used local tools in the Windows MXC sandbox. Outbound access was disabled. A socket check before the first file read returned WSAEACCES (10013). Web search, memories, apps and subagents were disabled. Both got the first contact, placing the second 14.9 and 8.9 s late respectively. `runs.json` records the file hashes, timing, tool use and answers.
@@ -33,6 +39,11 @@ From the task directory, put each .fit and .xml pair in a local folder using the
 ```bash
 python authoring/rebuild.py /path/to/observations /tmp/contact-check
 python authoring/controls.py
+python authoring/crossed.py
 ```
 
 The builder checks the source hashes before producing the inputs and key. Compare decoded pixel arrays across PNG encoder versions. The controls read only the released images until the final comparison with the key.
+
+## Replay the archived grades
+
+From the task directory, run `python authoring/regrade.py` with Python 3.11. It verifies the question, each run's input set and all three answer files against [runs.json](runs.json), then invokes the shipped grader and compares every metric.
