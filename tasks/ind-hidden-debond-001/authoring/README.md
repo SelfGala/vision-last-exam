@@ -43,8 +43,32 @@ python authoring/evidence.py
 
 The last three commands need only the task package. The impact coordinate enters the diagnostics after reconstruction.
 
-## Trial records
+## A new impact with the readout fixed
 
-The blind trial read “The laser only scanned the central window supplied here.” The current version states “You see only the central window of the laser scan.” The latter describes the crop accurately. The two image sequences, coordinates and score are unchanged.
+The first strike location was known when the connected-region rule was chosen. The nine bandwidth and contour checks above all describe that same strike. For a separate test I froze the [original solver](https://github.com/vision-last-exam/vision-last-exam/blob/6a5faa8b7c59c9a5de96f46ea08f2c11095c1043/tasks/ind-hidden-debond-001/solution/solver.py). The fixed rule uses Gaussian σ = 2π/0.575 mm, keeps the connected component above half the maximum that contains the exterior peak, and averages its pixel coordinates without weighting. The 25 mm radius stays fixed.
 
-[Run records](runs.json) include the tool-enabled visual answer, a prompt-only answer, the file metadata control and the image-only reference. [Input hashes](input_hashes.json) identify the exact images. Run `python authoring/regrade.py` from the task directory to verify the files and score the four answers.
+[The original archive](https://doi.org/10.5281/zenodo.5105861) includes a third survey, C, after a second physical blow. [Section 2.1 and Fig. 1a](https://pmc.ncbi.nlm.nih.gov/articles/PMC8987639/) put this blow 10 mm above the first, in the direction of increasing physical y. Array rows also advance in increasing physical y. I used the same 100 kHz burst, crop, time samples, quantization and solver for all comparisons. The two tests involving C share one strike.
+
+| Surveys | Target | Raw peak | Smoothed peak | Half-height centre | Reward for centre |
+| --- | --- | ---: | ---: | ---: | ---: |
+| A → B | First strike, development | 26.57 mm | 24.70 mm | 22.31 mm | 1 |
+| B → C | Second strike, held out | 149.97 mm | 147.80 mm | 121.06 mm | 0 |
+| A → C | Second strike, cumulative change | 149.28 mm | 147.87 mm | 122.80 mm | 0 |
+
+The primary comparison for the second impact uses the state immediately before it. In [the independent ultrasound C-scans, §2.2](https://pmc.ncbi.nlm.nih.gov/articles/PMC8987639/), the first small debond spreads across both stringer feet after the second blow. The dominant changed return has moved far from the strike. The same-panel holdout therefore fails to establish reliable strike localization. No parameters were changed after this test.
+
+To replay, extract `OGW_CFRP_Stringer_Wavefield_SecondImpact.zip` into the same parent directory and run `python authoring/held_out.py SOURCE_DIR` from the task root. The [source manifest](second_source.json) fixes the solver hash, sampling files and velocity prefix. [All estimates](held_out.json) are recorded before rounding.
+
+## Blind trials on the released task
+
+The new trials use the current instruction and all 28 original PNGs, with the same 25 mm disk. Both GPT-6.3 Astra runs had Python enabled in fresh Codex CLI sessions. Windows MXC disabled outbound network access, web search was off and the first command returned `ISOLATION 1 10013` before opening any input.
+
+| Trial | Radial error | Error minus 25 mm | Reward |
+| --- | ---: | ---: | ---: |
+| [High, earlier wording](visual.json) | 26.00 mm | +1.00 mm | 0 |
+| [High, isolated](isolated_high.json) | 25.30 mm | +0.30 mm | 0 |
+| [xhigh, isolated](isolated_xhigh.json) | 18.03 mm | −6.97 mm | 1 |
+
+The first trial used an offline instruction. It read “The laser only scanned the central window supplied here.” The current version says “You see only the central window of the laser scan.” The new High miss is smaller than the 1 mm scan pitch. xhigh passed and was closer to the measured impact than the reference reconstruction.
+
+[Run records](runs.json) include the archived and isolated estimates, the nonvisual controls and the reference. Run `python authoring/regrade.py` to verify the [input hashes](input_hashes.json) and replay all six local answers.

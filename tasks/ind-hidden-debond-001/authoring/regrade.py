@@ -7,7 +7,7 @@ from pathlib import Path
 
 def sha256(path):
     raw = path.read_bytes()
-    if path.suffix in ('.md', '.json'):
+    if path.suffix in ('.md', '.json', '.py'):
         raw = raw.replace(b'\r\n', b'\n')
     return hashlib.sha256(raw).hexdigest()
 
@@ -29,9 +29,19 @@ if change:
     visual_text = visual_text.replace(change["after"].encode(), change["before"].encode())
 assert hashlib.sha256(visual_text).hexdigest() == runs["visual"]["instruction_sha256"]
 print("Verified both prompts and", len(expected), "input images")
-for kind in ("visual", "prompt", "metadata", "oracle"):
+for kind in ("visual", "prompt", "metadata", "oracle", "isolated_high", "isolated_xhigh"):
     f = here / (kind + ".json")
     assert sha256(f) == runs[kind]["answer_sha256_lf"]
     reward, result = grader.grade(f)
     assert reward == runs[kind]["reward"]
+    assert abs(result["radial_error_mm"] - runs[kind]["radial_error_mm"]) < 1e-9
+    if kind.startswith("isolated_"):
+        rec = runs[kind]
+        assert rec["instruction_sha256"] == sha256(prompt)
+        assert rec["verifier_sha256"] == sha256(root / "tests" / "evaluate.py")
+        assert rec["key_sha256"] == sha256(root / "tests" / "gt.json")
+        assert rec["first_command_stdout"] == "ISOLATION 1 10013"
+        assert rec["web_search"] == 0 and "sandbox_workspace_write.network_access=false" in rec["flags"]
+        assert rec["input_count"] == len(expected) + 1
+        assert abs(result["radial_error_mm"] - 25 - rec["signed_excess_mm"]) < 1e-9
     print(kind, reward, json.dumps(result, ensure_ascii=False))
