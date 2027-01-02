@@ -32,6 +32,20 @@ The two reference speeds cover the 215 mm projected length in about 54 and 108 m
 
 The six single-parameter changes in [controls.json](controls.json) vary frequency band, strip width or station weighting. All meet both tolerances, with 60.0–62.5 Hz recovered. With B site 70 removed, the two single-repetition estimates are (−4.292, 2.134, 60.5) and (−4.415, 2.133, 40.5). The second repetition on its own loses the common frequency. The supplied maps average both, as in the full reconstruction.
 
+## Cross-check on four other scans
+
+The device made a second pair of passes over the same hand at the task speeds with the directions reversed. A slower pair at 1 m/s in both directions completes the set of speed conditions with at least two full cycles over the hand. All three pairs use the first 180 ms from the reference pulse and the same sampling, normalization and motion fit. Every pass uses the same 62.5 Hz command.
+
+| Pair | Programmed m/s | Estimated m/s | Lateral moment | Symmetric window |
+| --- | --- | --- | ---: | ---: |
+| Released | −4, +2 | −4.345, +2.131 | 61.5 Hz | 63.0 Hz |
+| Directions reversed | +4, −2 | +4.156, −2.147 | 49.0 Hz | 68.5 Hz |
+| Slow | +1, −1 | +1.040, −1.086 | 10.0 Hz | 66.0 Hz |
+
+The original lateral moment locates the frequency on the released pair but loses it in the other two. After observing the reversal result we checked a different physical signature. Half a cycle later the focus visits the opposite side of the moving strip. A window symmetric about that strip responds similarly to both visits. Sum the signed, clipped velocities inside a Gaussian window travelling down the fitted axis, using the same 14 mm scale as the strip. Evaluate the joint spectrum at twice each candidate rate. On the released images that peak is 126 Hz, consistent with the two crossings per cycle.
+
+We fixed this check before evaluating the slow pair. Its 66.0 Hz estimate is 3.5 Hz above the controller setting. The first repetition at site 36 in the slow proximal scan has no trigger crossing and uses the same sample-zero fallback. The [full results](transfer.json) retain all three pairs. The reference solver continues to use the signed lateral moment on the released pair.
+
 ## Reproduction
 
 Run from the task directory with Python, NumPy, SciPy and Pillow. Source reconstruction also uses h5py.
@@ -43,6 +57,13 @@ python authoring/diagnose.py
 python authoring/shortcuts.py
 VLE_WORKSPACE_DIR=output python solution/compute.py
 VLE_WORKSPACE_DIR=output VLE_LOG_DIR=report python tests/evaluate.py
+~~~
+
+For the transfer check, add the 04 Distal, 02 Proximal, 01 Distal and 01 Proximal MAT files from the same deposit to SOURCE_DIR. The script checks each source against its original MD5 hash. The first command writes aligned samples to a temporary directory and the second estimates the motion.
+
+~~~sh
+python authoring/transfer.py SOURCE_DIR /tmp/palm-records
+python authoring/transfer.py /tmp/palm-records
 ~~~
 
 The rebuild verifies the two deposit checksums. The diagnostic uses only the ten published sheets.
